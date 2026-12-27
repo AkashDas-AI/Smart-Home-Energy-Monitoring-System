@@ -88,8 +88,7 @@ CREATE TABLE energy_records (
     CHECK (
         (status = 'integrated' AND interval_start_utc != '' AND interval_start_utc < interval_end_utc)
         OR (status IN ('initialized', 'skipped') AND interval_start_utc = '')
-    ),
-    UNIQUE (device_id, source, interval_start_utc, interval_end_utc, status)
+    )
 );
 
 CREATE TABLE tariff_snapshots (
@@ -163,6 +162,12 @@ CREATE TABLE alert_events (
     UNIQUE (alert_id, event_type, event_timestamp_utc, occurrence_count)
 );
 
+CREATE UNIQUE INDEX idx_energy_unique_integrated
+    ON energy_records(device_id, source, interval_start_utc, interval_end_utc)
+    WHERE status = 'integrated';
+CREATE UNIQUE INDEX idx_energy_unique_non_integrated
+    ON energy_records(device_id, source, status, timestamp_utc)
+    WHERE status IN ('initialized', 'skipped');
 CREATE INDEX idx_measurements_device_ts ON sensor_measurements(device_id, timestamp_utc);
 CREATE INDEX idx_power_device_ts ON power_records(device_id, timestamp_utc);
 CREATE INDEX idx_energy_device_interval ON energy_records(device_id, interval_end_utc);

@@ -416,7 +416,7 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Phase:** Phase 9 – Data Logging (Task 2)
 - **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`; `tmp_path` temporary SQLite DBs only)
 - **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
-- **Actual Result:** **`315 passed in 3.08s`** (`5` new test functions covering 23 scenarios in `tests/unit/test_database_schema.py` + `310` existing tests; `0` failed). Verified default/env/relative/absolute/invalid path resolution, no import-time DB creation, parent dir creation, all 9 tables, schema version recording, idempotent init, FK/busy_timeout/WAL pragmas, FK/CHECK/UNIQUE constraints (including adjacent energy intervals & `alert_events` dedup), atomic migration rollback, unsupported schema version error, and repository Protocol imports.
+- **Actual Result:** **`315 passed in 3.08s`** (`5` new test functions covering 23 scenarios in `tests/unit/test_database_schema.py` + `310` existing tests; `0` failed). Verified default/env/relative/absolute/invalid path resolution, no import-time DB creation, parent dir creation, all 9 tables, schema version recording, idempotent init, FK/busy_timeout/WAL pragmas, FK/CHECK/UNIQUE constraints (including partial unique indexes for integrated vs. initialized/skipped energy records & `alert_events` dedup), atomic migration rollback, unsupported schema version error, and repository Protocol imports.
 - **Note:** Full repository CRUD and live pipeline persistence are not yet implemented (deferred to Tasks 3–5).
 - **Result:** **PASS** (Task 3 not started).
 

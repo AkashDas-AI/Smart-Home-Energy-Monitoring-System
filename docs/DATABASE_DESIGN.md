@@ -210,7 +210,8 @@ VirtualHomeSimulator
 | `devices` | `(device_id)` | Upsert `last_seen_at_utc` |
 | `sensor_measurements` | `(device_id, timestamp_utc, source)` | `INSERT OR IGNORE` |
 | `power_records` | `(device_id, timestamp_utc, source)` | `INSERT OR IGNORE` |
-| `energy_records` | `(device_id, source, interval_start_utc, interval_end_utc, status)` | `INSERT OR IGNORE` (preserves distinct intervals sharing an endpoint; blocks duplicate replays; `interval_start_utc = ""` for `initialized`/`skipped`) |
+| `energy_records` (`integrated`) | Partial unique index on `(device_id, source, interval_start_utc, interval_end_utc)` `WHERE status = 'integrated'` | `INSERT OR IGNORE` (accepts adjacent intervals sharing an endpoint; rejects exact replays) |
+| `energy_records` (`initialized` / `skipped`) | Partial unique index on `(device_id, source, status, timestamp_utc)` `WHERE status IN ('initialized', 'skipped')` | `INSERT OR IGNORE` (allows distinct timestamps per device/source/status; rejects exact replays) |
 | `tariff_snapshots` | `(tariff_hash)` | `INSERT OR IGNORE` |
 | `cost_summaries` | `(period_type, period_start_utc, period_end_utc, tariff_hash)` | Upsert summary |
 | `alerts` | `(alert_id)` | Upsert latest lifecycle state |

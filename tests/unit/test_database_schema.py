@@ -193,6 +193,33 @@ def test_foreign_keys_unique_constraints_and_checks(tmp_path: Path) -> None:
                 """
             )
 
+        # Multiple distinct initialized & skipped records for same device/source ACCEPTED
+        for status in ("initialized", "skipped"):
+            for ts in ("2026-12-27T12:01:00Z", "2026-12-27T12:02:00Z"):
+                conn.execute(
+                    """
+                    INSERT INTO energy_records
+                    (device_id, timestamp_utc, interval_start_utc, interval_end_utc, source,
+                     active_power_w, previous_active_power_w, elapsed_seconds,
+                     delta_energy_kwh, accumulated_energy_kwh, status)
+                    VALUES ('dev-a', ?, '', ?, 'simulation', 100.0, NULL, NULL, 0.0, 0.002, ?);
+                    """,
+                    (ts, ts, status),
+                )
+            # Replaying exact same initialized/skipped timestamp is REJECTED
+            with pytest.raises(sqlite3.IntegrityError):
+                conn.execute(
+                    """
+                    INSERT INTO energy_records
+                    (device_id, timestamp_utc, interval_start_utc, interval_end_utc, source,
+                     active_power_w, previous_active_power_w, elapsed_seconds,
+                     delta_energy_kwh, accumulated_energy_kwh, status)
+                    VALUES ('dev-a', '2026-12-27T12:01:00Z', '', '2026-12-27T12:01:00Z',
+                            'simulation', 100.0, NULL, NULL, 0.0, 0.002, ?);
+                    """,
+                    (status,),
+                )
+
         # Alert + alert_events uniqueness
         conn.execute(
             """

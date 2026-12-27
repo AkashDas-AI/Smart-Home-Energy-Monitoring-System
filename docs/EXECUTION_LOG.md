@@ -516,6 +516,7 @@
   - Created `tests/unit/test_database_schema.py` (temporary DBs only) and ran full suite (`315 passed in 3.08s`).
   - Updated `DATABASE_DESIGN.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
 - **Scope Boundary:** No repository CRUD implementations or pipeline persistence added (deferred to Tasks 3–5).
+- **Uniqueness Correction (2026-12-27):** Replaced single `energy_records` `UNIQUE` constraint with two SQLite partial unique indexes (`idx_energy_unique_integrated` and `idx_energy_unique_non_integrated`) so multiple distinct `initialized`/`skipped` records per device/source are accepted while exact replays are rejected.
 - **Next Step:** Await review before starting Phase 9, Task 3.
 
 ---
