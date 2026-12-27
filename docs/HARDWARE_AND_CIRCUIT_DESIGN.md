@@ -6,7 +6,7 @@
 - **Primary Sensor Module:** PZEM-004T V3 (Selected — Hardware Not Yet Connected)
 - **Status:** Phase 2 – Sensor Setup (Specification & Interface Planning Complete; No Hardware Assembled)
 
-> **Separation Notice:** This document covers **physical ESP32 hardware** and real AC mains measurement specifications only. For software-generated telemetry, see [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md).
+> **Separation Notice:** This document covers **physical ESP32 hardware** and real AC mains measurement specifications only. The software-based virtual sensor subsystem is already implemented independently in `python_simulation/` and documented in [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md).
 
 ---
 

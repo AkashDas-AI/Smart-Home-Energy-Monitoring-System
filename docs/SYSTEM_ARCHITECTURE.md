@@ -60,7 +60,7 @@ The system is intentionally modular so that **Physical Hardware** and **Virtual 
 | Layer | Planned Module | Core Responsibilities | Status |
 | :--- | :--- | :--- | :--- |
 | **Edge — Hardware** | ESP32 Firmware | Read voltage/current sensors, compute RMS/power locally (or forward sensor registers), tag `source: "hardware"`, publish JSON over Wi-Fi to MQTT | Planned (Phase IX) |
-| **Edge — Simulation** | Virtual Sensor Simulator | Generate realistic synthetic home electrical signals with appliance profiles and noise, tag `source: "simulated"`, publish identical JSON schema to MQTT | Planned (Phase III) |
+| **Edge — Simulation** | Virtual Sensor Simulator | Generate realistic synthetic home electrical signals with appliance profiles and noise, tag `source: "simulation"`, publish identical JSON schema to MQTT | **Implemented** (`python_simulation/`, Phase 2 Task 2; MQTT deferred to Phase 3) |
 | **Messaging** | MQTT Broker | Decouple producers and consumers, manage QoS, retain last device status, handle LWT disconnect notifications | Planned (Phase II) |
 | **Backend — Ingestion** | MQTT Subscriber & Validator | Subscribe to telemetry topics, validate JSON structure/ranges/timestamps, reject malformed packets, route to processing pipeline | Planned (Phase V) |
 | **Backend — Processing** | Electrical Calculations & Billing | Compute apparent/active power, power factor, accumulate kWh via time-delta integration, calculate estimated cost from tariff config | Planned (Phase IV) |

@@ -98,6 +98,10 @@ type(scope): descriptive commit message
 | `docs(simulation): define virtual sensor requirements and profiles` | `docs/VIRTUAL_SENSOR_SIMULATION.md` | Local only |
 | `docs(architecture): establish common sensor data specification and align MQTT` | `docs/SYSTEM_ARCHITECTURE.md`, `docs/DATA_FLOW_AND_COMMUNICATION.md`, `docs/MQTT_PROTOCOL_SPECIFICATION.md` | Local only |
 | `docs(sensors): record Phase 2 Task 1 progress and validation report` | `docs/DEVELOPMENT_ROADMAP.md`, `docs/EXECUTION_LOG.md`, `docs/TESTING_AND_VALIDATION_REPORTS.md`, `docs/GIT_VERSION_CONTROL.md` | Local only |
+| `feat(simulation): add household appliance load profiles` | `python_simulation/__init__.py`, `python_simulation/appliances/` | Local only |
+| `feat(simulation): implement virtual energy sensor engine and simulator` | `python_simulation/sensors/`, `python_simulation/simulator.py` | Local only |
+| `test(simulation): validate virtual sensor measurements and energy math` | `tests/unit/test_virtual_sensor.py` | Local only |
+| `docs(simulation): document virtual sensor implementation and test results` | Updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

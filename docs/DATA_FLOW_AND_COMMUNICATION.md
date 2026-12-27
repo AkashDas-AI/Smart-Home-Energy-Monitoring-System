@@ -10,7 +10,7 @@
 
 Electrical readings move through five logical stages from source to user display:
 
-1. **Acquisition (Edge):** Either the PZEM-004T V3 connected to the ESP32 (`hardware`) or the Python Virtual Sensor Simulator (`simulation`) produce the common electrical measurements (`device_id`, `timestamp`, `voltage_v`, `current_a`, `active_power_w`, `energy_kwh`, `power_factor`, `frequency_hz`, `appliance_status`, `source`).
+1. **Acquisition (Edge):** Either the PZEM-004T V3 connected to the ESP32 (`hardware`, planned) or the Python Virtual Sensor Simulator (`simulation`, implemented in `python_simulation/` in Phase 2 Task 2) produce the common electrical measurements (`device_id`, `timestamp`, `voltage_v`, `current_a`, `active_power_w`, `energy_kwh`, `power_factor`, `frequency_hz`, `appliance_status`, `source`).
 2. **Transport (MQTT):** The edge node serializes measurements into a timestamped JSON payload and publishes it to the designated MQTT topic.
 3. **Ingestion & Calculation (Python Backend):** The MQTT subscriber receives the message, validates required fields and numeric bounds, updates the cumulative kWh accumulator, and computes estimated electricity cost.
 4. **Persistence & Alerting:** Validated telemetry and computed values are written to SQLite. In parallel, the Alert Generation System checks active rules and persists any triggered alert events.

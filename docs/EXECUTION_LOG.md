@@ -93,6 +93,18 @@
 - **Code / Dependencies Changed:** None (specification/documentation task only).
 - **Next Step:** Await review before proceeding to Phase 2, Task 2.
 
+### 2026-12-27 — Phase 2, Task 2: Virtual Sensor Configuration & Implementation
+- **Phase:** Phase 2 – Sensor Setup
+- **Actions Performed:**
+  - Implemented `python_simulation/appliances/profiles.py` (`ApplianceProfile`, `build_default_appliances`) with LED bulb, ceiling fan, television, and electric heater profiles.
+  - Implemented `python_simulation/sensors/virtual_sensor.py` (`SimulationConfig`, `VirtualEnergySensor`) with consistent `P = V * I * PF`, ON/OFF handling, controlled noise, fixed-seed repeatability, UTC ISO 8601 timestamps, `"source": "simulation"`, and trapezoidal kWh accumulation with duplicate/gap guards.
+  - Implemented `python_simulation/simulator.py` (`VirtualHomeSimulator`) with CLI demo output.
+  - Created `tests/unit/test_virtual_sensor.py` and executed `pytest -v` (`22 passed in 0.10s`).
+  - Updated `VIRTUAL_SENSOR_SIMULATION.md`, `HARDWARE_AND_CIRCUIT_DESIGN.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `MQTT_PROTOCOL_SPECIFICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `DEBUGGING_AND_KNOWN_ISSUES.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Dependencies Installed:** None (pure Python standard library).
+- **Validation Summary:** **PASS** (`22/22` unit tests passed; CLI sample output verified).
+- **Next Step:** Await user review before proceeding to Phase 2, Task 3.
+
 ---
 
 ## Entry Template (For Future Phases)

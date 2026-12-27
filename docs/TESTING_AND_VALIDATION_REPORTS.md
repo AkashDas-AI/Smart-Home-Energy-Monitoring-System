@@ -74,6 +74,17 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
   - Confirmed zero application code created, zero dependencies installed, and no fabricated measurements added.
 - **Result:** **PASS** (Specification complete; hardware TTL voltage verification remains open pending physical module inspection).
 
+### Report — Phase 2, Task 2: Virtual Sensor Unit Tests (2026-12-27)
+- **Phase:** Phase 2 – Sensor Setup (Task 2)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`)
+- **Commands Run:**
+  - `.\.venv\Scripts\python.exe -m pytest -v`
+  - `.\.venv\Scripts\python.exe -m python_simulation.simulator`
+- **Actual Result:**
+  - `22 passed in 0.10s` covering default profiles, invalid profile/config rejection, OFF zero current/power, `P = V * I * PF` consistency & bounds, exact 1 kW x 1 hr = `1.0 kWh` accumulation, duplicate/out-of-order & oversized gap guards, UTC ISO 8601 timestamp validation, fixed-seed repeatability, and simulator validation.
+  - CLI demo emitted valid JSON array for all 4 appliances tagged `"source": "simulation"`.
+- **Result:** **PASS**
+
 ---
 
 ## 3. Test Report Template (For Future Phases)

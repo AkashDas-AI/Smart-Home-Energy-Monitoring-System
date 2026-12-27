@@ -3,7 +3,7 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Implementation Mode:** Virtual Simulation (`"source": "simulation"`)
-- **Status:** Phase 2 – Sensor Setup (Requirements Defined; No Simulator Code Yet)
+- **Status:** Phase 2 – Sensor Setup, Task 2 **Implemented & Unit-Tested** (`22/22` tests passing)
 
 > **Separation Notice:** This document specifies **software-generated virtual electrical sensors** for hardware-free development, testing, and demonstration. Physical ESP32 + PZEM-004T V3 specifications are documented separately in [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md).
 
@@ -57,3 +57,34 @@ All simulation bounds will be externalized in configuration:
 
 ### 2.5 Source Identification
 Every simulated measurement payload, database record, alert, and dashboard view must carry `"source": "simulation"` so it is never confused with `"source": "hardware"`.
+
+---
+
+## 3. Implemented Python Modules (`python_simulation/`)
+
+| File | Responsibility |
+| :--- | :--- |
+| `python_simulation/appliances/profiles.py` | `ApplianceProfile` dataclass (with validation, `turn_on`/`turn_off`, `status` property) and `build_default_appliances()` |
+| `python_simulation/sensors/virtual_sensor.py` | `SimulationConfig` (validated config + optional `random_seed`) and `VirtualEnergySensor` (electrical consistency, trapezoidal energy accumulation, gap/duplicate guards, UTC ISO 8601 timestamps) |
+| `python_simulation/simulator.py` | `VirtualHomeSimulator` coordinating all appliances with deterministic per-sensor seeding, `sample_all()`, `run_steps()`, and runnable CLI demo |
+
+### 3.1 Default Household Appliance Profiles (Illustrative Synthetic Parameters)
+| `device_id` | Name | Rated Power (`W`) | Nominal `PF` | Load Variation | PF Variation |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `sim-led-bulb-01` | LED Bulb | `10.0` | `0.92` | `±3%` | `±0.02` |
+| `sim-ceiling-fan-01` | Ceiling Fan | `75.0` | `0.85` | `±6%` | `±0.03` |
+| `sim-television-01` | Television | `120.0` | `0.90` | `±12%` | `±0.02` |
+| `sim-electric-heater-01` | Electric Heater | `1500.0` | `0.99` | `±4%` | `±0.01` |
+
+### 3.2 Electrical Consistency & Energy Accumulation
+- When `ON`: voltage and frequency vary symmetrically within configured limits; power factor is clamped to `(0.01, 1.0]`; current is computed as `target_power / (voltage * power_factor)`; active power is recomputed as `voltage * current * power_factor` so $P = V \times I \times PF$ always holds.
+- When `OFF`: `current_a = 0.0`, `active_power_w = 0.0`, `power_factor = 0.0`.
+- Energy accumulation uses trapezoidal integration between consecutive UTC timestamps:
+  `delta_kwh = ((P_prev + P_curr) / 2) * (elapsed_s / 3600) / 1000`.
+- Duplicate/out-of-order timestamps (`elapsed_s <= 0`) and gaps exceeding `max_integration_gap_s` (default `60 s`) are skipped to avoid double-counting or phantom energy spikes.
+- **Restart Behavior & Limitation:** Because no database is attached in Phase 2, `energy_kwh` resets to `initial_energy_kwh` (default `0.0`) whenever the simulator restarts. Persistent accumulation will be handled in Phase 9 (Data Logging).
+
+### 3.3 Running the Simulator
+```powershell
+.\.venv\Scripts\python.exe -m python_simulation.simulator
+```

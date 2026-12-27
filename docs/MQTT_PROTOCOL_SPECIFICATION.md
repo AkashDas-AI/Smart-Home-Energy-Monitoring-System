@@ -47,7 +47,7 @@ Topics explicitly separate **simulated** and **hardware** sources at the topic l
 | `energy_kwh` | float | Yes | `kWh` | Cumulative energy consumption |
 | `power_factor` | float | Yes | `0.0` to `1.0` | Ratio of active to apparent power |
 | `frequency_hz` | float | Yes | Hertz (`Hz`) | Mains frequency (e.g., `50.0` or `60.0`) |
-| `appliance_status` | string | Optional | e.g., `idle`, `normal`, `high_load`, `overload` | Current load/appliance state |
+| `appliance_status` | string | Optional | e.g., `ON`, `OFF`, `idle`, `normal`, `high_load`, `overload` | Current load/appliance state |
 
 ### 3.2 Example Payload — Virtual Simulation
 
