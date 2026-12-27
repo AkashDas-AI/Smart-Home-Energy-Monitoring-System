@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Phase 9, Task 5 – Cost, Alert History & Historical Data Integration Implemented (`331/331` tests passing; ready for Task 6 final checkpoint)
+- **Status:** Phase 9 – Data Logging **Completed** (`332/332` tests passing; ready for **Phase 10 – GitHub Upload**)
 
 ---
 

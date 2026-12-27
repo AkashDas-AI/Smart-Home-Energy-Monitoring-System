@@ -260,6 +260,9 @@ type(scope): descriptive commit message
 | `test(storage): cover cost, alert restoration and history retrieval` | `tests/unit/test_cost_alert_history_integration.py` | Local only |
 | `docs(storage): document cost, alert and historical integration` | Updated `docs/` files | Local only |
 | `fix(storage): persist calculated cost summaries automatically` | `dashboard/data_provider.py`, `tests/unit/test_cost_alert_history_integration.py`, updated `docs/` | Local only |
+| `docs(phase9): finalize data logging documentation and completion` | Phase 9 completion checkpoint across `docs/` | Local only |
+
+**Phase 9 Verified Commit Hashes (pre-checkpoint):** `d11427d`, `68b77ed` (Task 1); `a9fa1e1`, `6d69349`, `cc5b607`, `5c141d0`, `d4572b3`, `0d43407` (Task 2); `e59bc2d`, `0b340fc`, `d63c78e`, `cee04f0`, `bbb1d0d`, `9679edb`, `6a44320` (Task 3); `d5e4110`, `3b3f12c`, `bfaf6d4`, `8a98fce`, `d51951d` (Task 4); `44bbe46`, `8d4362f`, `869c1b9`, `9a61a13`, `8676aff` (Task 5). Branch: `main` (local only; no remote configured).
 
 *Subsequent commits will be recorded here as development executes.*
 

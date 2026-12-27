@@ -3,7 +3,7 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Stack:** Streamlit (`1.69.0`), Plotly (`6.9.0`), Pandas (`2.3.3`) — already installed in `.venv`
-- **Status:** **Phase 9 – Task 5 Historical Persistence Views Integrated** (`332/332` tests passing; 6 pages; automatic daily cost summary persistence when tariff configured; persisted history expanders clearly separated from live session state; manual/on-demand refresh)
+- **Status:** **Phase 9 – Data Logging Completed** (`332/332` tests passing; 6 pages; default SQLite persistence enabled via `SQLITE_DB_PATH`; automatic startup energy/alert recovery; bounded persisted history expanders; manual/on-demand refresh)
 
 ---
 

@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Phase 7 – Dashboard Integration **Completed** (Ready for Phase 8 – Alert Generation)
+- **Status:** Phase 9 – Data Logging **Completed** (Ready for **Phase 10 – GitHub Upload**)
 
 ---
 
@@ -34,7 +34,7 @@ A foundational rule of this project is strict separation between simulated and p
 
 ## 4. Scope & Technology Stack
 
-- **Current Scope:** Phases 1–7 implemented and verified in software simulation (`python_simulation/`, `backend/mqtt/`, `backend/calculations/`, `dashboard/`), with hardware-independent ESP32 firmware interfaces in `arduino_code/`. Alerts (Phase 8), SQLite persistence (Phase 9), and GitHub upload (Phase 10) remain pending.
+- **Current Scope:** Phases 1–9 implemented and verified in software simulation (`python_simulation/`, `backend/mqtt/`, `backend/calculations/`, `backend/alerts/`, `backend/database/`, `dashboard/`), with hardware-independent ESP32 firmware interfaces in `arduino_code/`. **Phase 10 – GitHub Upload** remains pending.
 - **Confirmed Stack:** ESP32, PZEM-004T V3 (or suitable AC measurement modules), Python, MQTT (Eclipse Mosquitto), SQLite, Streamlit, Plotly, and Git/GitHub.
 - **Root-Level Structure:** Separate directories for `arduino_code/`, `python_simulation/`, `backend/`, `dashboard/`, `config/`, `data/`, `outputs/`, `images/`, `circuit_diagram/`, `tests/`, `scripts/`, and `docs/`.
 

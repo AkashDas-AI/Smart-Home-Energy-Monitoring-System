@@ -3,9 +3,9 @@
 - **Project Name:** Smart Home Energy Monitoring System
 - **Project Author:** Akash Das
 - **Documentation Root:** `docs/`
-- **Current Phase:** Phase 9 – Data Logging (**In Progress** — Task 1 Requirements & Architecture Designed)
+- **Current Phase:** Phase 9 – Data Logging **Completed** (Ready for **Phase 10 – GitHub Upload**)
 - **Date Initialized:** 2026-12-27
-- **Application Status:** Simulation, validation, collection, JSON serialization, MQTT pub/sub, power/energy/cost calculations, 6-page Streamlit/Plotly dashboard, and alert generation (models, config, detection, lifecycle, UI) complete (`310/310` Python tests passing + live local Mosquitto E2E; SQLite persistence pending Phase 9)
+- **Application Status:** Simulation, validation, collection, JSON serialization, MQTT pub/sub, power/energy/cost calculations, 6-page Streamlit/Plotly dashboard, alert generation, and SQLite data logging (schema, 5 repositories, `PersistenceCoordinator`, restart recovery, historical views) complete (`332/332` Python tests passing + live local Mosquitto E2E)
 
 ---
 
@@ -27,7 +27,7 @@ This `docs/` folder is the single source of truth for all technical documentatio
 | [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md) | Virtual sensor simulator design, load profiles, and hardware vs. simulated separation | Planned / Initialized |
 | [ELECTRICAL_CALCULATIONS_AND_BILLING.md](ELECTRICAL_CALCULATIONS_AND_BILLING.md) | Formulas for V, I, Active Power, Power Factor, kWh accumulation, and cost estimation | Initialized |
 | [MQTT_PROTOCOL_SPECIFICATION.md](MQTT_PROTOCOL_SPECIFICATION.md) | MQTT broker topology, topics, QoS, LWT, and JSON telemetry schemas | Initialized |
-| [DATABASE_DESIGN.md](DATABASE_DESIGN.md) | Phase 9 SQLite architecture, ER diagram, repositories, duplicate prevention, recovery & retention | Designed (Phase 9 Task 1 — Planned) |
+| [DATABASE_DESIGN.md](DATABASE_DESIGN.md) | Complete Phase 9 SQLite architecture: 9 tables, partial unique indexes, 5 repositories, coordinator, restart recovery & history | Completed (Phase 9) |
 | [DASHBOARD_DESIGN.md](DASHBOARD_DESIGN.md) | Streamlit/Plotly dashboard architecture, pages, analytics, manual refresh, and validation (`dashboard/README.md`) | Completed (Phase 7) |
 | [ALERT_GENERATION_SYSTEM.md](ALERT_GENERATION_SYSTEM.md) | Complete Phase 8 alert system: enums, rules, detection engine, lifecycle, cooldown, dashboard integration & limits | Completed (Phase 8) |
 | [CONFIGURATION_AND_DEPENDENCIES.md](CONFIGURATION_AND_DEPENDENCIES.md) | Installed dependencies, configuration schemas, and environment variables | Empty (Pre-Execution) |
