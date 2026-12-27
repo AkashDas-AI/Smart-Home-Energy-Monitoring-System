@@ -208,7 +208,12 @@ type(scope): descriptive commit message
 | `docs(dashboard): document final dashboard validation` | `dashboard/README.md`, updated `docs/` files | Local only |
 | `docs(phase7): finalize dashboard integration documentation` | Phase 7 completion checkpoint across `dashboard/README.md` and `docs/` | Local only |
 
-**Phase 7 Verified Commit Hashes (pre-checkpoint):** `6c073d2` (Task 1); `f3114ef`, `52c2074`, `9d2daa3`, `e0a7e22` (Task 2); `06f4332`, `e551f71`, `9c7d806`, `59406f7`, `8f8c085`, `51a1b66` (Task 3 + audit); `cb084ff`, `201824d`, `386a7e5`, `cf3d901` (Task 4); `01a51b6`, `b6d3fac`, `7610373` (Task 5). Branch: `main` (local only; no remote configured).
+**Phase 7 Verified Commit Hashes (pre-checkpoint):** `6c073d2` (Task 1); `f3114ef`, `52c2074`, `9d2daa3`, `e0a7e22` (Task 2); `06f4332`, `e551f71`, `9c7d806`, `59406f7`, `8f8c085`, `51a1b66` (Task 3 + audit); `cb084ff`, `201824d`, `386a7e5`, `cf3d901` (Task 4); `01a51b6`, `b6d3fac`, `7610373` (Task 5); `8c67797` (Task 6 final checkpoint). Branch: `main` (local only; no remote configured).
+
+### Phase 8 – Alert Generation (2026-12-27)
+| Commit Message | Scope / Files | Push Status |
+| :--- | :--- | :--- |
+| `docs(alerts): define alert generation requirements and architecture` | `docs/ALERT_GENERATION_SYSTEM.md` and cross-referenced `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

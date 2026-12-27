@@ -3,7 +3,7 @@
 - **Project Name:** Smart Home Energy Monitoring System
 - **Project Author:** Akash Das
 - **Documentation Root:** `docs/`
-- **Current Phase:** Phase 7 – Dashboard Integration **Completed** (Ready for Phase 8 – Alert Generation)
+- **Current Phase:** Phase 8 – Alert Generation (**In Progress** — Task 1 Requirements & Architecture Designed)
 - **Date Initialized:** 2026-12-27
 - **Application Status:** Virtual sensor simulator, validator, collection engine, JSON serialization, MQTT publisher/subscriber/receiver, power/energy calculation & analysis, tariff/cost estimation, and Streamlit/Plotly monitoring dashboard complete (`258/258` recorded Python tests + live local Mosquitto E2E + user-reported local browser verification passing; no alerts or SQLite persistence yet)
 
@@ -29,7 +29,7 @@ This `docs/` folder is the single source of truth for all technical documentatio
 | [MQTT_PROTOCOL_SPECIFICATION.md](MQTT_PROTOCOL_SPECIFICATION.md) | MQTT broker topology, topics, QoS, LWT, and JSON telemetry schemas | Initialized |
 | [DATABASE_DESIGN.md](DATABASE_DESIGN.md) | SQLite schema design, ER diagram, indexes, and retention rules | Initialized |
 | [DASHBOARD_DESIGN.md](DASHBOARD_DESIGN.md) | Streamlit/Plotly dashboard architecture, pages, analytics, manual refresh, and validation (`dashboard/README.md`) | Completed (Phase 7) |
-| [ALERT_GENERATION_SYSTEM.md](ALERT_GENERATION_SYSTEM.md) | High-consumption detection rules, severity levels, cooldown, and alert lifecycle | Initialized |
+| [ALERT_GENERATION_SYSTEM.md](ALERT_GENERATION_SYSTEM.md) | Alert categories, severity levels, rule schema, lifecycle, suppression, integration & testing plan | Designed (Phase 8 Task 1) |
 | [CONFIGURATION_AND_DEPENDENCIES.md](CONFIGURATION_AND_DEPENDENCIES.md) | Installed dependencies, configuration schemas, and environment variables | Empty (Pre-Execution) |
 | [EXECUTION_LOG.md](EXECUTION_LOG.md) | Chronological development log of all actions and phase progress | Active |
 | [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md) | Testing strategy, validation procedures, and recorded test results | Active (Awaiting Execution) |

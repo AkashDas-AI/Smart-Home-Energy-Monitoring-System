@@ -436,6 +436,15 @@
 - **Code / Test Changes:** None (documentation & final Git checkpoint only).
 - **Next Step:** Await explicit user instruction to begin **Phase 8 – Alert Generation**.
 
+### 2026-12-27 — Phase 8, Task 1: Alert System Requirements & Architecture
+- **Phase:** Phase 8 – Alert Generation
+- **Actions Performed:**
+  - Inspected actual Phase 2–7 modules (`python_simulation/`, `backend/calculations/processor.py`, `backend/alerts/` [`.gitkeep` only], `dashboard/`).
+  - Rewrote `docs/ALERT_GENERATION_SYSTEM.md` with complete requirements, 5 alert categories, `INFO`/`WARNING`/`CRITICAL` severity model, rule configuration & validation schema, alert lifecycle state machine, duplicate suppression & cooldown design, integration architecture, dashboard requirements, Phase 8 in-memory vs. Phase 9 SQLite boundaries, deterministic testing strategy, and open design questions.
+  - Updated `INDEX.md`, `DEVELOPMENT_ROADMAP.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `DASHBOARD_DESIGN.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Code / Test Changes:** None (requirements & architecture documentation only).
+- **Next Step:** Await user review and answers to open questions before starting Phase 8, Task 2.
+
 ---
 
 ## Entry Template (For Future Phases)

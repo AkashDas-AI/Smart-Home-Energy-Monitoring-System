@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Phase 7 – Dashboard Integration **Completed** (Simulation, Collection, MQTT, Power/Energy/Cost Calculations, and Streamlit Dashboard implemented; Alerts & SQLite pending)
+- **Status:** Phase 8, Task 1 – Alert System Requirements & Architecture Defined (Phases 1–7 Completed; Alerts not yet implemented)
 
 ---
 
