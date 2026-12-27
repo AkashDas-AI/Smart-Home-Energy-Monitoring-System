@@ -3,7 +3,7 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Roadmap Structure:** Official 10 Phases
-- **Current Status:** Phase 1 – Environment Setup **Complete** (Ready for Phase 2)
+- **Current Status:** Phase 2 – Sensor Setup (In Progress — Task 1 Specification Complete)
 
 > This document tracks the official 10-phase development roadmap in its exact sequence. No phase is marked completed until executed and validated.
 
@@ -14,7 +14,7 @@
 | Phase | Title | Objective | Status | Validation Gate |
 | :--- | :--- | :--- | :--- | :--- |
 | **Phase 1** | Environment Setup | Install development tools and configure the project | **Complete** (Audited 2026-12-27) | Folder structure, `.venv`, deps, VS Code config & docs verified |
-| **Phase 2** | Sensor Setup | Configure ESP32 and sensor connections or virtual sensors | Pending | Sensors (virtual/hardware) configured & verified |
+| **Phase 2** | Sensor Setup | Configure ESP32 and sensor connections or virtual sensors | In Progress (Task 1 specs complete) | Sensors (virtual/hardware) configured & verified |
 | **Phase 3** | Data Collection | Acquire and transmit electrical measurements (MQTT / Mosquitto) | Pending | Validated telemetry transmitted & received via MQTT |
 | **Phase 4** | Power Calculation | Determine active electrical power | Pending | Unit tests confirm V, I, S, PF & P math accuracy |
 | **Phase 5** | Energy Consumption Calculation | Calculate accumulated kWh | Pending | Energy integration validated over elapsed time |

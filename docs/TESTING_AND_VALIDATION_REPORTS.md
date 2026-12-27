@@ -64,6 +64,16 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
   - Reviewed `requirements.txt`, `.env.example`, `.gitignore`, and `README.md` for consistency with the project architecture.
 - **Result:** **PASS** — Phase 1 environment setup requirements satisfied.
 
+### Report — Phase 2, Task 1: Sensor Selection & Specification Review (2026-12-27)
+- **Phase:** Phase 2 – Sensor Setup (Task 1)
+- **Test Environment:** Documentation / Specification Review Only (no hardware connected, no source code executed)
+- **Checks Performed:**
+  - Verified all 6 required electrical parameters are specified with units and purpose.
+  - Verified `PZEM-004T V3` selected as primary module with isolation, limitations, and ESP32 UART2 (`GPIO16`/`GPIO17`, `9600 8N1`) interface documented; `ACS712` and `ZMPT101B` clearly marked as alternatives only.
+  - Verified virtual sensor requirements and common measurement schema match across `SYSTEM_ARCHITECTURE.md`, `VIRTUAL_SENSOR_SIMULATION.md`, `DATA_FLOW_AND_COMMUNICATION.md`, and `MQTT_PROTOCOL_SPECIFICATION.md` (`"source": "simulation"` vs `"hardware"`).
+  - Confirmed zero application code created, zero dependencies installed, and no fabricated measurements added.
+- **Result:** **PASS** (Specification complete; hardware TTL voltage verification remains open pending physical module inspection).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)

@@ -82,6 +82,17 @@
 - **Validation Summary:** **PASS** — Phase 1 officially complete.
 - **Next Step:** Await user instruction to begin **Phase 2 – Sensor Setup**.
 
+### 2026-12-27 — Phase 2, Task 1: Sensor Selection & Specification
+- **Phase:** Phase 2 – Sensor Setup
+- **Actions Performed:**
+  - Defined six required electrical parameters (`voltage_v`, `current_a`, `active_power_w`, `energy_kwh`, `power_factor`, `frequency_hz`).
+  - Selected `PZEM-004T V3` as primary physical measurement module and documented `ACS712` and `ZMPT101B` as alternatives only (not required alongside PZEM-004T V3).
+  - Documented proposed ESP32 `UART2` interface (`GPIO16` RX2 / `GPIO17` TX2, `9600 8N1`), logic-level safety, and power requirements without connecting mains electricity.
+  - Defined virtual sensor requirements (appliance profiles, configurable ranges, noise/variation, and `"source": "simulation"` tagging).
+  - Established the unified Common Sensor Data Specification (including `appliance_status` and standardized `"simulation"` vs `"hardware"` source field) and aligned `DATA_FLOW_AND_COMMUNICATION.md` and `MQTT_PROTOCOL_SPECIFICATION.md`.
+- **Code / Dependencies Changed:** None (specification/documentation task only).
+- **Next Step:** Await review before proceeding to Phase 2, Task 2.
+
 ---
 
 ## Entry Template (For Future Phases)

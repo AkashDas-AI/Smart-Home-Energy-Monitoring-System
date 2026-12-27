@@ -91,6 +91,14 @@ type(scope): descriptive commit message
 | `docs(environment): document development environment and verification results` | `docs/CONFIGURATION_AND_DEPENDENCIES.md`, `docs/DEVELOPMENT_ROADMAP.md`, `docs/TESTING_AND_VALIDATION_REPORTS.md`, `docs/DEBUGGING_AND_KNOWN_ISSUES.md`, `docs/EXECUTION_LOG.md`, `docs/GIT_VERSION_CONTROL.md` | Local only |
 | `docs(environment): complete Phase 1 environment audit and mark phase done` | `docs/CONFIGURATION_AND_DEPENDENCIES.md`, `docs/TESTING_AND_VALIDATION_REPORTS.md`, `docs/DEVELOPMENT_ROADMAP.md`, `docs/DEBUGGING_AND_KNOWN_ISSUES.md`, `docs/EXECUTION_LOG.md`, `docs/GIT_VERSION_CONTROL.md` | Local only |
 
+### Phase 2 – Sensor Setup (2026-12-27)
+| Commit Message | Scope / Files | Push Status |
+| :--- | :--- | :--- |
+| `docs(hardware): document PZEM-004T V3 specs and ESP32 UART interface` | `docs/HARDWARE_AND_CIRCUIT_DESIGN.md` | Local only |
+| `docs(simulation): define virtual sensor requirements and profiles` | `docs/VIRTUAL_SENSOR_SIMULATION.md` | Local only |
+| `docs(architecture): establish common sensor data specification and align MQTT` | `docs/SYSTEM_ARCHITECTURE.md`, `docs/DATA_FLOW_AND_COMMUNICATION.md`, `docs/MQTT_PROTOCOL_SPECIFICATION.md` | Local only |
+| `docs(sensors): record Phase 2 Task 1 progress and validation report` | `docs/DEVELOPMENT_ROADMAP.md`, `docs/EXECUTION_LOG.md`, `docs/TESTING_AND_VALIDATION_REPORTS.md`, `docs/GIT_VERSION_CONTROL.md` | Local only |
+
 *Subsequent commits will be recorded here as development executes.*
 
 ---
