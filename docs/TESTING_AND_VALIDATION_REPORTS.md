@@ -410,7 +410,15 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Phase:** Phase 9 – Data Logging (Task 1)
 - **Test Environment:** Documentation / Design Review Only (no SQLite code, schema, or tests created)
 - **Checks Performed:** Inspected `backend/database/` (`.gitkeep` only), `.gitignore` (`*.db`, `*.sqlite*`, `data/*` already excluded), and actual Phase 1–8 models. Authored complete Phase 9 architecture in `DATABASE_DESIGN.md` covering SQLite rationale, ER diagram, repository layout, duplicate prevention, decimal-as-TEXT tariff snapshots, synchronous atomic writes, restart recovery, retention, security, and temporary-DB testing plan.
-- **Result:** **PASS** (Design complete; implementation deferred to Phase 9 Task 2).
+- **Result:** **PASS**
+
+### Report — Phase 9, Task 2: Database Schema & Repository Design Tests (2026-12-27)
+- **Phase:** Phase 9 – Data Logging (Task 2)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`; `tmp_path` temporary SQLite DBs only)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
+- **Actual Result:** **`315 passed in 3.08s`** (`5` new test functions covering 23 scenarios in `tests/unit/test_database_schema.py` + `310` existing tests; `0` failed). Verified default/env/relative/absolute/invalid path resolution, no import-time DB creation, parent dir creation, all 9 tables, schema version recording, idempotent init, FK/busy_timeout/WAL pragmas, FK/CHECK/UNIQUE constraints (including adjacent energy intervals & `alert_events` dedup), atomic migration rollback, unsupported schema version error, and repository Protocol imports.
+- **Note:** Full repository CRUD and live pipeline persistence are not yet implemented (deferred to Tasks 3–5).
+- **Result:** **PASS** (Task 3 not started).
 
 ---
 

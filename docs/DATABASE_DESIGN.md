@@ -2,9 +2,9 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Phase:** Phase 9 – Data Logging (Task 1 – Requirements and Architecture)
+- **Phase:** Phase 9 – Data Logging (Task 2 – Database Schema & Repository Design Implemented)
 - **Database Engine:** SQLite 3 (Python built-in `sqlite3`)
-- **Status:** **Planned, Not Implemented** (`backend/database/` contains `.gitkeep` only; no database file, schema, or repository code exists yet)
+- **Status:** **Schema, Connection, Migrations & Repository Contracts Implemented** (`315/315` tests passing). **Not yet implemented:** repository CRUD implementations (Task 3), pipeline persistence integration (Task 4), cost/alert persistence wiring (Task 5).
 
 ---
 
@@ -268,12 +268,12 @@ Future Phase 9 tests must use `tmp_path` SQLite files (never the user's real DB)
 - **Energy Interval Identity:** Derived `(device_id, source, interval_start_utc, interval_end_utc, status)` prevents rejecting adjacent intervals while blocking duplicate replays across restarts.
 
 ### Approved Task Division
-- **Task 2 – Database Schema and Repository Design:**
-  - Database connection and configuration foundation (`SQLITE_DB_PATH` resolution/validation).
-  - Schema creation, versioned migrations (`schema_migrations`), constraints, indexes, and foreign-key enforcement.
-  - Database initialization and integrity checks.
-  - Repository interfaces / protocols and contracts only (no full CRUD implementations yet).
-- **Task 3 – SQLite Storage Layer Implementation:**
+- **Task 2 – Database Schema and Repository Design (**Implemented**):**
+  - `backend/database/database.py` — `SQLITE_DB_PATH` resolution/validation (`data/energy_monitoring.db` default), `connect_sqlite()` (FKs, busy timeout, WAL mode), `managed_connection()`.
+  - `backend/database/schema.py` — `schema_migrations`, v1 DDL for all 9 tables, constraints, CHECKs, 7 query indexes, atomic `apply_migrations()`, `verify_integrity()`, and explicit `initialize_database()`.
+  - `backend/database/interfaces.py` — `Protocol` contracts (`MeasurementRepository`, `PowerRepository`, `EnergyRepository`, `CostRepository`, `AlertRepository`).
+  - `backend/database/__init__.py` — Clean public exports with zero import-time filesystem side effects.
+- **Task 3 – SQLite Storage Layer Implementation (**Pending**):**
   - Full repository CRUD implementations.
   - Serialization and deserialization mapping.
   - Transactional multi-table cycle writes and database error handling.

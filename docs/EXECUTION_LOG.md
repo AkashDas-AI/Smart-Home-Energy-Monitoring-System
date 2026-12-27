@@ -507,6 +507,17 @@
 - **Review Corrections (2026-12-27):** Updated `docs/DATABASE_DESIGN.md` to add separate `alert_events` history table, interval-based energy uniqueness key `(device_id, source, interval_start_utc, interval_end_utc, status)`, confirmed `SQLITE_DB_PATH` / `data/energy_monitoring.db`, automatic device registration on first valid observation, and explicit Task 2 vs. Task 3 boundaries.
 - **Next Step:** Await final review of Task 1 corrections before starting Phase 9, Task 2.
 
+### 2026-12-27 — Phase 9, Task 2: Database Schema & Repository Design
+- **Phase:** Phase 9 – Data Logging
+- **Actions Performed:**
+  - Created `backend/database/database.py` (`SQLITE_DB_PATH` config, `resolve_database_path()`, `connect_sqlite()` with FKs/busy_timeout/WAL, `managed_connection()`).
+  - Created `backend/database/schema.py` (`schema_migrations`, v1 schema for all 9 tables, CHECK/UNIQUE/FK constraints, 7 indexes, atomic `apply_migrations()`, `verify_integrity()`, `initialize_database()`).
+  - Created `backend/database/interfaces.py` (`MeasurementRepository`, `PowerRepository`, `EnergyRepository`, `CostRepository`, `AlertRepository` Protocols) and `backend/database/__init__.py`.
+  - Created `tests/unit/test_database_schema.py` (temporary DBs only) and ran full suite (`315 passed in 3.08s`).
+  - Updated `DATABASE_DESIGN.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Scope Boundary:** No repository CRUD implementations or pipeline persistence added (deferred to Tasks 3–5).
+- **Next Step:** Await review before starting Phase 9, Task 3.
+
 ---
 
 ## Entry Template (For Future Phases)
