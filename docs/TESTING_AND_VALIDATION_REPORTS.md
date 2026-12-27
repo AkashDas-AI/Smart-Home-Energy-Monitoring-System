@@ -432,7 +432,7 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Phase:** Phase 9 – Data Logging (Task 4)
 - **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`; `tmp_path` temporary SQLite DBs only)
 - **Commands Run:** `.\.venv\Scripts\python.exe -m pytest tests/unit/test_persistence_integration.py -v` and `.\.venv\Scripts\python.exe -m pytest -q`
-- **Actual Results:** Focused suite **`4 passed in 0.32s`**; full regression suite **`326 passed in 3.17s`** (`0` failed). Verified end-to-end provider cycle persistence (`sensor_measurements`, `power_records`, `energy_records` with `initialized`/`integrated`), atomic rollback leaving zero partial rows on mid-transaction failure, failure isolation keeping collection & alerts alive with `persistence_status`/`persistence_error`, multi-device energy restart recovery excluding `initialized`/`skipped` without double-counting, empty DB safety, and DB error handling during restore.
+- **Actual Results:** Focused suite **`6 passed in 1.57s`**; full regression suite **`328 passed in 4.05s`** (`0` failed). Verified end-to-end provider cycle persistence (`sensor_measurements`, `power_records`, `energy_records`), default dashboard startup wiring in `dashboard/state.py` via `SQLITE_DB_PATH`, automatic energy restoration **before** first new sample on fresh session startup, atomic rollback, failure isolation (both DB init failure and cycle write failure), multi-device recovery excluding `initialized`/`skipped` without double-counting, empty DB safety, and explicit disabled opt-out.
 - **Note:** Cost/alert persistence wiring and historical dashboard analytics belong to Task 5.
 - **Result:** **PASS** (Task 5 not started).
 

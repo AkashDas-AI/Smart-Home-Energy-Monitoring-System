@@ -4,7 +4,7 @@
 - **Author:** Akash Das
 - **Phase:** Phase 9 – Data Logging (Task 4 – Measurement, Power & Energy Logging Integration Implemented)
 - **Database Engine:** SQLite 3 (Python built-in `sqlite3`)
-- **Status:** **Schema, All 5 Repositories, `PersistenceCoordinator`, Pipeline Integration & Energy Restart Recovery Implemented** (`326/326` tests passing). **Not yet implemented:** cost/alert persistence wiring & dashboard historical analytics (Task 5), Phase 9 final checkpoint (Task 6).
+- **Status:** **Schema, All 5 Repositories, `PersistenceCoordinator`, Default App Persistence Wiring & Automatic Startup Energy Recovery Implemented** (`328/328` tests passing). **Not yet implemented:** cost/alert persistence wiring & dashboard historical analytics (Task 5), Phase 9 final checkpoint (Task 6).
 
 ---
 

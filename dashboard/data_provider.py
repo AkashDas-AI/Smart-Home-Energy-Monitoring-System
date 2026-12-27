@@ -78,6 +78,7 @@ class LocalSimulationDataProvider:
         alert_rules: Iterable[AlertRule] = DEFAULT_ALERT_RULES,
         alert_history_limit: int = 200,
         persistence_coordinator: PersistenceCoordinator | None = None,
+        persistence_init_error: str | None = None,
         refresh_interval_s: float = DEFAULT_REFRESH_INTERVAL_S,
         history_limit: int = DEFAULT_HISTORY_LIMIT,
         monotonic_fn: Callable[[], float] = time.monotonic,
@@ -114,6 +115,7 @@ class LocalSimulationDataProvider:
 
         self.simulator: VirtualHomeSimulator | None = None
         self.persistence_coordinator = persistence_coordinator
+        self._persistence_init_error = persistence_init_error
         self.energy_processor = EnergyCalculationProcessor(calculator=EnergyCalculator())
         if self.persistence_coordinator is not None:
             self.persistence_coordinator.restore_energy_calculator(
@@ -305,12 +307,12 @@ class LocalSimulationDataProvider:
             "persistence_status": (
                 self.persistence_coordinator.last_status
                 if self.persistence_coordinator is not None
-                else "disabled"
+                else ("failed" if self._persistence_init_error else "disabled")
             ),
             "persistence_error": (
                 self.persistence_coordinator.last_error
                 if self.persistence_coordinator is not None
-                else None
+                else self._persistence_init_error
             ),
             "tariff_configured": self.tariff is not None,
         }

@@ -254,6 +254,7 @@ type(scope): descriptive commit message
 | `feat(dashboard): integrate optional measurement, power and energy logging` | `dashboard/data_provider.py` | Local only |
 | `test(storage): cover persistence transactions and restart recovery` | `tests/unit/test_persistence_integration.py` | Local only |
 | `docs(storage): document pipeline logging integration` | `docs/DATABASE_DESIGN.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, `GIT_VERSION_CONTROL.md` | Local only |
+| `fix(storage): enable default persistence and startup energy recovery` | `dashboard/state.py`, `dashboard/data_provider.py`, tests, updated `docs/` | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

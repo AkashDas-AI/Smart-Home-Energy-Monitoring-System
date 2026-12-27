@@ -131,9 +131,13 @@ def test_alert_processing_error_does_not_crash_collection() -> None:
     assert provider.get_alert_summary()["error"] is not None
 
 
-def test_session_state_preserves_alert_manager_and_history_rows_helper(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_session_state_preserves_alert_manager_and_history_rows_helper(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path,
+) -> None:
     import dashboard.state as state_module
 
+    monkeypatch.setenv("SQLITE_DB_PATH", str(tmp_path / "alert_session.db"))
     fake_session: dict[str, object] = {}
     monkeypatch.setattr(state_module.st, "session_state", fake_session)
 

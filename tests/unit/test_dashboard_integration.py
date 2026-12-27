@@ -111,9 +111,13 @@ def test_invalid_provider_config_raises() -> None:
         LocalSimulationDataProvider(history_limit=0)
 
 
-def test_get_or_create_provider_preserves_session_state(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_get_or_create_provider_preserves_session_state(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path,
+) -> None:
     import dashboard.state as state_module
 
+    monkeypatch.setenv("SQLITE_DB_PATH", str(tmp_path / "session.db"))
     fake_session: dict[str, object] = {}
     monkeypatch.setattr(state_module.st, "session_state", fake_session)
 

@@ -190,3 +190,63 @@ def test_restore_empty_db_and_corrupted_path_safe(tmp_path: Path) -> None:
     assert bad_coord.restore_energy_calculator(calc) == {}
     assert bad_coord.last_status == "failed"
     assert bad_coord.last_error is not None
+
+
+def test_normal_app_startup_enables_persistence_and_restores_before_first_sample(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    import dashboard.state as state_module
+
+    db_file = tmp_path / "startup.db"
+    monkeypatch.setenv("SQLITE_DB_PATH", str(db_file))
+    assert not db_file.exists()
+
+    # Session 1: normal dashboard startup enables persistence automatically
+    session1: dict[str, object] = {}
+    monkeypatch.setattr(state_module.st, "session_state", session1)
+    p1 = state_module.get_or_create_provider()
+    assert p1.persistence_coordinator is not None
+    assert p1.persistence_coordinator.db_path == db_file.resolve()
+    assert db_file.exists()
+
+    assert p1.sample_if_due(force=True) is True
+    # Advance clock deterministically for an integrated interval
+    p1._monotonic_fn = lambda: 10.0  # type: ignore[method-assign]
+    p1._clock_fn = lambda: T0 + timedelta(seconds=10)  # type: ignore[method-assign]
+    # Use a deterministic timestamp >= first sample's closing ts
+    first_ts = datetime.fromisoformat(p1._last_sample_ts.replace("Z", "+00:00"))  # type: ignore[union-attr]
+    p1._clock_fn = lambda: first_ts + timedelta(seconds=10)  # type: ignore[method-assign]
+    assert p1.sample_if_due(force=True) is True
+    expected_snapshot = p1.get_energy_snapshot()
+    assert sum(expected_snapshot.values()) > 0.0
+
+    # Session 2: fresh session automatically restores energy BEFORE first new sample
+    session2: dict[str, object] = {}
+    monkeypatch.setattr(state_module.st, "session_state", session2)
+    p2 = state_module.get_or_create_provider()
+    restored_snapshot = p2.get_energy_snapshot()
+    for dev_id, expected_kwh in expected_snapshot.items():
+        assert restored_snapshot[dev_id] == pytest.approx(expected_kwh)
+
+
+def test_app_startup_db_init_failure_does_not_crash_and_disabled_opt_out(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    import dashboard.state as state_module
+
+    # Point SQLITE_DB_PATH to a directory so initialization fails
+    monkeypatch.setenv("SQLITE_DB_PATH", str(tmp_path))
+    session: dict[str, object] = {}
+    monkeypatch.setattr(state_module.st, "session_state", session)
+    p = state_module.get_or_create_provider()
+    assert p.persistence_coordinator is None
+    assert p.get_status()["persistence_status"] == "failed"
+    assert p.get_status()["persistence_error"] is not None
+    assert p.sample_if_due(force=True) is True
+
+    # Explicit opt-out keeps persistence disabled
+    p_disabled = LocalSimulationDataProvider(persistence_coordinator=None)
+    assert p_disabled.get_status()["persistence_status"] == "disabled"
+    assert p_disabled.get_status()["persistence_error"] is None

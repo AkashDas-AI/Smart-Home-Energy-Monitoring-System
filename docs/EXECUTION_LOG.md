@@ -540,6 +540,7 @@
   - Created `tests/unit/test_persistence_integration.py` (focused `4 passed in 0.32s`; full suite `326 passed in 3.17s`).
   - Updated `DATABASE_DESIGN.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
 - **Scope Boundary:** Cost/alert persistence and historical dashboard analytics deferred to Task 5.
+- **Integration Corrections (2026-12-27):** Enabled `PersistenceCoordinator()` by default in `dashboard/state.py` (`get_or_create_provider(enable_persistence=True)`) using `SQLITE_DB_PATH` with safe DB init failure isolation (`persistence_init_error` surfaced via `get_status()`), guaranteeing automatic energy recovery before first new sample. Added startup/failure tests; full suite `328 passed in 4.05s`.
 - **Next Step:** Await review before starting Phase 9, Task 5.
 
 ---
