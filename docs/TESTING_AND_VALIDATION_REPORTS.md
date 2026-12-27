@@ -372,7 +372,15 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
 - **Actual Result:** **`291 passed in 3.31s`** (`33` new deterministic test cases in `tests/unit/test_alert_models.py` + `258` existing tests; `0` failed). Verified enums (`AlertCategory`, `AlertSeverity`, `AlertStatus`), empty `DEFAULT_ALERT_RULES`, valid/invalid `AlertRule` cases (including hysteresis, voltage range, `NaN`/`Inf`, negative, unit/operator mismatches, duplicate `rule_id`), `Alert` model timestamp/status consistency, and deterministic `to_dict()` / `from_mapping()` round-trips.
 - **Note:** All numeric test thresholds are illustrative fixtures only, not electrical safety limits. Detection engine and lifecycle transitions are not yet implemented.
-- **Result:** **PASS** (Task 3 and later not started).
+- **Result:** **PASS**
+
+### Report — Phase 8, Task 3: Alert Detection Engine Tests (2026-12-27)
+- **Phase:** Phase 8 – Alert Generation (Task 3)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`; no `AppTest`, no real-time sleeps)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
+- **Actual Result:** **`299 passed in 3.63s`** (`8` new test functions covering 25+ scenarios in `tests/unit/test_alert_detection.py` + `291` existing tests; `0` failed). Verified empty default rules, `>`/`>=` operators, household & appliance scopes, target filtering, consecutive reading reset, timestamp-based duration, duplicate/out-of-order guards, non-finite measurement rejection, integrated-only deduplicated high-energy detection, voltage range + hysteresis band, single-threshold hysteresis, abnormal usage, data quality (`CollectionResult` + `data_age_s`), multi-device isolation, and `.reset()`.
+- **Note:** Lifecycle manager, cooldowns, and dashboard Alerts UI are not yet implemented.
+- **Result:** **PASS** (Task 4 and later not started).
 
 ---
 

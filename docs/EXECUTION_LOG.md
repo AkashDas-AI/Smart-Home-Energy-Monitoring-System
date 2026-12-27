@@ -456,6 +456,16 @@
 - **Dependencies / Persistence:** No new dependencies; no detection engine, UI page, or database persistence added.
 - **Next Step:** Await review before starting Phase 8, Task 3.
 
+### 2026-12-27 — Phase 8, Task 3: Alert Detection Engine
+- **Phase:** Phase 8 – Alert Generation
+- **Actions Performed:**
+  - Created `backend/alerts/detection.py` (`DetectionOutcome`, `DetectionResult`, `AlertDetectionEngine`) and exported via `backend/alerts/__init__.py`.
+  - Implemented all 5 categories (`high_power`, `high_energy`, `voltage_anomaly`, `abnormal_usage`, `data_quality`), consecutive/duration tracking, duplicate/out-of-order guards, hysteresis holding/recovery, integrated-only energy deduplication, and `.reset()`.
+  - Created `tests/unit/test_alert_detection.py` and ran full suite (`299 passed in 3.63s`).
+  - Updated `ALERT_GENERATION_SYSTEM.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Scope Boundary:** No lifecycle manager, cooldowns, dashboard UI, MQTT publishing, or SQLite persistence added.
+- **Next Step:** Await review before starting Phase 8, Task 4.
+
 ---
 
 ## Entry Template (For Future Phases)

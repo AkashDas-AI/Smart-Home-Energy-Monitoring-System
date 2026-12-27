@@ -2,8 +2,8 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Phase:** Phase 8 – Alert Generation (Task 2 – Alert Models and Configuration Implemented)
-- **Status:** Enums, `Alert` model, validated `AlertRule` config (with optional recovery hysteresis), serialization, and empty `DEFAULT_ALERT_RULES` implemented in `backend/alerts/` (`291/291` tests passing). Detection engine, lifecycle manager, and dashboard UI not yet implemented.
+- **Phase:** Phase 8 – Alert Generation (Task 3 – Alert Detection Engine Implemented)
+- **Status:** Enums, `Alert` model, validated `AlertRule` config, empty `DEFAULT_ALERT_RULES`, and `AlertDetectionEngine` implemented in `backend/alerts/` (`299/299` tests passing). Lifecycle manager, cooldowns, and dashboard UI not yet implemented.
 
 ---
 
@@ -214,5 +214,16 @@ VirtualHomeSimulator
 - **Approved Design Decisions Applied:**
   1. Empty default rule list (no arbitrary electrical thresholds enabled automatically).
   2. Dedicated 6th **Alerts** dashboard page planned for later task (plus compact active-alert summary on Overview).
-  3. Optional recovery hysteresis fields included in `AlertRule` (detection/transition logic deferred to Tasks 3–4).
+  3. Optional recovery hysteresis fields included in `AlertRule` and consumed by Task 3 detection engine.
   4. Bounded in-memory/session-scoped state for Phase 8; no database persistence or external notifications.
+
+## 13. Task 3 Implementation Summary (`backend/alerts/detection.py`)
+
+- **Public API:** `DetectionOutcome` (`TRIGGERED`, `PENDING`, `HOLDING`, `CLEARED`), frozen `DetectionResult`, and `AlertDetectionEngine(rules=DEFAULT_ALERT_RULES)` exposing `.rules`, `.evaluate(...)`, and `.reset()`.
+- **Supported Categories:**
+  - `high_power` & `abnormal_usage`: appliance/household active power (`W`/`kW`, `>`/`>=`/`<`/`<=`). *Limitation:* rolling-baseline ratio and continuous-ON duration checks require rule fields not present in current `AlertRule`.
+  - `high_energy`: strictly consumes `status == "integrated"` `EnergyCalculationResult` records, deduplicated by `(device_id, normalized_utc_timestamp)`; instantaneous power never triggers energy rules.
+  - `voltage_anomaly`: evaluates finite `voltage_v` against `outside_range` with optional inner recovery band; missing/invalid voltages are ignored safely.
+  - `data_quality`: evaluates real `CollectionResult` errors/rejections, `PowerBatchResult.errors`, and optional `data_age_s` freshness.
+- **Consecutive, Duration, Hysteresis & Guards:** Independent per-`(rule_id, target_id)` state tracks consecutive counts (reset on recovery), timestamp-based `violation_duration_s`, duplicate/out-of-order rejection (`timestamp <= last_timestamp`), and hysteresis `HOLDING` vs. `CLEARED`.
+- **Scope Boundary:** No acknowledgement, resolution timestamps, cooldowns, live pipeline integration, dashboard Alerts page, or SQLite persistence yet.
