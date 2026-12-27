@@ -40,7 +40,7 @@ flowchart LR
     end
 
     ESP -->|"JSON (source: hardware)"| MQTT
-    SIM -->|"JSON (source: simulated)"| MQTT
+    SIM -->|"JSON (source: simulation)"| MQTT
     MQTT --> ING
     ING --> CALC
     CALC --> ALERT
@@ -70,9 +70,28 @@ The system is intentionally modular so that **Physical Hardware** and **Virtual 
 
 ---
 
-## 3. Key Design Principles
+## 3. Common Sensor Data Specification
 
-1. **Source Transparency:** Every reading carries an explicit `source` attribute (`simulated` or `hardware`) end-to-end—from edge payload to SQLite row to dashboard UI.
+Both the **Virtual Simulation** (`"source": "simulation"`) and **Physical ESP32 Hardware** (`"source": "hardware"`) implementations must emit measurements conforming to this unified schema:
+
+| Field | Data Type | Unit / Values | Required | Validation Rule |
+| :--- | :--- | :--- | :--- | :--- |
+| `device_id` | `string` | e.g., `sim-node-01`, `esp32-node-01` | Yes | Non-empty identifier string |
+| `timestamp` | `string` | ISO 8601 UTC (e.g., `2026-12-27T05:30:00Z`) | Yes | Valid UTC timestamp format |
+| `voltage_v` | `float` | Volt (`V`) | Yes | `> 0.0` (typical AC range `80–260 V`) |
+| `current_a` | `float` | Ampere (`A`) | Yes | `>= 0.0` (within sensor limit `0–100 A`) |
+| `active_power_w` | `float` | Watt (`W`) | Yes | `>= 0.0` |
+| `energy_kwh` | `float` | Kilowatt-hour (`kWh`) | Yes | `>= 0.0`, monotonically non-decreasing per session/register |
+| `power_factor` | `float` | Unitless | Yes | `0.0 <= power_factor <= 1.0` |
+| `frequency_hz` | `float` | Hertz (`Hz`) | Yes | `> 0.0` (typical `45–65 Hz`) |
+| `appliance_status` | `string` | e.g., `idle`, `normal`, `high_load`, `overload` | Optional | Descriptive load/state label |
+| `source` | `string` | `"simulation"` or `"hardware"` | Yes | Must strictly match one of the two allowed literals |
+
+---
+
+## 4. Key Design Principles
+
+1. **Source Transparency:** Every reading carries an explicit `source` attribute (`simulation` or `hardware`) end-to-end—from edge payload to SQLite row to dashboard UI.
 2. **Loose Coupling:** Producers communicate solely via MQTT; the backend and dashboard do not depend on whether data comes from hardware or simulation.
 3. **Deterministic Calculations:** Electrical formulas and billing logic live in isolated, testable Python functions.
 4. **Local-First Persistence:** SQLite provides zero-configuration, portable storage suited for single-node smart home deployments.
@@ -80,7 +99,7 @@ The system is intentionally modular so that **Physical Hardware** and **Virtual 
 
 ---
 
-## 4. Project Directory Organization
+## 5. Project Directory Organization
 
 The repository is organized into clear, decoupled directories supporting both virtual simulation and physical ESP32 hardware implementations:
 
@@ -109,7 +128,7 @@ The repository is organized into clear, decoupled directories supporting both vi
 
 ---
 
-## 5. Document Cross-References
+## 6. Document Cross-References
 
 - Data flow & sequence diagrams: [DATA_FLOW_AND_COMMUNICATION.md](DATA_FLOW_AND_COMMUNICATION.md)
 - Hardware edge details: [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md)

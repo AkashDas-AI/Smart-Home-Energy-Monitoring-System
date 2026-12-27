@@ -24,7 +24,7 @@ Topics explicitly separate **simulated** and **hardware** sources at the topic l
 
 | Purpose | Topic Pattern | Publisher | Subscriber | QoS | Retain |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Simulated Telemetry | `smarthome/energy/simulated/{device_id}/telemetry` | Virtual Simulator | Python Backend | `1` | `false` |
+| Simulated Telemetry | `smarthome/energy/simulation/{device_id}/telemetry` | Virtual Simulator | Python Backend | `1` | `false` |
 | Hardware Telemetry | `smarthome/energy/hardware/{device_id}/telemetry` | ESP32 | Python Backend | `1` | `false` |
 | Backend Wildcard Subscription | `smarthome/energy/+/+/telemetry` | — | Python Backend | `1` | — |
 | Device Status / LWT | `smarthome/energy/{source}/{device_id}/status` | Edge Node / Broker LWT | Backend & Dashboard | `1` | `true` |
@@ -40,14 +40,14 @@ Topics explicitly separate **simulated** and **hardware** sources at the topic l
 | :--- | :--- | :--- | :--- | :--- |
 | `timestamp` | string (ISO 8601 UTC) | Yes | e.g., `2026-12-27T04:10:00Z` | Time measurement was taken |
 | `device_id` | string | Yes | e.g., `sim-node-01`, `esp32-node-01` | Unique edge node identifier |
-| `source` | string | Yes | `"simulated"` or `"hardware"` | Explicitly distinguishes data origin |
+| `source` | string | Yes | `"simulation"` or `"hardware"` | Explicitly distinguishes data origin |
 | `voltage_v` | float | Yes | Volts (`V`) | RMS mains voltage |
 | `current_a` | float | Yes | Amperes (`A`) | RMS load current |
 | `active_power_w` | float | Yes | Watts (`W`) | Real active power |
-| `apparent_power_va` | float | Optional | Volt-Amperes (`VA`) | Computed if omitted |
+| `energy_kwh` | float | Yes | `kWh` | Cumulative energy consumption |
 | `power_factor` | float | Yes | `0.0` to `1.0` | Ratio of active to apparent power |
-| `frequency_hz` | float | Optional | Hertz (`Hz`) | Mains frequency (e.g., `50.0` or `60.0`) |
-| `energy_kwh` | float | Optional | `kWh` | Device-reported cumulative energy (hardware meter) |
+| `frequency_hz` | float | Yes | Hertz (`Hz`) | Mains frequency (e.g., `50.0` or `60.0`) |
+| `appliance_status` | string | Optional | e.g., `idle`, `normal`, `high_load`, `overload` | Current load/appliance state |
 
 ### 3.2 Example Payload — Virtual Simulation
 
@@ -55,13 +55,14 @@ Topics explicitly separate **simulated** and **hardware** sources at the topic l
 {
   "timestamp": "2026-12-27T04:10:00Z",
   "device_id": "sim-node-01",
-  "source": "simulated",
+  "source": "simulation",
   "voltage_v": 230.4,
   "current_a": 4.25,
   "active_power_w": 881.3,
-  "apparent_power_va": 979.2,
+  "energy_kwh": 0.412,
   "power_factor": 0.90,
-  "frequency_hz": 50.0
+  "frequency_hz": 50.0,
+  "appliance_status": "normal"
 }
 ```
 
@@ -75,10 +76,10 @@ Topics explicitly separate **simulated** and **hardware** sources at the topic l
   "voltage_v": 229.8,
   "current_a": 3.12,
   "active_power_w": 660.0,
-  "apparent_power_va": 717.0,
+  "energy_kwh": 14.325,
   "power_factor": 0.92,
   "frequency_hz": 50.0,
-  "energy_kwh": 14.325
+  "appliance_status": "normal"
 }
 ```
 
@@ -102,5 +103,5 @@ On unexpected disconnect, the broker publishes `"status": "offline"` via the con
 Messages are rejected and logged if:
 - Payload is not valid JSON.
 - Any required field is missing or null.
-- `source` is not `"simulated"` or `"hardware"`.
+- `source` is not `"simulation"` or `"hardware"`.
 - Numeric readings violate sanity bounds (e.g., negative voltage/current/power, or `power_factor` outside `[0.0, 1.0]`).
