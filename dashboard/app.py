@@ -30,6 +30,7 @@ from dashboard.pages.cost_analytics import render_cost_analytics_page
 from dashboard.pages.energy_analytics import render_energy_analytics_page
 from dashboard.pages.overview import render_overview_page
 from dashboard.pages.system_info import render_system_info_page
+from dashboard.state import get_or_create_provider
 
 
 def main() -> None:
@@ -41,12 +42,19 @@ def main() -> None:
         initial_sidebar_state="expanded",
     )
 
+    provider = get_or_create_provider()
+
     with st.sidebar:
         st.markdown(f"### {APP_ICON} {APP_TITLE}")
         st.caption(APP_DESCRIPTION)
         st.divider()
+        if st.button("Collect Sample Now", use_container_width=True):
+            provider.sample_if_due(force=True)
+        else:
+            provider.sample_if_due(force=False)
+        status = provider.get_status()
+        st.caption(f"Source: **{status['source'].upper()}** | Status: **{status['freshness']}**")
         st.caption(f"Author: **{PROJECT_AUTHOR}**")
-        st.caption("Mode: Foundation (No live data yet)")
 
     pages = [
         st.Page(

@@ -1,4 +1,4 @@
-"""Appliance Monitoring page (foundation placeholder — no live data yet).
+"""Appliance Monitoring page connected to the session simulation provider.
 
 Author: Akash Das
 """
@@ -7,23 +7,23 @@ from __future__ import annotations
 
 import streamlit as st
 
-from dashboard.components.tables import APPLIANCE_COLUMNS, render_appliance_table
-from dashboard.config import LIVE_INTEGRATION_NOTICE
+from dashboard.components.tables import render_appliance_table
+from dashboard.state import get_or_create_provider
 
 
 def render_appliances_page() -> None:
     """Render the Appliance Monitoring page."""
+    provider = get_or_create_provider()
+    status = provider.get_status()
+
     st.title("Appliances")
     st.caption(
-        "Detailed electrical monitoring per household appliance once a data provider is attached."
+        f"Data source: **{status['source'].upper()}** | Known appliances: **{status['known_appliances']}**"
     )
-    st.info(LIVE_INTEGRATION_NOTICE)
+    if status["error"]:
+        st.error(f"Pipeline status issue: {status['error']}")
 
-    st.subheader("Planned Measurement Fields")
-    st.write(", ".join(f"`{col}`" for col in APPLIANCE_COLUMNS))
-
-    st.subheader("Appliance Readings")
     render_appliance_table(
-        None,
-        empty_message="No appliance measurements collected yet. Fields shown above will populate once live monitoring is enabled.",
+        provider.get_latest_readings(),
+        empty_message="No appliance readings collected yet.",
     )
