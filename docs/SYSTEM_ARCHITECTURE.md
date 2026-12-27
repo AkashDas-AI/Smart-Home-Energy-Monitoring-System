@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Phase 9, Task 1 – Data Logging & SQLite Architecture Defined (**Planned, Not Implemented**; Phases 1–8 Completed at `310/310` tests passing)
+- **Status:** Phase 9, Task 4 – Measurement, Power & Energy SQLite Logging Integrated (`326/326` tests passing; `PersistenceCoordinator` + `EnergyCalculator.restore_device_state()`; cost/alert persistence & historical UI pending Task 5)
 
 ---
 

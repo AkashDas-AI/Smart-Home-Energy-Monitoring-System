@@ -426,7 +426,15 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
 - **Actual Result:** **`322 passed in 3.46s`** (`7` new test functions across 5 modules: `test_measurement_repository.py`, `test_power_repository.py`, `test_energy_repository.py`, `test_cost_repository.py`, `test_alert_repository.py` + `315` existing tests; `0` failed). Verified CRUD, UTC round-trips, partial unique indexes (`integrated` vs. `initialized`/`skipped`), integrated-only energy totals, `Decimal`-as-`TEXT` tariff/cost precision, immutable tariff hash reuse with targeted `ON CONFLICT(tariff_hash) DO NOTHING` (CHECK errors propagate), alert upsert + deduplicated chronological `alert_events`, FK error propagation (not swallowed), and atomic multi-repo rollback.
 - **Note:** Live pipeline persistence integration and dashboard historical analytics are not yet implemented (deferred to Tasks 4–5).
-- **Result:** **PASS** (Task 4 not started).
+- **Result:** **PASS**
+
+### Report — Phase 9, Task 4: Measurement, Power & Energy Logging Integration Tests (2026-12-27)
+- **Phase:** Phase 9 – Data Logging (Task 4)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`; `tmp_path` temporary SQLite DBs only)
+- **Commands Run:** `.\.venv\Scripts\python.exe -m pytest tests/unit/test_persistence_integration.py -v` and `.\.venv\Scripts\python.exe -m pytest -q`
+- **Actual Results:** Focused suite **`4 passed in 0.32s`**; full regression suite **`326 passed in 3.17s`** (`0` failed). Verified end-to-end provider cycle persistence (`sensor_measurements`, `power_records`, `energy_records` with `initialized`/`integrated`), atomic rollback leaving zero partial rows on mid-transaction failure, failure isolation keeping collection & alerts alive with `persistence_status`/`persistence_error`, multi-device energy restart recovery excluding `initialized`/`skipped` without double-counting, empty DB safety, and DB error handling during restore.
+- **Note:** Cost/alert persistence wiring and historical dashboard analytics belong to Task 5.
+- **Result:** **PASS** (Task 5 not started).
 
 ---
 

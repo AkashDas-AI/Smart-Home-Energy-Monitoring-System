@@ -530,6 +530,18 @@
 - **Conflict-Handling Fix (2026-12-27):** Replaced `INSERT OR IGNORE` in `SqliteCostRepository.save_tariff_snapshot()` with targeted `ON CONFLICT(tariff_hash) DO NOTHING` so CHECK/NOT NULL/unexpected DB errors propagate instead of being suppressed.
 - **Next Step:** Await review before starting Phase 9, Task 4.
 
+### 2026-12-27 — Phase 9, Task 4: Measurement, Power & Energy Logging Integration
+- **Phase:** Phase 9 – Data Logging
+- **Actions Performed:**
+  - Added `EnergyCalculator.restore_device_state()` in `backend/calculations/energy_calculator.py`.
+  - Created `backend/database/coordinator.py` (`PersistenceCycleResult`, `PersistenceCoordinator`) with single-transaction atomic cycle writes, failure isolation, health/error properties, and integrated-only energy restart recovery.
+  - Exported coordinator symbols from `backend/database/__init__.py`.
+  - Wired optional `persistence_coordinator` into `LocalSimulationDataProvider` (`dashboard/data_provider.py`), exposing `persistence_status` and `persistence_error` in `get_status()` (defaults to `None` / `"disabled"`).
+  - Created `tests/unit/test_persistence_integration.py` (focused `4 passed in 0.32s`; full suite `326 passed in 3.17s`).
+  - Updated `DATABASE_DESIGN.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Scope Boundary:** Cost/alert persistence and historical dashboard analytics deferred to Task 5.
+- **Next Step:** Await review before starting Phase 9, Task 5.
+
 ---
 
 ## Entry Template (For Future Phases)
