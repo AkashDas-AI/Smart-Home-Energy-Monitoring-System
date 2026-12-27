@@ -25,7 +25,16 @@ __pycache__/
 *.sqlite
 *.sqlite3
 *.log
-data/
+data/*
+!data/.gitkeep
+!data/sample/
+data/sample/*
+!data/sample/.gitkeep
+outputs/*
+!outputs/.gitkeep
+!outputs/reports/
+outputs/reports/*
+!outputs/reports/.gitkeep
 
 # ESP32 / PlatformIO / Arduino Build Artifacts
 .pio/
