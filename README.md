@@ -1,5 +1,6 @@
 # Smart Home Energy Monitoring System
 
+[![CI](https://github.com/AkashDas-AI/Smart-Home-Energy-Monitoring-System/actions/workflows/ci.yml/badge.svg)](https://github.com/AkashDas-AI/Smart-Home-Energy-Monitoring-System/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![MQTT](https://img.shields.io/badge/MQTT-Paho%20MQTT%20v2-660066?logo=eclipse-mosquitto&logoColor=white)
 ![Eclipse Mosquitto](https://img.shields.io/badge/Broker-Eclipse%20Mosquitto-3C5280)
@@ -359,7 +360,7 @@ A continuous integration workflow is defined in [.github/workflows/ci.yml](.gith
 - **Environment:** `ubuntu-latest` with Python `3.11`, pip caching, and read-only `contents: read` permissions.
 - **Checks:** Dependency installation from `requirements.txt`, Python bytecode compilation (`python -m compileall -q backend dashboard python_simulation tests`), and the full `pytest` suite (`python -m pytest -v`).
 - **Secrets / Hardware:** No `.env`, credentials, external MQTT broker, or physical hardware required.
-- **Status Badge:** Deferred until the GitHub repository is created and the first remote workflow run succeeds (Task 5).
+- **Status Badge:** Live badge added above after verifying the first passing remote CI run on `main`.
 
 For troubleshooting details, see [docs/GITHUB_ACTIONS_CI.md](docs/GITHUB_ACTIONS_CI.md).
 
