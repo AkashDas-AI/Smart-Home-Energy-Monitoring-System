@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Phase 8, Task 1 – Alert System Requirements & Architecture Defined (Phases 1–7 Completed; Alerts not yet implemented)
+- **Status:** Phase 8, Task 5 – Dashboard Alert Integration Implemented (`310/310` tests passing; 6-page Streamlit dashboard integrated with `AlertDetectionEngine` & `AlertLifecycleManager`; SQLite deferred to Phase 9)
 
 ---
 

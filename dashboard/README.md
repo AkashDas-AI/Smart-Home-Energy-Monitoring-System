@@ -3,7 +3,7 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Stack:** Python `3.11.0`, Streamlit `1.69.0`, Plotly `6.9.0`, Pandas `2.3.3`
-- **Status:** **Phase 7 – Dashboard Integration Completed** (`258/258` recorded tests passing + user-reported local browser verification of all 8 checks)
+- **Status:** **Phase 8 – Task 5 Dashboard Alert Integration Completed** (`310/310` tests passing; 6 pages; empty default alert rules)
 
 ## Purpose & Features
 Interactive Streamlit web dashboard for monitoring household electrical parameters, accumulated energy consumption (kWh), and optional tariff-based cost estimates derived from the existing Phase 2–6 simulation and calculation pipeline. Does **not** duplicate sensor, power, energy, or cost formulas, and never fabricates missing measurements or electricity tariff rates.
@@ -25,7 +25,8 @@ dashboard/
 │   ├── appliances.py          # Appliance Monitoring
 │   ├── energy_analytics.py    # Energy Analytics
 │   ├── cost_analytics.py      # Cost Analytics
-│   └── system_info.py         # System Information
+│   ├── system_info.py         # System Information
+│   └── alerts.py              # Alerts (active alerts, acknowledge, resolved history)
 └── README.md
 ```
 
@@ -42,9 +43,10 @@ All required packages (`streamlit`, `plotly`, `pandas`) are installed inside the
 3. **Energy Analytics (`energy_analytics.py`):** Total accumulated kWh, valid integrated / initialized / skipped / duplicate counts, UTC time range, appliance filter, `hourly`/`daily` UTC grouping toggle, appliance energy bar chart, UTC period bar chart, and summary table.
 4. **Cost Analytics (`cost_analytics.py`):** Tariff-aware household cost summary (`Decimal` precision, fixed charge applied once), appliance cost chart & table (excluding fixed charge), and UTC daily estimate with partial-period coverage notes. Displays explicit **Unavailable** state when `tariff=None`.
 5. **System Information (`system_info.py`):** Project metadata, active data source, freshness status, latest UTC timestamp, sampling eligibility interval, UI refresh mode, retained history count, tariff status, error summary, and stack details.
+6. **Alerts (`alerts.py`):** Displays active & acknowledged alerts with severity indicators, acknowledgement controls (`dashboard_user`), bounded resolved alert history, empty-rules state (`DEFAULT_ALERT_RULES = ()`), and error-safe subsystem status.
 
 ## Data Source, State & Refresh Behavior
-- **Simulation Source:** `LocalSimulationDataProvider` reuses `VirtualHomeSimulator` → `VirtualSimulatorProvider` → `DataCollectionManager` → `PowerCalculationSink` → `EnergyCalculationProcessor` → `EnergyCalculator` → `summarize_energy_results()` / `summarize_energy_by_period()` (and optional `TariffConfig` / `calculate_household_cost()` / `calculate_daily_cost()`).
+- **Simulation Source:** `LocalSimulationDataProvider` reuses `VirtualHomeSimulator` → `VirtualSimulatorProvider` → `DataCollectionManager` → `PowerCalculationSink` → `EnergyCalculationProcessor` → `EnergyCalculator` → `AlertDetectionEngine` → `AlertLifecycleManager` → Dashboard. Alert evaluation errors are caught and logged without interrupting collection.
 - **Session State Preservation:** `dashboard/state.py` stores one provider instance in `st.session_state["dashboard_simulation_provider"]`, preserving accumulated energy and bounded history (`deque(maxlen=300)` household power; `deque(maxlen=1200)` energy results) across reruns and page navigation.
 - **Sampling Eligibility vs. Refresh Mode:** The dashboard uses **manual / on-demand UI refresh** — it does **not** automatically rerun every 2 seconds. `DEFAULT_REFRESH_INTERVAL_S = 2.0` gates sampling eligibility inside `sample_if_due(force=False)` so normal reruns never collect duplicate samples. Clicking **Collect Sample Now** in the sidebar calls `sample_if_due(force=True)`.
 

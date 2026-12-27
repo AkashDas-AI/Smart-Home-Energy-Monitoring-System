@@ -2,8 +2,8 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Phase:** Phase 8 – Alert Generation (Task 4 – Alert Lifecycle and Management Implemented)
-- **Status:** Enums, `Alert` model, validated `AlertRule` config, `AlertDetectionEngine`, and `AlertLifecycleManager` implemented in `backend/alerts/` (`305/305` tests passing). Live pipeline integration and dashboard UI not yet implemented.
+- **Phase:** Phase 8 – Alert Generation (Task 5 – Dashboard Alert Integration Implemented)
+- **Status:** Alert models, rules, detection engine, lifecycle manager, and Streamlit dashboard integration (`Alerts` 6th page + `Overview` compact summary) implemented (`310/310` tests passing). Default rules remain empty (`DEFAULT_ALERT_RULES = ()`). SQLite persistence deferred to Phase 9.
 
 ---
 
@@ -235,3 +235,10 @@ VirtualHomeSimulator
 - **Acknowledgement:** Validates non-empty ID/actor and UTC timestamp; keeps alert active (`ACKNOWLEDGED`), is idempotent on repeat calls, raises `KeyError` for unknown IDs, and raises `AlertValidationError` for resolved alerts.
 - **Resolution & Cooldown:** `CLEARED` resolves a matching active/acknowledged alert (setting `resolved_at`), moves it to bounded `deque(maxlen=history_limit)` history, and records cooldown start. Post-resolution triggers within `rule.cooldown_s` (defaults safely to `0.0` if rule unknown) are suppressed and counted in `suppressed_count`; active updates are never blocked by cooldown.
 - **Storage Limitation:** Strictly in-memory only; SQLite persistence is deferred to Phase 9.
+
+## 15. Task 5 Implementation Summary (Dashboard Alert Integration)
+
+- **Provider Integration (`dashboard/data_provider.py`):** `LocalSimulationDataProvider` accepts optional `alert_rules` (defaults to empty `DEFAULT_ALERT_RULES = ()`) and constructs one `AlertDetectionEngine` and one `AlertLifecycleManager` using the exact same validated rule collection. Each eligible sample cycle invokes `_evaluate_alerts()` once after collection/power/energy processing (no rerun duplication). Alert evaluation exceptions are caught, logged, and surfaced via `alert_error` without interrupting collection.
+- **Session Ownership (`dashboard/state.py`):** Preserves the alert engine and lifecycle manager inside the session-scoped provider across all 6 pages and reruns.
+- **6th Dashboard Page (`dashboard/pages/alerts.py`):** Registered in `dashboard/app.py` and `dashboard/config.py` (`PAGE_LABELS`). Displays severity metrics, empty-rules explanation, active/acknowledged alerts with **Acknowledge** button (`dashboard_user`), and bounded resolved alert history (no fabricated demo alerts).
+- **Overview Summary (`dashboard/pages/overview.py`):** Displays compact active/critical/warning/info alert counts (or empty/no-rules note) linking users to the **Alerts** page.

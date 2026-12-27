@@ -388,7 +388,15 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
 - **Actual Result:** **`305 passed in 3.23s`** (`6` test functions covering all 28 lifecycle scenarios in `tests/unit/test_alert_lifecycle.py` + `299` existing tests; `0` failed). Verified init/history limit validation, pending/holding/trigger behavior, `first_detected_at` preservation, `peak_value`/`occurrence_count` updates, multi-device & multi-rule isolation, acknowledgement semantics/idempotency/errors, auto-resolution, repeat clear safety, cooldown suppression, reactivation after cooldown, bounded history trimming without dropping active alerts, and immutable tuple snapshots.
 - **Note:** Dashboard Alerts page, live pipeline integration, and SQLite persistence are not yet implemented.
-- **Result:** **PASS** (Task 5 and later not started).
+- **Result:** **PASS**
+
+### Report — Phase 8, Task 5: Dashboard Alert Integration Tests (2026-12-27)
+- **Phase:** Phase 8 – Alert Generation (Task 5)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`; no `AppTest` per `DASH-001`, no browser automation in sandbox)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
+- **Actual Result:** **`310 passed in 3.63s`** (`5` new integration tests in `tests/unit/test_dashboard_alert_integration.py` + updated 6-page count checks + `305` existing tests; `0` failed). Verified empty default rules, shared rule wiring to engine & lifecycle manager, rerun deduplication, acknowledgement persistence during continued violation, isolated provider alert state, error isolation when alert evaluation raises, session-state preservation, and empty history row formatting.
+- **Manual Browser Verification:** **Not performed** in sandbox (checklist provided for local run).
+- **Result:** **PASS** (Task 6 not started).
 
 ---
 

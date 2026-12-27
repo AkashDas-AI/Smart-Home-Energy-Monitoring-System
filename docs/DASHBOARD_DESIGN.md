@@ -3,7 +3,7 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Stack:** Streamlit (`1.69.0`), Plotly (`6.9.0`), Pandas (`2.3.3`) — already installed in `.venv`
-- **Status:** **Phase 7 – Dashboard Integration Completed** (`258/258` recorded tests passing + user-reported local browser verification of all 8 checks); Phase 8 Alerts UI planned per [ALERT_GENERATION_SYSTEM.md](ALERT_GENERATION_SYSTEM.md)
+- **Status:** **Phase 8 – Task 5 Dashboard Alert Integration Complete** (`310/310` tests passing; 6 pages including **Alerts** + compact **Overview** alert summary; `DEFAULT_ALERT_RULES = ()`)
 
 ---
 

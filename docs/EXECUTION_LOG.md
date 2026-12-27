@@ -476,6 +476,17 @@
 - **Scope Boundary:** No dashboard Alerts UI, live pipeline wiring, MQTT alert publishing, or SQLite persistence added.
 - **Next Step:** Await review before starting Phase 8, Task 5.
 
+### 2026-12-27 — Phase 8, Task 5: Dashboard Alert Integration
+- **Phase:** Phase 8 – Alert Generation
+- **Actions Performed:**
+  - Wired `AlertDetectionEngine` and `AlertLifecycleManager` into `LocalSimulationDataProvider` (`dashboard/data_provider.py`) with empty `DEFAULT_ALERT_RULES = ()`, single-evaluation-per-sample gating, error isolation (`alert_error`), and read-only accessors + `acknowledge_alert()`.
+  - Added 6th page `dashboard/pages/alerts.py`, registered it in `dashboard/app.py` and `dashboard/config.py`, and added compact alert summary to `dashboard/pages/overview.py`.
+  - Updated `dashboard/state.py` to pass `alert_rules=DEFAULT_ALERT_RULES` explicitly.
+  - Added `tests/unit/test_dashboard_alert_integration.py` and updated page-count checks (`5` → `6`); ran full suite (`310 passed in 3.63s`).
+  - Updated `dashboard/README.md` and `docs/` (`ALERT_GENERATION_SYSTEM.md`, `DASHBOARD_DESIGN.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, `GIT_VERSION_CONTROL.md`).
+- **Browser Verification:** Not performed in sandbox; checklist provided for local run.
+- **Next Step:** Await review before starting Phase 8, Task 6 (final documentation & Git checkpoint).
+
 ---
 
 ## Entry Template (For Future Phases)

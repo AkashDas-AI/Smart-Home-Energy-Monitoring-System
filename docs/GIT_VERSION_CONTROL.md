@@ -224,6 +224,10 @@ type(scope): descriptive commit message
 | `feat(alerts): implement alert lifecycle manager` | `backend/alerts/lifecycle.py`, `backend/alerts/__init__.py` | Local only |
 | `test(alerts): cover alert lifecycle and cooldown behavior` | `tests/unit/test_alert_lifecycle.py` | Local only |
 | `docs(alerts): document lifecycle management` | `docs/ALERT_GENERATION_SYSTEM.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, `GIT_VERSION_CONTROL.md` | Local only |
+| `feat(dashboard): integrate alert detection and lifecycle` | `dashboard/config.py`, `dashboard/data_provider.py`, `dashboard/state.py` | Local only |
+| `feat(dashboard): add alerts page and overview summary` | `dashboard/pages/alerts.py`, `dashboard/app.py`, `dashboard/pages/overview.py` | Local only |
+| `test(dashboard): cover alert integration and interactions` | `tests/unit/test_dashboard_alert_integration.py`, `test_dashboard_foundation.py`, `test_dashboard_validation.py` | Local only |
+| `docs(dashboard): document alert integration` | `dashboard/README.md`, updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 
