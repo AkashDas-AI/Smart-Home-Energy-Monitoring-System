@@ -12,6 +12,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | ENV-001 | Phase 1 | Hardware Tooling | Arduino IDE / `arduino-cli` not detected in PATH or default install paths. | Low | Open | Defer installation until physical ESP32 firmware phase; virtual simulation path is unaffected. |
 | ENV-002 | Phase 1 | Python `.venv` | Bundled `pip` inside `.venv` is `22.3` (notice shown that newer pip is available). | Info | Open | Functional as-is; optional upgrade (`python -m pip install --upgrade pip`) can be run later if needed. |
+| ENV-003 | Phase 1 | VS Code Config | `.vscode/settings.json` is excluded from Git via `.gitignore` (intentional to avoid committing local IDE settings). | Info | Resolved | Each collaborator can create `.vscode/settings.json` with `${workspaceFolder}/.venv/Scripts/python.exe` as documented. |
 
 ---
 
