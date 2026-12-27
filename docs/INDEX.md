@@ -1,0 +1,47 @@
+# Smart Home Energy Monitoring System — Technical Documentation Hub
+
+- **Project Name:** Smart Home Energy Monitoring System
+- **Project Author:** Akash Das
+- **Documentation Root:** `docs/`
+- **Current Phase:** Pre-Execution (Documentation Initialized)
+- **Date Initialized:** 2026-12-27
+- **Application Status:** Not started (no source code or dependencies installed yet)
+
+---
+
+## Purpose
+
+This `docs/` folder is the single source of truth for all technical documentation of the **Smart Home Energy Monitoring System**. Every architectural decision, hardware connection, electrical formula, virtual simulation detail, MQTT contract, database schema, configuration value, dependency, execution log, test report, and known issue is maintained strictly inside this folder throughout the 10-phase development roadmap.
+
+---
+
+## Documentation Directory
+
+| Document | Description | Status |
+| :--- | :--- | :--- |
+| [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) | Vision, objectives, scope, dual-mode design (Virtual vs. Hardware), and glossary | Initialized |
+| [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) | 10-phase development roadmap, deliverables, and validation gates | Initialized |
+| [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) | High-level system architecture, module breakdown, and component responsibilities | Initialized |
+| [DATA_FLOW_AND_COMMUNICATION.md](DATA_FLOW_AND_COMMUNICATION.md) | End-to-end data flow diagrams and sequence flows across all layers | Initialized |
+| [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md) | Physical ESP32 hardware specs, sensor selection, wiring, safety, and circuit diagrams | Planned / Initialized |
+| [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md) | Virtual sensor simulator design, load profiles, and hardware vs. simulated separation | Planned / Initialized |
+| [ELECTRICAL_CALCULATIONS_AND_BILLING.md](ELECTRICAL_CALCULATIONS_AND_BILLING.md) | Formulas for V, I, Active Power, Power Factor, kWh accumulation, and cost estimation | Initialized |
+| [MQTT_PROTOCOL_SPECIFICATION.md](MQTT_PROTOCOL_SPECIFICATION.md) | MQTT broker topology, topics, QoS, LWT, and JSON telemetry schemas | Initialized |
+| [DATABASE_DESIGN.md](DATABASE_DESIGN.md) | SQLite schema design, ER diagram, indexes, and retention rules | Initialized |
+| [DASHBOARD_DESIGN.md](DASHBOARD_DESIGN.md) | Real-time display, historical graphs, cost panels, source badges, and alert feed | Initialized |
+| [ALERT_GENERATION_SYSTEM.md](ALERT_GENERATION_SYSTEM.md) | High-consumption detection rules, severity levels, cooldown, and alert lifecycle | Initialized |
+| [CONFIGURATION_AND_DEPENDENCIES.md](CONFIGURATION_AND_DEPENDENCIES.md) | Installed dependencies, configuration schemas, and environment variables | Empty (Pre-Execution) |
+| [EXECUTION_LOG.md](EXECUTION_LOG.md) | Chronological development log of all actions and phase progress | Active |
+| [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md) | Testing strategy, validation procedures, and recorded test results | Active (Awaiting Execution) |
+| [DEBUGGING_AND_KNOWN_ISSUES.md](DEBUGGING_AND_KNOWN_ISSUES.md) | Known issues, debugging log, root-cause records, and troubleshooting guide | Active |
+| [GIT_VERSION_CONTROL.md](GIT_VERSION_CONTROL.md) | Git repository details, commit conventions, workflow, and phase-wise commit history | Active |
+
+---
+
+## Documentation Maintenance Rules
+
+1. **Single Location:** All technical documentation files reside exclusively inside `docs/`.
+2. **Naming Convention:** All file base names use `FULL_CAPITAL_LETTERS` with underscores and no numerical prefixes or assigned numbers.
+3. **Dual-Mode Clarity:** Virtual Simulation details and Physical ESP32 Hardware details are always documented separately and clearly labeled (`simulated` vs. `hardware`).
+4. **Live Updates:** Whenever a module, feature, sensor integration, MQTT topic, calculation, dashboard widget, alert rule, database table, or dependency changes, the corresponding document(s) and [EXECUTION_LOG.md](EXECUTION_LOG.md) must be updated in the same phase.
+5. **Traceability:** Every implemented feature must include corresponding verification/validation steps in [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md).

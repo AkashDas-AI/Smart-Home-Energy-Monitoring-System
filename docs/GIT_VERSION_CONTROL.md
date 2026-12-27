@@ -1,0 +1,109 @@
+# Git Version Control Management
+
+- **Project:** Smart Home Energy Monitoring System
+- **Author:** Akash Das
+- **Repository Type:** Local Git Repository (initialized via VS Code)
+- **Default / Current Branch:** `main`
+- **Remote Repository:** Not configured yet (pending GitHub repository connection)
+- **Last Updated:** 2026-12-27
+
+---
+
+## 1. Repository Initialization Details
+
+| Property | Value |
+| :--- | :--- |
+| Local Initialization | Initialized via VS Code |
+| Active Branch | `main` |
+| Remote Origin | None configured (`git remote -v` empty) |
+| Git Ignore File | `.gitignore` (excludes `.env`, venvs, `__pycache__`, `*.db`, logs, `.pio`, IDE/OS files) |
+| Working Tree Policy | Must remain clean after every meaningful development task |
+
+---
+
+## 2. Commit Message Convention
+
+All commits strictly follow the Conventional Commits style:
+
+```text
+type(scope): descriptive commit message
+```
+
+### Allowed Types
+| Type | Usage |
+| :--- | :--- |
+| `feat` | New functionality or feature implementation |
+| `fix` | Bug fixes and corrections |
+| `test` | Unit tests, integration tests, and validation |
+| `docs` | Technical documentation changes |
+| `refactor` | Code restructuring without changing intended behavior |
+| `chore` | Configuration, tooling, maintenance, and project setup |
+| `perf` | Performance improvements |
+
+### Rules
+- Keep commits small, logical, and atomic.
+- Never use vague messages (`updates`, `changes`, `final work`, `fixes`, etc.).
+- Separate unrelated changes into distinct commits.
+- Never commit secrets, API keys, credentials, virtual environments, caches, or runtime database files.
+- Never rewrite existing history or force-push without explicit user approval.
+
+---
+
+## 3. Git Workflow
+
+1. Check repository status (`git status`).
+2. Review diffs (`git diff`) before staging.
+3. Stage only intended files for a logical unit of work (`git add <files>`).
+4. Commit using `type(scope): descriptive commit message`.
+5. When a remote is configured, verify branch/remote and push (`git push origin main`).
+6. Confirm a clean working tree (`git status`).
+7. Update this document and `EXECUTION_LOG.md` for meaningful version-control milestones.
+
+---
+
+## 4. Phase-Wise Commit History
+
+### Initial Repository Baseline (2026-12-27)
+| Commit Message | Scope / Files | Push Status |
+| :--- | :--- | :--- |
+| `chore(git): add repository gitignore configuration` | `.gitignore` | Local only |
+| `docs(project): initialize smart home energy monitoring system documentation` | `docs/INDEX.md`, `docs/PROJECT_OVERVIEW.md` | Local only |
+| `docs(roadmap): define 10-phase development roadmap` | `docs/DEVELOPMENT_ROADMAP.md` | Local only |
+| `docs(architecture): document system architecture and data flow` | `docs/SYSTEM_ARCHITECTURE.md`, `docs/DATA_FLOW_AND_COMMUNICATION.md` | Local only |
+| `docs(hardware): document ESP32 hardware specifications and circuit design` | `docs/HARDWARE_AND_CIRCUIT_DESIGN.md` | Local only |
+| `docs(simulation): document virtual sensor simulation architecture` | `docs/VIRTUAL_SENSOR_SIMULATION.md` | Local only |
+| `docs(billing): document electrical calculations and cost estimation formulas` | `docs/ELECTRICAL_CALCULATIONS_AND_BILLING.md` | Local only |
+| `docs(communication): document MQTT protocol specification and payload schemas` | `docs/MQTT_PROTOCOL_SPECIFICATION.md` | Local only |
+| `docs(database): document SQLite database schema and indexing design` | `docs/DATABASE_DESIGN.md` | Local only |
+| `docs(dashboard): document monitoring dashboard layout and alert system` | `docs/DASHBOARD_DESIGN.md`, `docs/ALERT_GENERATION_SYSTEM.md` | Local only |
+| `docs(config): initialize configuration, logging, testing, and debugging docs` | `docs/CONFIGURATION_AND_DEPENDENCIES.md`, `docs/EXECUTION_LOG.md`, `docs/TESTING_AND_VALIDATION_REPORTS.md`, `docs/DEBUGGING_AND_KNOWN_ISSUES.md` | Local only |
+| `docs(git): document Git version control strategy and initial commit history` | `docs/GIT_VERSION_CONTROL.md`, `docs/INDEX.md`, `docs/EXECUTION_LOG.md` | Local only |
+
+*Subsequent commits for Phases 1–10 will be recorded here as development executes.*
+
+---
+
+## 5. Relevant Git Commands
+
+```powershell
+# Inspect repository status and history
+git status
+git log --oneline --decorate -n 20
+git remote -v
+
+# Stage and commit logical changes
+git add <file1> <file2>
+git commit -m "type(scope): descriptive commit message"
+
+# Connect remote GitHub repository (once created)
+git remote add origin <github-repo-url>
+git push -u origin main
+```
+
+---
+
+## 6. Unresolved Git-Related Issues
+
+| Issue | Details | Status |
+| :--- | :--- | :--- |
+| No remote repository configured | Local repository has no `origin` remote yet. Commits are safely stored locally until a GitHub repository URL is connected. | Open (Expected until GitHub setup) |
