@@ -168,7 +168,13 @@ In `python_simulation/sensors/virtual_sensor.py` (`VirtualEnergySensor._update_e
   - `EnergyCalculationProcessor(calculator, result_callback)` with `process_one()`, `process_batch()`, `handle_power_batch(power_batch)`, and `energy_snapshot()`.
   - Connects cleanly via `PowerCalculationSink(..., result_callback=energy_processor.handle_power_batch)` with **zero changes** to `PowerCalculationSink`, `DataCollectionManager`, or the 10-field MQTT schema.
 - Maintains independent in-memory state per device; **does not** read or double-count `VirtualEnergySensor`'s `energy_kwh` field.
-- Household aggregation (Task 4) is deferred to the next Phase 5 task.
+- `backend/calculations/energy_analysis.py` *(Task 4)*:
+  - `ApplianceEnergySummary` (frozen dataclass: `device_id`, `active_power_w`, `accumulated_energy_kwh`, `last_timestamp`, `integrated_interval_count`, `skipped_interval_count`, `warnings`).
+  - `HouseholdEnergySummary` (frozen dataclass: `total_energy_kwh`, `device_count`, `appliance_summaries`, `generated_at`, `warnings`).
+  - `aggregate_energy_snapshot(snapshot)` — sums unique device kWh without double counting.
+  - `summarize_energy_results(source, *, snapshot=None, generated_at=None)` — consumes `EnergyBatchResult` or iterables of `EnergyCalculationResult`, tracks integrated/skipped counts (never counting `"initialized"`), propagates incomplete-coverage warnings.
+  - `summarize_energy_by_period(source, *, period="hourly" | "daily")` — groups only `status == "integrated"` `delta_energy_kwh` into UTC buckets (`YYYY-MM-DDTHH:00:00Z` / `YYYY-MM-DD`), omitting missing buckets. *Limitation:* Intervals spanning a bucket boundary are attributed to their closing measurement timestamp.
+- Electricity billing/cost estimation remains deferred to **Phase 6**.
 
 ### 7.6 Planned Unit Test Cases (Phase 5, Task 2)
 - First measurement initialization (`delta = 0.0, status = "initialized"`).

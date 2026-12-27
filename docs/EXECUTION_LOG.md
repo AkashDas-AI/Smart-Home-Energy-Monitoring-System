@@ -288,6 +288,14 @@
   - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
 - **Next Step:** Await review before proceeding to Phase 5, Task 4.
 
+### 2026-12-27 — Phase 5, Task 4: Per-Appliance & Household Energy Analysis
+- **Phase:** Phase 5 – Energy Consumption Calculation
+- **Actions Performed:**
+  - Created `backend/calculations/energy_analysis.py` (`ApplianceEnergySummary`, `HouseholdEnergySummary`, `aggregate_energy_snapshot`, `summarize_energy_results`, `summarize_energy_by_period`) and exported via `backend/calculations/__init__.py`.
+  - Created `tests/unit/test_energy_analysis.py` and executed full regression suite (`185 passed in 0.42s`).
+  - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Next Step:** Await review before proceeding to Phase 5, Task 5 (final verification/checkpoint).
+
 ---
 
 ## Entry Template (For Future Phases)

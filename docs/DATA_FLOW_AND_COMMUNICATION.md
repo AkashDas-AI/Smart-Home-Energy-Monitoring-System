@@ -36,7 +36,7 @@ flowchart LR
 | MQTT Publisher & Sink | `backend/mqtt/client.py` (`MqttConfig`, `MqttPublisher`, `MqttMeasurementSink`, `build_telemetry_topic`) | **Implemented** (Phase 3 Task 4; verified with mocked tests + live local Mosquitto) |
 | MQTT Subscriber & Receiver | `backend/mqtt/subscriber.py` (`MqttSubscriber`, `SubscriberConfig`, `MeasurementReceiver`, `ReceiverStats`) | **Implemented** (Phase 3 Task 5; verified with mocked tests + live local Mosquitto E2E) |
 | Power Calculation Module | `backend/calculations/{power_calculator,processor,analysis}.py` (`calculate_power`, `PowerCalculationProcessor`, `PowerCalculationSink`, `analyze_power`) | **Implemented** (Phase 4; exposes derived results separately without altering MQTT payload) |
-| Energy Calculation Module | `backend/calculations/{energy_calculator,energy_processor}.py` (`EnergyCalculator`, `EnergyCalculationProcessor`, `EnergyBatchResult`) | **Implemented** (Phase 5 Tasks 2–3; plugged into `PowerCalculationSink.result_callback`; MQTT schema unchanged) |
+| Energy Calculation & Analysis | `backend/calculations/{energy_calculator,energy_processor,energy_analysis}.py` | **Implemented** (Phase 5 Tasks 2–4; per-device energy, household aggregation & UTC summaries; MQTT schema unchanged) |
 | SQLite Persistence & Dashboard | `backend/database/`, `dashboard/` | **Planned** (Phases 7 & 9) |
 
 ---

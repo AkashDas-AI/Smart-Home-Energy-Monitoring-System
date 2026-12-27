@@ -229,6 +229,13 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Actual Result:** **`180 passed in 0.44s`** (`3` new integration test functions in `tests/unit/test_energy_calculation_integration.py` + `177` existing tests; `0` failed). Verified batch processing, order preservation, snapshot isolation, empty batch, skipped & partial error handling, full `DataCollectionManager` → `PowerCalculationSink` → `EnergyCalculationProcessor` pipeline, and 10-field MQTT serialization compatibility.
 - **Result:** **PASS** (Phase 5 not yet marked complete).
 
+### Report — Phase 5, Task 4: Appliance & Household Energy Analysis Tests (2026-12-27)
+- **Phase:** Phase 5 – Energy Consumption Calculation (Task 4)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
+- **Actual Result:** **`185 passed in 0.42s`** (`5` new analysis tests in `tests/unit/test_energy_analysis.py` + `180` existing tests; `0` failed). Verified single/multi-appliance summaries, household totals, empty household, snapshot aggregation, non-double-counting, skipped/coverage warnings, hourly/daily UTC grouping, invalid energy rejection, and input immutability.
+- **Result:** **PASS** (Phase 5 not yet marked complete).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)

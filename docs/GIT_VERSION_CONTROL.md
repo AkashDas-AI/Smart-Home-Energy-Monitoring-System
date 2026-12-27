@@ -157,6 +157,9 @@ type(scope): descriptive commit message
 | `feat(energy): integrate energy calculation with data collection` | `backend/calculations/energy_processor.py`, `backend/calculations/__init__.py` | Local only |
 | `test(energy): add energy calculation integration tests` | `tests/unit/test_energy_calculation_integration.py` | Local only |
 | `docs(energy): document energy collection integration` | Updated `docs/` files | Local only |
+| `feat(energy): add appliance and household energy analysis` | `backend/calculations/energy_analysis.py`, `backend/calculations/__init__.py` | Local only |
+| `test(energy): add household energy analysis tests` | `tests/unit/test_energy_analysis.py` | Local only |
+| `docs(energy): document appliance and household energy analysis` | Updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 
