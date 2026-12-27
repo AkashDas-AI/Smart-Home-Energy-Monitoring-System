@@ -3,9 +3,9 @@
 - **Project Name:** Smart Home Energy Monitoring System
 - **Project Author:** Akash Das
 - **Documentation Root:** `docs/`
-- **Current Phase:** Phase 5 – Energy Consumption Calculation **Completed** (Ready for Phase 6 – Cost Estimation)
+- **Current Phase:** Phase 6 – Cost Estimation **Completed** (Ready for Phase 7 – Dashboard Integration)
 - **Date Initialized:** 2026-12-27
-- **Application Status:** Virtual sensor simulator, validator, collection engine, JSON serialization, MQTT publisher/subscriber/receiver, power calculation/analysis, and per-device/household energy calculation & analysis complete (`190/190` Python tests + live local Mosquitto E2E passing; no billing/DB/dashboard yet)
+- **Application Status:** Virtual sensor simulator, validator, collection engine, JSON serialization, MQTT publisher/subscriber/receiver, power/energy calculation & analysis, and tariff/cost estimation complete (`235/235` Python tests + live local Mosquitto E2E passing; no dashboard/alerts/DB yet)
 
 ---
 

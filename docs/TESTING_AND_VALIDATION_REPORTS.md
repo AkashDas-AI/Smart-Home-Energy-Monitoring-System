@@ -19,7 +19,7 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 | MQTT Smoke Test | Broker startup, publish/subscribe, LWT disconnect, JSON schema validation | Phase 3 | Passed (`107/107` unit + live Mosquitto E2E, 2026-12-27) |
 | Power Calculation Tests | Active/apparent/reactive power, PF analysis, integration & verification | Phase 4 | Passed (`162/162`, 2026-12-27) |
 | Energy Accumulation Tests | Per-device kWh integration, pipeline, household aggregation & UTC summaries | Phase 5 | Passed (`190/190`, 2026-12-27) |
-| Cost Estimation Tests | Flat & slab tariff billing math | Phase 6 | Pending |
+| Cost Estimation Tests | Flat tariffs, `Decimal`/`ROUND_HALF_UP`, household/daily/monthly periods & E2E | Phase 6 | Passed (`235/235`, 2026-12-27) |
 | Dashboard Tests | Real-time KPIs, source badges, historical Plotly charts | Phase 7 | Pending |
 | Alert Engine Tests | Static thresholds, sustained load, spike detection, cooldown | Phase 8 | Pending |
 | Data Logging Tests | SQLite schema, inserts, queries, reports | Phase 9 | Pending |
@@ -297,7 +297,15 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Verified:** Hand-calculated Examples A–E (`ROUND_HALF_UP`, no premature intermediate rounding), `ceil(duration_days)` daily fixed-charge boundaries (`12 h→1`, `24 h→1`, `24 h+1 s→2`, `30 d→30`), exact half-open tariff/period boundaries, mixed-tariff rejection, and full `VirtualHomeSimulator` → `DataCollectionManager` → `PowerCalculationSink` → `EnergyCalculationProcessor` → `summarize_energy_results()` → `calculate_household_cost()` + MQTT 10-field compatibility.
 - **Audit Note:** `TariffConfig.currency` checks 3-letter uppercase format (`^[A-Z]{3}$`), not full ISO 4217 membership.
 - **Defects Found:** None.
-- **Result:** **PASS** (Phase 6 not yet marked complete).
+- **Result:** **PASS** (Phase 6 complete).
+
+### Report — Phase 6, Task 6: Final Phase 6 Checkpoint (2026-12-27)
+- **Phase:** Phase 6 – Cost Estimation (**COMPLETED**)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q` and `import backend.calculations`
+- **Actual Result:** **`235 passed in 0.51s`** (`0` failed); public exports **`EXPORTS_OK 40`** (Task 5 run recorded `235 passed in 0.53s`).
+- **Phase 6 Commit Milestones:** `d27b506` (Task 1), `aff797c`/`9fd8abe`/`dc9d69a` (Task 2), `5c56951`/`fdeeac2`/`f17e551` (Task 3), `faf3579`/`5a75228`/`f3c5148` (Task 4), `8eea5ad`/`55dfa29` (Task 5).
+- **Retained Limitations:** `COST-001`, `COST-002`, `SIM-001`, `ENG-001`, `FW-001`, `FW-002`, `MQTT-001`, `ENV-001`, `ENV-002`.
+- **Result:** **PASS** — Phase 6 officially completed.
 
 ---
 
