@@ -73,9 +73,9 @@ VirtualHomeSimulator → VirtualSimulatorProvider → DataCollectionManager
 
 ## 4. Live-Update & State-Management Strategy
 
-- Store the simulator, `DataCollectionManager`, `PowerCalculationSink`, `EnergyCalculationProcessor`, and a bounded history buffer (e.g., `collections.deque(maxlen=300)` per device) inside Streamlit session/resource state so reruns **never** reset energy state or recreate the simulator.
+- Store the simulator, `DataCollectionManager`, `PowerCalculationSink`, `EnergyCalculationProcessor`, and a bounded history buffer (`collections.deque(maxlen=300)` for household power and `maxlen=300*4` for energy results) inside Streamlit session state (`dashboard/state.py`) so reruns **never** reset energy state or recreate the simulator.
 - Guard sampling with an elapsed monotonic timestamp check (`now - last_sample >= refresh_interval_s`) so UI widget interactions/reruns **never** trigger duplicate collection cycles.
-- Configurable refresh interval (default `2 s`) with manual Pause/Resume and Reset controls.
+- **Current Refresh Behavior (Task 3):** The dashboard uses **manual / on-demand refresh** — it does **not** automatically rerun every 2 seconds (no `st.fragment(run_every=...)`, auto-refresh dependency, or blocking sleep loop). `DEFAULT_REFRESH_INTERVAL_S = 2.0` controls **sampling eligibility only** when a rerun occurs (initial load, page navigation, widget interaction, or clicking **Collect Sample Now** in the sidebar).
 - Display stale-data indicator if age exceeds `3 × refresh_interval_s`.
 - **Persistence Limitation:** Session history is in memory only (`SIM-001`); durable multi-day/monthly persistence is deferred to **Phase 9 – Data Logging** (SQLite).
 
