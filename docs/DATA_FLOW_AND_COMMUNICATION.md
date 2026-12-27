@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Phase 3, Task 2 – Data Collection Engine Implemented & Tested (JSON & MQTT Pending)
+- **Status:** Phase 3, Task 3 – Collection Engine & JSON Serialization Implemented (MQTT Broker/Client Pending)
 
 ---
 
@@ -32,7 +32,8 @@ flowchart LR
 | Virtual Edge Generation | `VirtualHomeSimulator`, `VirtualEnergySensor` | **Implemented** (Phase 2) |
 | Validation Rules | `python_simulation/sensors/measurement_validator.py` | **Implemented** (Phase 2) |
 | Provider & Collection Engine | `SensorDataProvider`, `VirtualSimulatorProvider`, `DataCollectionManager`, `CollectionConfig`, `CollectionResult`, `MeasurementSink`, `InMemorySink` | **Implemented** (`python_simulation/collection/`, Phase 3 Task 2; `65/65` tests passing) |
-| JSON Serialization & MQTT Pub/Sub | `backend/mqtt/` | **Planned** (later Phase 3 tasks) |
+| JSON Serialization | `backend/mqtt/serialization.py` (`serialize_measurement`, `serialize_measurements`, `deserialize_measurement`) | **Implemented** (Phase 3 Task 3; broker-independent) |
+| MQTT Broker & Pub/Sub | Eclipse Mosquitto + MQTT client (`backend/mqtt/`) | **Planned** (later Phase 3 tasks) |
 | SQLite Persistence & Dashboard | `backend/database/`, `dashboard/` | **Planned** (Phases 7 & 9) |
 
 ---

@@ -163,6 +163,16 @@
 - **Dependencies / MQTT Status:** No new dependencies installed; no JSON serialization or MQTT code implemented.
 - **Next Step:** Await review before proceeding to Phase 3, Task 3.
 
+### 2026-12-27 — Phase 3, Task 3: Measurement Serialization & Data Formatting
+- **Phase:** Phase 3 – Data Collection
+- **Actions Performed:**
+  - Created `backend/__init__.py`, `backend/mqtt/__init__.py`, and `backend/mqtt/serialization.py` (`SerializationError`, `serialize_measurement`, `serialize_measurements`, `deserialize_measurement`).
+  - Reused `REQUIRED_FIELDS` and `validate_measurement()`; enforced strict unexpected-field rejection, `allow_nan=False`, deterministic canonical field order, and input immutability.
+  - Created `tests/unit/test_serialization.py` and executed full Python suite (`85 passed in 0.20s`).
+  - Updated `MQTT_PROTOCOL_SPECIFICATION.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `SYSTEM_ARCHITECTURE.md`, `DEVELOPMENT_ROADMAP.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **MQTT / Dependencies Status:** No MQTT broker/client implemented; no new dependencies installed.
+- **Next Step:** Await review before proceeding to Phase 3, Task 4.
+
 ---
 
 ## Entry Template (For Future Phases)

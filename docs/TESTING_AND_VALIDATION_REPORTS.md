@@ -126,6 +126,13 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Actual Result:** **`65 passed in 0.21s`** (`17` new data collection tests + `48` existing Phase 2 tests). Verified provider listing/collection, config validation, unknown device rejection, multi-device energy preservation, unavailable device partial cycle, `skip`/`stop_cycle` policies, per-device previous state isolation, provider/sink exceptions, consecutive failure reset & stop, stopped state, and monotonic scheduling without real sleep.
 - **Result:** **PASS** (JSON serialization and MQTT not yet implemented).
 
+### Report — Phase 3, Task 3: Measurement Serialization Unit Tests (2026-12-27)
+- **Phase:** Phase 3 – Data Collection (Task 3)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -v`
+- **Actual Result:** **`85 passed in 0.20s`** (`20` new serialization tests + `65` existing tests). Verified canonical field order, numeric types, determinism, immutability, invalid/missing field rejection, `NaN`/`Infinity` rejection, unexpected-field rejection, UTF-8 `str`/`bytes` round-trip, malformed/non-object JSON rejection, batch ordering, and atomic batch error rejection.
+- **Result:** **PASS** (MQTT communication not yet implemented).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)

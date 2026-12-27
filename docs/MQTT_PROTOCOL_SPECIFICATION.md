@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Protocol Baseline (Broker Not Yet Installed/Started; Collection Handoff Boundary Designed in Phase 3 Task 1)
+- **Status:** Phase 3, Task 3 – Broker-Independent JSON Serialization Implemented (`85/85` tests passing; MQTT Broker/Client Pending)
 
 ---
 
@@ -107,3 +107,19 @@ Messages are rejected and logged if:
 - `appliance_status` is not `"ON"` or `"OFF"`.
 - Any numeric field is `NaN`, infinite, non-numeric, negative (or `frequency_hz <= 0`), or violates `power_factor` in `[0.0, 1.0]`.
 - `OFF` reading reports non-zero `current_a` or `active_power_w`, or `ON` reading violates `P = V × I × PF` beyond tolerance.
+
+---
+
+## 5. Implemented JSON Serialization Layer (`backend/mqtt/serialization.py`)
+
+Implemented in Phase 3, Task 3 (completely broker-independent; **no MQTT client or broker connection yet**):
+
+- **`serialize_measurement(measurement, limits=None, expected_source=None) -> str`**
+  - Rejects unexpected keys (strict schema policy) and validates via `validate_measurement()`.
+  - Emits deterministic, compact UTF-8 JSON (`allow_nan=False`, canonical `REQUIRED_FIELDS` key order) without mutating the caller's mapping or recalculating electrical values.
+- **`serialize_measurements(measurements, limits=None, expected_source=None) -> str`**
+  - Validates every entry and emits a JSON array preserving input order; raises `SerializationError` on any invalid item (never returns partial batches).
+- **`deserialize_measurement(payload: str | bytes, limits=None, expected_source=None) -> dict`**
+  - Strictly decodes UTF-8 `bytes` or `str`, rejects malformed JSON, non-object JSON, non-standard constants (`NaN`, `Infinity`, `-Infinity`), unexpected keys, and invalid measurements.
+- **Exception Type:** `SerializationError(ValueError)`.
+- **Future MQTT Integration Boundary:** A future MQTT `MeasurementSink` will call `serialize_measurement()` on each validated reading returned by `DataCollectionManager` before publishing over Eclipse Mosquitto.

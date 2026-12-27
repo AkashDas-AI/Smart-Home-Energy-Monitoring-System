@@ -119,6 +119,9 @@ type(scope): descriptive commit message
 | `feat(collection): implement configurable data collection manager` | `python_simulation/collection/collector.py` | Local only |
 | `test(collection): add data collection unit tests` | `tests/unit/test_data_collection.py` | Local only |
 | `docs(collection): document data collection engine implementation` | Updated `docs/` files | Local only |
+| `feat(serialization): implement measurement JSON serializer and deserializer` | `backend/__init__.py`, `backend/mqtt/__init__.py`, `backend/mqtt/serialization.py` | Local only |
+| `test(serialization): add serialization and round-trip tests` | `tests/unit/test_serialization.py` | Local only |
+| `docs(serialization): document JSON measurement payload format` | Updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 
