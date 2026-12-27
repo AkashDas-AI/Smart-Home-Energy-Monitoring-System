@@ -14,11 +14,19 @@ from backend.calculations.power_calculator import (
     PowerCalculationResult,
     calculate_power,
 )
+from backend.calculations.processor import (
+    PowerBatchResult,
+    PowerCalculationProcessor,
+    PowerCalculationSink,
+)
 
 __all__ = [
     "DEFAULT_ABS_TOLERANCE_W",
     "DEFAULT_REL_TOLERANCE",
+    "PowerBatchResult",
     "PowerCalculationError",
+    "PowerCalculationProcessor",
     "PowerCalculationResult",
+    "PowerCalculationSink",
     "calculate_power",
 ]
