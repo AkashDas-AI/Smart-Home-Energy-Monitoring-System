@@ -128,6 +128,7 @@ type(scope): descriptive commit message
 | `feat(mqtt): implement reusable MQTT subscriber and receiver` | `backend/mqtt/subscriber.py`, `backend/mqtt/__init__.py` | Local only |
 | `test(mqtt): add subscriber and receiver unit tests` | `tests/unit/test_mqtt_subscriber.py` | Local only |
 | `docs(mqtt): document MQTT reception and integration results` | Updated `docs/` files | Local only |
+| `docs(phase3): finalize data collection and MQTT integration` | Phase 3 completion checkpoint across `docs/` | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

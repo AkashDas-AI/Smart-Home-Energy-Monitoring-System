@@ -16,7 +16,7 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 | Environment Audit | `.venv`, `pip check`, reproducibility, imports, VS Code config | Phase 1 | Passed (2026-12-27) |
 | Virtual Sensor Unit Tests | Profiles, ON/OFF, `P = V*I*PF`, kWh integration, gap guards, seed repeatability | Phase 2 | Passed (`48/48`, 2026-12-27) |
 | Firmware Interface Check | Abstract interface, mock adapter, explicit hardware placeholder | Phase 2 | Static complete; compilation unverified |
-| MQTT Smoke Test | Broker startup, publish/subscribe, LWT disconnect, JSON schema validation | Phase 3 | Pending |
+| MQTT Smoke Test | Broker startup, publish/subscribe, LWT disconnect, JSON schema validation | Phase 3 | Passed (`107/107` unit + live Mosquitto E2E, 2026-12-27) |
 | Power Calculation Tests | Active/apparent power, PF edge cases | Phase 4 | Pending |
 | Energy Accumulation Tests | kWh integration & persistence alignment | Phase 5 | Pending |
 | Cost Estimation Tests | Flat & slab tariff billing math | Phase 6 | Pending |
@@ -153,6 +153,13 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
   - Published all 4 virtual appliances through `DataCollectionManager` → `MqttMeasurementSink` → `MqttPublisher`, plus 1 malformed JSON payload directly to test safe rejection.
   - Actual Result: `ReceiverStats(received_count=5, decoded_count=4, accepted_count=4, rejected_count=1, topic_mismatch_count=0, duplicate_count=0, out_of_order_count=0, processing_error_count=0)`. All 4 appliances delivered intact; malformed payload rejected cleanly without crashing. Broker, publisher, and subscriber stopped cleanly.
 - **Result:** **PASS** (both mocked unit tests and live local broker E2E test verified).
+
+### Report — Phase 3, Task 6: Final Phase 3 Verification & Checkpoint (2026-12-27)
+- **Phase:** Phase 3 – Data Collection (**Completed**)
+- **Automated Python & Mocked Unit Tests:** `.\.venv\Scripts\python.exe -m pytest -v` → **`107 passed in 0.32s`** (`0` failed).
+- **Live Local Broker E2E Test (Eclipse Mosquitto):** Temporary localhost broker on `127.0.0.1:18833` (`allow_anonymous true`). Verified all 4 virtual appliances collected, serialized, published, received, deserialized, validated, and delivered intact; 1 malformed payload rejected safely (`ReceiverStats(received_count=5, decoded_count=4, accepted_count=4, rejected_count=1)`). All processes stopped cleanly.
+- **Unverified / Open Limitations:** `FW-001` (no C++ compiler), `FW-002` (no physical ESP32/PZEM hardware), `SIM-001` (in-memory energy reset until Phase 9), `MQTT-001` (auth/TLS not tested against a secured broker; localhost test used `allow_anonymous true`).
+- **Result:** **PASS** (Python & local Mosquitto E2E) / **COMPILATION & HARDWARE NOT VERIFIED**.
 
 ---
 

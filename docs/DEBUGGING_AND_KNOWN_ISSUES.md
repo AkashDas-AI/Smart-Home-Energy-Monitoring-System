@@ -16,6 +16,7 @@
 | SIM-001 | Phase 2 | Virtual Sensor | In-memory `energy_kwh` resets to `initial_energy_kwh` (`0.0`) on simulator restart (no persistence yet). | Info | Expected | Intended until Phase 9 (Data Logging / SQLite persistence). |
 | FW-001 | Phase 2 | ESP32 Firmware | No host C++ compiler (`g++`/`clang++`/`cl`) or Arduino IDE/PlatformIO installed; firmware syntax/compilation (including updated `energy_measurement.h`) not yet verified. | Low | Open | Compile `mock_pzem_sensor.cpp` / `main.ino` once a toolchain is installed. |
 | FW-002 | Phase 2 | Physical Hardware | No ESP32 or PZEM-004T V3 hardware available; `Pzem004tV3Adapter` returns `HARDWARE_UNAVAILABLE`. | Info | Expected | Physical integration deferred until hardware is available. |
+| MQTT-001 | Phase 3 | MQTT Security | Local Mosquitto E2E tests used unauthenticated localhost (`allow_anonymous true`); broker auth/TLS not yet verified against a secured broker. | Info | Open | Configure credentials and TLS before any non-localhost/LAN deployment. |
 
 ---
 
