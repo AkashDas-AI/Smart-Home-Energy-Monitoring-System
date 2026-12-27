@@ -145,6 +145,7 @@ type(scope): descriptive commit message
 | `docs(calculations): document power factor analysis` | Updated `docs/` files | Local only |
 | `test(calculations): verify power formulas and electrical edge cases` | `tests/unit/test_power_verification.py` | Local only |
 | `docs(calculations): record Phase 4 verification results` | Updated `docs/` files | Local only |
+| `docs(phase4): finalize power calculation documentation and completion record` | Phase 4 completion checkpoint across `docs/` | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

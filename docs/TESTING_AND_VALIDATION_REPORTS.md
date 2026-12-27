@@ -17,7 +17,7 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 | Virtual Sensor Unit Tests | Profiles, ON/OFF, `P = V*I*PF`, kWh integration, gap guards, seed repeatability | Phase 2 | Passed (`48/48`, 2026-12-27) |
 | Firmware Interface Check | Abstract interface, mock adapter, explicit hardware placeholder | Phase 2 | Static complete; compilation unverified |
 | MQTT Smoke Test | Broker startup, publish/subscribe, LWT disconnect, JSON schema validation | Phase 3 | Passed (`107/107` unit + live Mosquitto E2E, 2026-12-27) |
-| Power Calculation Tests | Active/apparent power, PF edge cases | Phase 4 | Pending |
+| Power Calculation Tests | Active/apparent/reactive power, PF analysis, integration & verification | Phase 4 | Passed (`162/162`, 2026-12-27) |
 | Energy Accumulation Tests | kWh integration & persistence alignment | Phase 5 | Pending |
 | Cost Estimation Tests | Flat & slab tariff billing math | Phase 6 | Pending |
 | Dashboard Tests | Real-time KPIs, source badges, historical Plotly charts | Phase 7 | Pending |
@@ -200,7 +200,14 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
   - Zero current (`230 V, 0 A, PF 0.0`): `P = 0 W, S = 0 VA, Q = 0 var, PF = 0.0, no_load`
 - **Verified Boundaries & Compatibility:** PF boundaries (`1.00`, `0.95`, `0.94`, `0.85`, `0.84`, `0.70`, `0.69`, `S=0`), zero voltage, tiny positive current, tolerance drift, and full compatibility with `serialize_measurement()`, `build_telemetry_topic()`, and `MeasurementReceiver` (`accepted=4, rejected=0`).
 - **Defects Found:** None.
-- **Result:** **PASS** (Phase 4 not yet marked complete).
+- **Result:** **PASS** (Phase 4 complete).
+
+### Report — Phase 4, Task 6: Final Phase 4 Checkpoint (2026-12-27)
+- **Phase:** Phase 4 – Power Calculation (**COMPLETED**)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
+- **Actual Result:** **`162 passed in 0.35s`** (`0` failed; `pytest-cov` not installed).
+- **Retained Open Limitations:** `FW-001` (no C++ compiler), `FW-002` (no physical ESP32/PZEM), `SIM-001` (in-memory energy reset until Phase 9), `MQTT-001` (auth/TLS not yet verified against a secured broker), `ENV-001`/`ENV-002`.
+- **Result:** **PASS** — Phase 4 officially completed.
 
 ---
 
