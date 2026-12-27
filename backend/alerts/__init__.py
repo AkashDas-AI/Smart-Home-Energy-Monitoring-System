@@ -16,6 +16,10 @@ from backend.alerts.detection import (
     DetectionOutcome,
     DetectionResult,
 )
+from backend.alerts.lifecycle import (
+    DEFAULT_HISTORY_LIMIT,
+    AlertLifecycleManager,
+)
 from backend.alerts.models import (
     ALLOWED_SOURCES,
     ALLOWED_UNITS_BY_CATEGORY,
@@ -33,9 +37,11 @@ __all__ = [
     "ALLOWED_SOURCES",
     "ALLOWED_UNITS_BY_CATEGORY",
     "DEFAULT_ALERT_RULES",
+    "DEFAULT_HISTORY_LIMIT",
     "Alert",
     "AlertCategory",
     "AlertDetectionEngine",
+    "AlertLifecycleManager",
     "AlertOperator",
     "AlertRule",
     "AlertScope",
