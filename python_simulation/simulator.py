@@ -13,7 +13,12 @@ from python_simulation.appliances.profiles import (
     ApplianceProfile,
     build_default_appliances,
 )
+from python_simulation.sensors.measurement_validator import (
+    ValidationLimits,
+    validate_measurement,
+)
 from python_simulation.sensors.virtual_sensor import (
+    SIMULATION_SOURCE,
     SimulationConfig,
     VirtualEnergySensor,
 )
@@ -51,10 +56,30 @@ class VirtualHomeSimulator:
                 config=sensor_config,
             )
 
-    def sample_all(self, timestamp: datetime | None = None) -> list[dict[str, Any]]:
+    def sample_all(
+        self,
+        timestamp: datetime | None = None,
+        validate: bool = False,
+        limits: ValidationLimits | None = None,
+    ) -> list[dict[str, Any]]:
         """Generate one reading from every configured virtual appliance sensor."""
         sample_ts = timestamp if timestamp is not None else datetime.now(timezone.utc)
-        return [sensor.read(sample_ts) for sensor in self.sensors.values()]
+        readings: list[dict[str, Any]] = []
+        for sensor in self.sensors.values():
+            reading = sensor.read(sample_ts)
+            if validate:
+                result = validate_measurement(
+                    reading,
+                    limits=limits,
+                    expected_source=SIMULATION_SOURCE,
+                )
+                if not result.is_valid:
+                    raise ValueError(
+                        f"Invalid simulated reading for {reading.get('device_id')}: "
+                        f"{'; '.join(result.errors)}"
+                    )
+            readings.append(reading)
+        return readings
 
     def run_steps(
         self,
