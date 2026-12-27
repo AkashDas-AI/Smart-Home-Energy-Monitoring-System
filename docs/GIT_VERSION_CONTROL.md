@@ -197,6 +197,12 @@ type(scope): descriptive commit message
 | `feat(dashboard): connect simulation data to dashboard pages` | `dashboard/app.py`, `dashboard/pages/` | Local only |
 | `test(dashboard): cover live simulation integration` | `tests/unit/test_dashboard_integration.py` | Local only |
 | `docs(dashboard): document simulation data integration` | `dashboard/README.md`, updated `docs/` files | Local only |
+| `test(dashboard): cover session state and collection failure handling` | `tests/unit/test_dashboard_integration.py` | Local only |
+| `docs(dashboard): clarify manual refresh vs sampling interval` | `docs/DASHBOARD_DESIGN.md` | Local only |
+| `feat(dashboard): add energy analytics views` | `dashboard/data_provider.py`, `dashboard/analytics.py`, `dashboard/components/charts.py`, `dashboard/pages/energy_analytics.py` | Local only |
+| `feat(dashboard): add tariff-aware cost analytics` | `dashboard/pages/cost_analytics.py` | Local only |
+| `test(dashboard): cover energy and cost analytics` | `tests/unit/test_dashboard_analytics.py` | Local only |
+| `docs(dashboard): document analytics integration` | `dashboard/README.md`, updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

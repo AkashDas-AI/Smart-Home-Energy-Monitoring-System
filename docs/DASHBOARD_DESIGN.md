@@ -3,7 +3,7 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Stack:** Streamlit (`1.69.0`), Plotly (`6.9.0`), Pandas (`2.3.3`) — already installed in `.venv`
-- **Status:** Phase 7, Task 3 – Live Simulation Data Integration Implemented (`244/244` tests passing)
+- **Status:** Phase 7, Task 4 – Energy and Cost Analytics Integration Implemented (`253/253` tests passing)
 
 ---
 
@@ -90,7 +90,9 @@ VirtualHomeSimulator → VirtualSimulatorProvider → DataCollectionManager
 | Hourly / Daily Energy | Bar | UTC Bucket (`HH:00Z` / `YYYY-MM-DD`) | Interval Energy (`kWh`) | Show info banner + note session scope |
 | Estimated Cost by Appliance | Bar | Appliance / `device_id` | Estimated Cost (`₹` / currency) | Show info banner |
 
-*Note:* Multi-day/monthly trend charts require Phase 9 persistence; in Phase 7 they display only session-available data with explicit coverage notices.
+- **Hourly / Daily Energy (Task 4):** Implemented via `dashboard/analytics.py` reusing `summarize_energy_results()` and `summarize_energy_by_period()` in **UTC**. Deduplicates identical `(device_id, normalized_utc_timestamp, status)` entries, excludes `initialized` and `skipped` results from energy totals, supports appliance filtering and hourly/daily grouping, and always labels in-memory session history as **partial** (multi-day persistent history requires Phase 9 SQLite persistence).
+- **Cost Analytics (Task 4):** Implemented via `build_cost_analytics_view()` reusing `calculate_household_cost()` and `calculate_daily_cost()` (`Decimal` arithmetic). Defaults to `tariff=None` (displays explicit **Unavailable** state, never `₹0.00`). When configured, applies household fixed charges **once** at household level, supports appliance and UTC date filtering, and clearly distinguishes estimated charges from official utility bills.
+- **Note:** Multi-day/monthly trend charts require Phase 9 persistence; in Phase 7 they display only session-available data with explicit coverage notices.
 
 ---
 

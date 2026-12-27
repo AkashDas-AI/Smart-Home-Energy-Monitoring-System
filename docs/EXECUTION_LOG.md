@@ -402,6 +402,17 @@
   - Updated `dashboard/README.md`, `DASHBOARD_DESIGN.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
 - **Next Step:** Await review before proceeding to Phase 7, Task 4.
 
+### 2026-12-27 — Phase 7, Task 4: Energy and Cost Analytics Integration
+- **Phase:** Phase 7 – Dashboard Integration
+- **Actions Performed:**
+  - Added read-only `get_energy_results()` and `get_energy_snapshot()` accessors to `dashboard/data_provider.py`.
+  - Created pure `dashboard/analytics.py` reusing Phase 5 (`summarize_energy_results`, `summarize_energy_by_period`) and Phase 6 (`calculate_household_cost`, `calculate_daily_cost`) with deduplication, UTC grouping, partial-period labeling, and safe missing/invalid tariff handling.
+  - Added `build_hourly_energy_chart()` to `dashboard/components/charts.py`.
+  - Upgraded `dashboard/pages/energy_analytics.py` and `dashboard/pages/cost_analytics.py` with appliance filter, UTC hourly/daily toggle, UTC date selector, partial-period warnings, and explicit unavailable-cost state.
+  - Created `tests/unit/test_dashboard_analytics.py` (7 deterministic tests) and ran full suite (`253 passed in 2.21s`).
+  - Updated `dashboard/README.md`, `DASHBOARD_DESIGN.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Next Step:** Await review before proceeding to Phase 7, Task 5.
+
 ---
 
 ## Entry Template (For Future Phases)

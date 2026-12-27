@@ -325,8 +325,16 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Phase:** Phase 7 – Dashboard Integration (Task 3)
 - **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`; no `AppTest` per `DASH-001`, no live MQTT broker)
 - **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
-- **Actual Result:** **`244 passed in 3.39s`** (`4` new integration tests in `tests/unit/test_dashboard_integration.py` + `240` existing tests; `0` failed). Verified provider initialization, empty/no-tariff `None` KPIs, monotonic sampling gate, energy accumulation, stale detection (`> 3 × refresh_interval_s`), bounded `deque` history cap, explicit `TariffConfig` cost calculation, and invalid config rejection.
+- **Actual Result:** **`244 passed in 3.39s`** (later **`246 passed in 2.89s`** after Task 3 verification audit added session-state and collection-failure tests). Verified provider initialization, empty/no-tariff `None` KPIs, monotonic sampling gate, energy accumulation, stale detection (`> 3 × refresh_interval_s`), bounded `deque` history cap, explicit `TariffConfig` cost calculation, session state preservation, failed collection handling, and invalid config rejection.
 - **Limitation:** Live browser visual verification has not been performed yet.
+- **Result:** **PASS**
+
+### Report — Phase 7, Task 4: Energy and Cost Analytics Integration Tests (2026-12-27)
+- **Phase:** Phase 7 – Dashboard Integration (Task 4)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`; no `AppTest` per `DASH-001`, no real-time sleeps)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
+- **Actual Result:** **`253 passed in 2.21s`** (`7` new deterministic tests in `tests/unit/test_dashboard_analytics.py` + `246` existing tests; `0` failed). Verified empty analytics, exclusion of `initialized`/`skipped`/duplicate results, UTC hourly and daily grouping, partial-period flagging, appliance filtering scoping snapshots & buckets, missing-tariff unavailable cost, valid-tariff `Decimal` household/appliance/daily cost (fixed charge applied once), invalid tariff object safety, empty chart builders, and read-only provider accessors.
+- **Limitation:** Live browser visual verification has not been performed yet. Persistent multi-day history is deferred to Phase 9.
 - **Result:** **PASS** (Phase 7 not yet marked complete).
 
 ---
