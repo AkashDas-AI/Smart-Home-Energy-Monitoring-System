@@ -119,6 +119,13 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
   - Confirmed no collection engine, JSON serializer, MQTT code, DB, or dashboard files were introduced.
 - **Result:** **PASS** (Design complete; implementation deferred to later Phase 3 tasks).
 
+### Report — Phase 3, Task 2: Data Collection Engine Unit Tests (2026-12-27)
+- **Phase:** Phase 3 – Data Collection (Task 2)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -v`
+- **Actual Result:** **`65 passed in 0.21s`** (`17` new data collection tests + `48` existing Phase 2 tests). Verified provider listing/collection, config validation, unknown device rejection, multi-device energy preservation, unavailable device partial cycle, `skip`/`stop_cycle` policies, per-device previous state isolation, provider/sink exceptions, consecutive failure reset & stop, stopped state, and monotonic scheduling without real sleep.
+- **Result:** **PASS** (JSON serialization and MQTT not yet implemented).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)

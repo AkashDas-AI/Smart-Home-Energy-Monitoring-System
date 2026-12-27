@@ -85,7 +85,7 @@ Every simulated measurement payload, database record, alert, and dashboard view 
 - Duplicate/out-of-order timestamps (`elapsed_s <= 0`) and gaps exceeding `max_integration_gap_s` (default `60 s`) are skipped to avoid double-counting or phantom energy spikes.
 - **Restart Behavior & Limitation:** Because no database is attached in Phase 2, `energy_kwh` resets to `initial_energy_kwh` (default `0.0`) whenever the simulator restarts. Persistent accumulation will be handled in Phase 9 (Data Logging).
 
-- **Next Integration Layer:** Will be wrapped behind the planned `SensorDataProvider` interface and coordinated by `DataCollectionManager` (designed in Phase 3 Task 1; see [DATA_FLOW_AND_COMMUNICATION.md](DATA_FLOW_AND_COMMUNICATION.md)). Not yet implemented.
+- **Collection Integration:** Wrapped by `VirtualSimulatorProvider` (`python_simulation/collection/provider.py`) and orchestrated by `DataCollectionManager` (`python_simulation/collection/collector.py`) while preserving per-sensor energy accumulation state (implemented in Phase 3 Task 2). JSON serialization and MQTT publishing are not yet implemented.
 
 ### 3.3 Running the Simulator
 ```powershell

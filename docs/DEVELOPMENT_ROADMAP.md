@@ -3,7 +3,7 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Roadmap Structure:** Official 10 Phases
-- **Current Status:** Phase 3 – Data Collection (In Progress — Task 1 Architecture & Interface Design Complete)
+- **Current Status:** Phase 3 – Data Collection (In Progress — Tasks 1 & 2 Complete; JSON & MQTT Pending)
 
 > This document tracks the official 10-phase development roadmap in its exact sequence. No phase is marked completed until executed and validated.
 
@@ -15,7 +15,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **Phase 1** | Environment Setup | Install development tools and configure the project | **Complete** (Audited 2026-12-27) | Folder structure, `.venv`, deps, VS Code config & docs verified |
 | **Phase 2** | Sensor Setup | Configure ESP32 and sensor connections or virtual sensors | **Completed** (2026-12-27) | Virtual sensor & validator tested (`48/48`); firmware interface created (HW/compiler deferred) |
-| **Phase 3** | Data Collection | Acquire and transmit electrical measurements (MQTT / Mosquitto) | In Progress (Task 1 design complete) | Validated telemetry transmitted & received via MQTT |
+| **Phase 3** | Data Collection | Acquire and transmit electrical measurements (MQTT / Mosquitto) | In Progress (Tasks 1–2 complete) | Collection engine tested (`65/65`); MQTT pending |
 | **Phase 4** | Power Calculation | Determine active electrical power | Pending | Unit tests confirm V, I, S, PF & P math accuracy |
 | **Phase 5** | Energy Consumption Calculation | Calculate accumulated kWh | Pending | Energy integration validated over elapsed time |
 | **Phase 6** | Cost Estimation | Calculate estimated electricity expenses | Pending | Tariff/slab cost calculations validated |

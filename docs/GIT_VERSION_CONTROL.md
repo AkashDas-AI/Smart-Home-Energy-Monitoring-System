@@ -115,6 +115,10 @@ type(scope): descriptive commit message
 | Commit Message | Scope / Files | Push Status |
 | :--- | :--- | :--- |
 | `docs(collection): define data collection architecture and interfaces` | `docs/DATA_FLOW_AND_COMMUNICATION.md`, `docs/SYSTEM_ARCHITECTURE.md`, `docs/VIRTUAL_SENSOR_SIMULATION.md`, `docs/MQTT_PROTOCOL_SPECIFICATION.md`, `docs/DEVELOPMENT_ROADMAP.md`, `docs/EXECUTION_LOG.md`, `docs/TESTING_AND_VALIDATION_REPORTS.md`, `docs/GIT_VERSION_CONTROL.md` | Local only |
+| `feat(collection): implement simulator data provider` | `python_simulation/collection/__init__.py`, `python_simulation/collection/provider.py` | Local only |
+| `feat(collection): implement configurable data collection manager` | `python_simulation/collection/collector.py` | Local only |
+| `test(collection): add data collection unit tests` | `tests/unit/test_data_collection.py` | Local only |
+| `docs(collection): document data collection engine implementation` | Updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

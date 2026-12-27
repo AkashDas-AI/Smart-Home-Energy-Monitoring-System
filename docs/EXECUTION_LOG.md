@@ -153,6 +153,16 @@
 - **Code / Dependencies Changed:** None (architecture & documentation only).
 - **Next Step:** Await review before starting Phase 3, Task 2.
 
+### 2026-12-27 — Phase 3, Task 2: Data Collection Engine Implementation
+- **Phase:** Phase 3 – Data Collection
+- **Actions Performed:**
+  - Created `python_simulation/collection/__init__.py`, `provider.py` (`SensorDataProvider`, `VirtualSimulatorProvider`), and `collector.py` (`CollectionConfig`, `CollectionResult`, `MeasurementSink`, `InMemorySink`, `DataCollectionManager`).
+  - Reused existing `VirtualHomeSimulator` and `validate_measurement()` with per-device history tracking, device subset validation, `"skip"` / `"stop_cycle"` policies, provider/sink exception handling, monotonic scheduling, and clean stop/failure-limit logic.
+  - Created `tests/unit/test_data_collection.py` and ran full test suite (`65 passed in 0.21s`).
+  - Updated `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `VIRTUAL_SENSOR_SIMULATION.md`, `DEVELOPMENT_ROADMAP.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `DEBUGGING_AND_KNOWN_ISSUES.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Dependencies / MQTT Status:** No new dependencies installed; no JSON serialization or MQTT code implemented.
+- **Next Step:** Await review before proceeding to Phase 3, Task 3.
+
 ---
 
 ## Entry Template (For Future Phases)

@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Phase 3, Task 1 – Data Collection Architecture & Interfaces Designed (Implementation Pending)
+- **Status:** Phase 3, Task 2 – Data Collection Engine Implemented & Tested (JSON & MQTT Pending)
 
 ---
 
@@ -31,7 +31,7 @@ flowchart LR
 | :--- | :--- | :--- |
 | Virtual Edge Generation | `VirtualHomeSimulator`, `VirtualEnergySensor` | **Implemented** (Phase 2) |
 | Validation Rules | `python_simulation/sensors/measurement_validator.py` | **Implemented** (Phase 2) |
-| Provider & Collection Interfaces | `SensorDataProvider`, `DataCollectionManager`, `CollectionConfig`, `CollectionResult`, `MeasurementSink` | **Designed** (Phase 3 Task 1; not implemented yet) |
+| Provider & Collection Engine | `SensorDataProvider`, `VirtualSimulatorProvider`, `DataCollectionManager`, `CollectionConfig`, `CollectionResult`, `MeasurementSink`, `InMemorySink` | **Implemented** (`python_simulation/collection/`, Phase 3 Task 2; `65/65` tests passing) |
 | JSON Serialization & MQTT Pub/Sub | `backend/mqtt/` | **Planned** (later Phase 3 tasks) |
 | SQLite Persistence & Dashboard | `backend/database/`, `dashboard/` | **Planned** (Phases 7 & 9) |
 
@@ -64,10 +64,11 @@ flowchart LR
 - `consecutive_failures` (`int`)
 - `status` (`"ok" | "partial" | "failed" | "stopped"`)
 
-### 2.4 Planned Future Module Organization (Not Created Yet)
+### 2.4 Implemented Module Organization
+- `python_simulation/collection/__init__.py` — Public exports for the collection package.
 - `python_simulation/collection/provider.py` — `SensorDataProvider` protocol and `VirtualSimulatorProvider` adapter.
-- `python_simulation/collection/collector.py` — `CollectionConfig`, `CollectionResult`, `MeasurementSink`, and `DataCollectionManager`.
-- `backend/mqtt/` — Future JSON serialization, MQTT publisher, and MQTT subscriber.
+- `python_simulation/collection/collector.py` — `CollectionConfig`, `CollectionResult`, `MeasurementSink`, `InMemorySink`, and `DataCollectionManager`.
+- `backend/mqtt/` — Future JSON serialization, MQTT publisher, and MQTT subscriber *(not implemented yet)*.
 
 ---
 
