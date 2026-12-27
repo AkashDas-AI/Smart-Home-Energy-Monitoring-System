@@ -3,87 +3,118 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Implementation Mode:** Physical Hardware (`"source": "hardware"`)
-- **Status:** Planning / Not Yet Wired or Flashed
+- **Primary Sensor Module:** PZEM-004T V3 (Selected — Hardware Not Yet Connected)
+- **Status:** Phase 2 – Sensor Setup (Specification & Interface Planning Complete; No Hardware Assembled)
 
-> **Separation Notice:** This document covers **physical ESP32 hardware** and real AC mains measurements only. For synthetic/simulated data generation, see [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md).
+> **Separation Notice:** This document covers **physical ESP32 hardware** and real AC mains measurement specifications only. For software-generated telemetry, see [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md).
 
 ---
 
 ## 1. Safety Warning
 
 > [!CAUTION]
-> **AC Mains Hazard:** Working with 110–240V AC mains electricity carries risk of severe electric shock, fire, and equipment damage. Always isolate mains power before wiring, use properly rated enclosures, prefer non-invasive split-core current transformers (CT) or opto-isolated modules, include fusing, and follow local electrical safety standards. Never touch exposed mains conductors while energized.
+> **AC Mains Hazard:** Working with 110–240V AC mains electricity carries risk of severe electric shock, fire, and equipment damage. **Do not connect or test mains electricity during specification/software phases.** When physical assembly is eventually performed, always isolate mains power before wiring, use insulated enclosures, include inline fusing, follow local electrical standards, and use a non-invasive split-core current transformer (CT) around the **Live** conductor only.
 
 ---
 
-## 2. Target Hardware Components (Selection Pending Phase IX)
+## 2. Electrical Parameter Requirements
 
-Exact part numbers and calibration constants will be finalized during **Phase IX (Physical ESP32 Hardware Integration)**.
+| Parameter | Unit | Purpose & Necessity |
+| :--- | :--- | :--- |
+| **Voltage** | Volt (`V`) | Monitors mains stability, detects brownouts/over-voltage, and feeds power calculation |
+| **Current** | Ampere (`A`) | Tracks load draw and detects overcurrent/heavy appliance usage |
+| **Active Power** | Watt (`W`) | Represents real power consumed by household loads (basis for real-time monitoring & alerts) |
+| **Energy Consumption** | Kilowatt-hour (`kWh`) | Cumulative electrical energy used over time (basis for electricity billing/cost estimation) |
+| **Power Factor** | Unitless (`0.0`–`1.0`) | Measures load efficiency (active vs. apparent power); distinguishes resistive vs. inductive loads |
+| **Frequency** | Hertz (`Hz`) | Verifies AC grid supply frequency stability (typically `50 Hz` or `60 Hz`) |
 
-| Component | Candidate Options | Purpose | Status |
+---
+
+## 3. Primary Physical Sensor Selection — PZEM-004T V3
+
+**Selected Primary Module:** `PZEM-004T V3` (100A variant with split-core CT coil recommended for residential monitoring).
+
+### 3.1 Specifications & Capabilities
+| Attribute | Specification |
+| :--- | :--- |
+| **Measurement Parameters** | Voltage, Current, Active Power, Energy (kWh), Frequency, Power Factor |
+| **Voltage Range & Resolution** | `80–260 V AC`, resolution `0.1 V` |
+| **Current Range & Resolution** | `0–100 A` (with split-core CT), resolution `0.001 A` *(10 A built-in shunt variant also exists)* |
+| **Active Power Range** | `0–23 kW`, resolution `0.1 W` |
+| **Energy Range** | `0–9999.99 kWh` (internal cumulative register, resettable via command) |
+| **Frequency Range** | `45–65 Hz`, resolution `0.1 Hz` |
+| **Power Factor Range** | `0.00–1.00`, resolution `0.01` |
+| **Communication Interface** | TTL Serial UART using Modbus-RTU protocol (`9600` baud, `8N1`) |
+| **Isolation** | Optocoupler isolation between high-voltage AC measurement side and low-voltage TTL UART side |
+| **Typical TTL Supply** | `5 V DC` (low-current optocoupler/logic interface; verify exact module revision before powering) |
+
+### 3.2 Advantages for This Project
+- Single integrated module provides all six required parameters directly over digital UART.
+- Eliminates complex analog waveform sampling, DC-bias circuits, and manual phase-shift calibration on the ESP32.
+- Built-in opto-isolation improves safety compared to bare analog voltage dividers.
+- Supports non-invasive split-core CT coil (no cutting of the main Live conductor required).
+
+### 3.3 Limitations
+- Single-phase AC measurement only (one module per phase).
+- Requires verifying TTL logic-level voltage (`5 V` vs `3.3 V`) before connecting to ESP32 GPIOs.
+- Cannot operate below ~`80 V AC` supply on the measurement side (sensor derives power from AC line for measurement IC).
+- Modbus-RTU polling introduces modest latency (typically ~0.5–1 s read cycle; suitable for smart home monitoring).
+
+---
+
+## 4. Alternative Sensors Evaluated (Not Required Alongside PZEM-004T V3)
+
+| Module | Type | Role | Limitations | Selection Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **ACS712** | Hall-effect analog current sensor | Inline AC/DC current sensing | Intrusive (series wiring with mains load), sensitive to stray magnetic noise, analog drift, outputs voltage requiring ADC calibration, **no voltage/PF/energy calculation** | Alternative only (not selected) |
+| **ZMPT101B** | Miniature precision voltage transformer (analog) | Isolated AC voltage sensing | Analog output only, requires potentiometer & software RMS calibration, **no current/power/energy calculation**; pairing with ACS712 requires synchronized waveform sampling for real power & PF | Alternative only (not selected) |
+
+> **Design Decision:** `PZEM-004T V3` alone satisfies all six electrical measurement requirements. `ACS712` and `ZMPT101B` are **not** required in addition to `PZEM-004T V3` and are documented strictly as alternatives.
+
+---
+
+## 5. Proposed ESP32 Sensor Interface Design
+
+### 5.1 UART Configuration
+- **Peripheral:** `HardwareSerial(2)` (`UART2` on ESP32)
+- **Baud Rate:** `9600` bps
+- **Frame Format:** `SERIAL_8N1` (8 data bits, no parity, 1 stop bit)
+- **Protocol:** Modbus-RTU (default slave address `0xF8` broadcast or assigned `0x01`)
+
+### 5.2 Proposed GPIO Pin Assignments
+| ESP32 Pin | Signal Direction | PZEM-004T V3 Pin | Electrical / Safety Requirement |
 | :--- | :--- | :--- | :--- |
-| **Microcontroller** | ESP32 DevKit V1 / ESP32-WROOM-32 | Sensor sampling, RMS/power processing, Wi-Fi & MQTT publishing | Candidate |
-| **Integrated Energy Meter Module** | PZEM-004T v3.0 (UART, isolated) | Direct measurement of V, I, Active Power, Energy (kWh), Frequency, PF | Candidate (Recommended) |
-| **Voltage Sensor (Analog Option)** | ZMPT101B AC Voltage Sensor | Isolated AC mains voltage sensing for ESP32 ADC | Alternative Candidate |
-| **Current Sensor (Analog Option)** | SCT-013-000 (CT clamp) or ACS712 | Non-invasive AC current sensing (with burden resistor & DC bias for SCT-013) | Alternative Candidate |
-| **Power Supply** | Regulated 5V DC USB / HLK-PM01 (isolated) | Powering the ESP32 and low-voltage logic | Candidate |
-| **Protection & Prototyping** | Inline fuse, terminal blocks, insulated enclosure | Overcurrent safety & safe mounting | Required |
+| `GPIO16` (`RX2`) | Input (ESP32) | `TX` | **Use 5V → 3.3V logic-level shifter or resistive voltage divider** if PZEM TX outputs 5V |
+| `GPIO17` (`TX2`) | Output (ESP32) | `RX` | Verify whether 3.3V HIGH reliably drives PZEM optocoupler; use level shifter if required |
+| `5V` (`VIN` / Regulated 5V) | Power | `5V` (`VCC`) | Confirm exact board revision voltage requirement before wiring |
+| `GND` | Reference | `GND` | Common low-voltage ground between ESP32 and PZEM TTL side only |
 
----
+> **Important Pre-Wiring Verification:** Confirm the exact PZEM-004T V3 PCB revision's TTL voltage specification (`5V` vs `3.3V`). **Never connect a 5V TX signal directly to an ESP32 GPIO (3.3V max tolerant).**
 
-## 3. Conceptual Connection Block Diagram
+### 5.3 Communication Architecture Diagram
 
 ```mermaid
 flowchart LR
-    MAINS["AC Mains Supply\n(Live & Neutral)"]
-    LOAD["Home Appliance /\nDistribution Load"]
-    CT["Current Sensor / CT Clamp\n(Non-Invasive on Live Wire)"]
-    VSENS["Voltage Sensor / PZEM-004T\n(Isolated Measurement)"]
-    ESP["ESP32 Microcontroller\n(3.3V Logic / Wi-Fi)"]
-    BROKER["MQTT Broker\n(Local Network)"]
+    MAINS["AC Mains\n(Live & Neutral)"]
+    CT["Split-Core CT Coil\n(Live Wire Only)"]
+    PZEM["PZEM-004T V3\n(Opto-Isolated UART)"]
+    LVL["Logic-Level Shifter /\nVoltage Divider (if 5V TTL)"]
+    ESP["ESP32 Microcontroller\n(UART2: GPIO16/17, Wi-Fi)"]
+    BROKER["Eclipse Mosquitto\nMQTT Broker"]
 
-    MAINS --> LOAD
-    MAINS --> VSENS
-    MAINS --> CT
-    VSENS -->|"UART (3.3V Level-Shifted)\nor Conditioned ADC"| ESP
-    CT -->|"Analog Signal\n(with DC Bias)"| ESP
-    ESP -->|"Wi-Fi / MQTT JSON\n(source: hardware)"| BROKER
+    MAINS --> PZEM
+    CT --> PZEM
+    PZEM -->|"TTL TX/RX (9600 8N1)"| LVL
+    LVL -->|"3.3V Safe UART"| ESP
+    ESP -->|"JSON (source: hardware)"| BROKER
 ```
 
 ---
 
-## 4. Pin Mapping Table (To Be Finalized in Phase IX)
+## 6. Calibration & Future Hardware Verification (Deferred)
 
-| ESP32 Pin | Connected To | Signal Type | Logic Level | Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| `TBD (e.g., GPIO16 / RX2)` | PZEM-004T TX | UART RX | 3.3V (confirm level shifting) | Pending hardware lock |
-| `TBD (e.g., GPIO17 / TX2)` | PZEM-004T RX | UART TX | 3.3V | Pending hardware lock |
-| `TBD (e.g., GPIO34 / ADC1)` | ZMPT101B OUT (if used) | Analog Input | 0–3.3V | Use ADC1 when Wi-Fi is active |
-| `TBD (e.g., GPIO35 / ADC1)` | SCT-013 Conditioning (if used) | Analog Input | 0–3.3V (1.65V mid-bias) | Use ADC1 when Wi-Fi is active |
-| `3V3` / `5V` | Sensor Module VCC | Power | Regulated | Verify module voltage rating |
-| `GND` | Common Ground | Ground | 0V | Low-voltage side only |
-
----
-
-## 5. Circuit Diagram Placeholder
-
-*ASCII or schematic image exports will be placed here during Phase IX once the exact sensor module is selected and wired.*
-
-```text
-[ AC Mains L/N ] ---> [ Fuse ] ---> [ PZEM-004T / Voltage Sensor ] ---> [ Load ]
-                                           |
-                                    (CT Clamp around Live wire)
-                                           |
-                                    [ ESP32 UART / ADC1 ] ---> [ Wi-Fi ] ---> [ MQTT Broker ]
-```
-
----
-
-## 6. Calibration Procedure (Phase IX)
-
-When physical hardware is connected:
-1. Measure true line voltage and load current using a calibrated reference multimeter / clamp meter.
-2. Record raw sensor readings over a stable resistive load (e.g., incandescent bulb or heater).
-3. Compute calibration multipliers for voltage, current, and phase offset (if using analog sensors).
-4. Record finalized calibration constants in this document and in firmware configuration.
-5. Verify calculated active power and kWh accumulation against reference readings and log results in [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md).
+Physical hardware is **not yet assumed available**. When hardware assembly begins:
+1. Inspect module PCB revision and confirm TTL voltage levels with a multimeter.
+2. Perform initial UART communication test using a bench low-voltage/isolated setup before any mains test.
+3. Verify readings against a calibrated clamp meter / reference power meter.
+4. Record finalized calibration/verification results in [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md).
