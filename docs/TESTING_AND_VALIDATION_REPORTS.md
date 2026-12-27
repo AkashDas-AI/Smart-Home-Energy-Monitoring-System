@@ -434,7 +434,14 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Commands Run:** `.\.venv\Scripts\python.exe -m pytest tests/unit/test_persistence_integration.py -v` and `.\.venv\Scripts\python.exe -m pytest -q`
 - **Actual Results:** Focused suite **`6 passed in 1.57s`**; full regression suite **`328 passed in 4.05s`** (`0` failed). Verified end-to-end provider cycle persistence (`sensor_measurements`, `power_records`, `energy_records`), default dashboard startup wiring in `dashboard/state.py` via `SQLITE_DB_PATH`, automatic energy restoration **before** first new sample on fresh session startup, atomic rollback, failure isolation (both DB init failure and cycle write failure), multi-device recovery excluding `initialized`/`skipped` without double-counting, empty DB safety, and explicit disabled opt-out.
 - **Note:** Cost/alert persistence wiring and historical dashboard analytics belong to Task 5.
-- **Result:** **PASS** (Task 5 not started).
+- **Result:** **PASS**
+
+### Report — Phase 9, Task 5: Cost, Alert History & Historical Data Integration Tests (2026-12-27)
+- **Phase:** Phase 9 – Data Logging (Task 5)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`; `tmp_path` temporary SQLite DBs only)
+- **Commands Run:** `.\.venv\Scripts\python.exe -m pytest tests/unit/test_cost_alert_history_integration.py -v` and `.\.venv\Scripts\python.exe -m pytest -q`
+- **Actual Results:** Focused suite **`3 passed in 0.42s`**; full regression suite **`331 passed in 4.03s`** (`0` failed). Verified immutable tariff snapshot hashing & reuse across distinct rates, exact `Decimal` cost summary persistence & retrieval, alert lifecycle transition persistence (`created`, `acknowledged`, `updated`, `resolved`), restart restoration without duplicate events, corrupt DB restoration safety, and bounded historical measurement/power/energy/cost/alert retrieval.
+- **Result:** **PASS** (Task 6 final checkpoint not started).
 
 ---
 

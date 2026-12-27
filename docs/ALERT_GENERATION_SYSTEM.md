@@ -3,7 +3,7 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Phase:** **Phase 8 – Alert Generation Completed** (Tasks 1–6)
-- **Status:** Alert enums, `Alert` model, validated `AlertRule` config, `AlertDetectionEngine`, `AlertLifecycleManager`, and 6-page Streamlit dashboard integration (**Alerts** page + compact **Overview** summary) complete (`310/310` tests passing). Default rules remain empty (`DEFAULT_ALERT_RULES = ()`). SQLite persistence deferred to **Phase 9 – Data Logging**.
+- **Status:** Alert enums, `Alert` model, validated `AlertRule` config, `AlertDetectionEngine`, `AlertLifecycleManager` (with `restore_state()`), 6-page dashboard integration, and SQLite alert state/event persistence (`alerts` + `alert_events`) implemented (`331/331` tests passing). Default rules remain empty (`DEFAULT_ALERT_RULES = ()`).
 
 ---
 

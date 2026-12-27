@@ -543,6 +543,17 @@
 - **Integration Corrections (2026-12-27):** Enabled `PersistenceCoordinator()` by default in `dashboard/state.py` (`get_or_create_provider(enable_persistence=True)`) using `SQLITE_DB_PATH` with safe DB init failure isolation (`persistence_init_error` surfaced via `get_status()`), guaranteeing automatic energy recovery before first new sample. Added startup/failure tests; full suite `328 passed in 4.05s`.
 - **Next Step:** Await review before starting Phase 9, Task 5.
 
+### 2026-12-27 — Phase 9, Task 5: Cost, Alert History & Historical Data Integration
+- **Phase:** Phase 9 – Data Logging
+- **Actions Performed:**
+  - Added `AlertLifecycleManager.restore_state()` in `backend/alerts/lifecycle.py` (restores active/acknowledged alerts, resolved history, cooldown timestamps, and `_seq` without re-emitting events).
+  - Extended `PersistenceCoordinator` (`backend/database/coordinator.py`) with `persist_cost_summary()`, `persist_alert_transition()`, `restore_alert_manager()`, and bounded historical query helpers (measurements, power, energy, cost summaries, alerts, alert events).
+  - Wired alert startup restoration, transition persistence, acknowledgement persistence, and bounded historical getters into `dashboard/data_provider.py`.
+  - Added clearly separated **"Persisted History (SQLite)"** expanders to `energy_analytics.py`, `cost_analytics.py`, and `alerts.py`.
+  - Created `tests/unit/test_cost_alert_history_integration.py` (focused `3 passed in 0.42s`; full suite `331 passed in 4.03s`).
+  - Updated `DATABASE_DESIGN.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `DASHBOARD_DESIGN.md`, `ALERT_GENERATION_SYSTEM.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Next Step:** Await review before starting Phase 9, Task 6 (final documentation & Git checkpoint).
+
 ---
 
 ## Entry Template (For Future Phases)

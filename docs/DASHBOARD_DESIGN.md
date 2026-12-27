@@ -3,7 +3,7 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Stack:** Streamlit (`1.69.0`), Plotly (`6.9.0`), Pandas (`2.3.3`) — already installed in `.venv`
-- **Status:** **Phase 8 – Alert Generation Completed** (`310/310` tests passing; 6 pages: Overview, Appliances, Energy Analytics, Cost Analytics, System Info, **Alerts**; `DEFAULT_ALERT_RULES = ()`; manual/on-demand refresh)
+- **Status:** **Phase 9 – Task 5 Historical Persistence Views Integrated** (`331/331` tests passing; 6 pages; persisted history expanders clearly separated from live session state; manual/on-demand refresh)
 
 ---
 

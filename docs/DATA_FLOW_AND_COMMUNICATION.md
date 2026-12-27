@@ -40,7 +40,7 @@ flowchart LR
 | Cost Estimation & Tariffs | `backend/calculations/{tariff,cost_calculator,cost_analysis}.py` | **Implemented** (Phase 6 Tasks 2–4; `Decimal` arithmetic, `ROUND_HALF_UP`, UTC period summaries) |
 | Streamlit Dashboard & Analytics | `dashboard/` (`LocalSimulationDataProvider`, `state.py`, `analytics.py`, 5 Streamlit + Plotly pages) | **Implemented** (Phase 7 Completed; broker-free local simulation, manual/on-demand refresh, `st.session_state`, UTC grouping) |
 | Alert Generation System | `backend/alerts/` + `dashboard/pages/alerts.py` + `LocalSimulationDataProvider` | **Completed** (Phase 8; empty default rules, non-blocking evaluation, 6th **Alerts** page + Overview summary; SQLite deferred to Phase 9) |
-| SQLite Persistence | `backend/database/` (`PersistenceCoordinator` + 5 repositories) | **Partially Implemented** (Phase 9 Task 4: enabled by default in `dashboard/state.py` via `SQLITE_DB_PATH`, automatic startup energy recovery before first sample; cost/alert persistence & historical UI pending Task 5) | | |
+| SQLite Persistence | `backend/database/` (`PersistenceCoordinator` + 5 repositories) | **Implemented** (Phase 9 Task 5: measurements, power, energy, immutable tariff snapshots, cost summaries, alert state/events, startup recovery & bounded historical reads) | | | |
 
 ---
 

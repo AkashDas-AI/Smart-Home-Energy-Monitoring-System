@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Phase 9, Task 4 – Default SQLite Persistence & Startup Energy Recovery Integrated (`328/328` tests passing; `dashboard/state.py` creates `PersistenceCoordinator()` by default; cost/alert persistence & historical UI pending Task 5)
+- **Status:** Phase 9, Task 5 – Cost, Alert History & Historical Data Integration Implemented (`331/331` tests passing; ready for Task 6 final checkpoint)
 
 ---
 

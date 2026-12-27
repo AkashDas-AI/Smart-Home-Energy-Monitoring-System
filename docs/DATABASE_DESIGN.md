@@ -2,9 +2,9 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Phase:** Phase 9 – Data Logging (Task 4 – Measurement, Power & Energy Logging Integration Implemented)
+- **Phase:** Phase 9 – Data Logging (Task 5 – Cost, Alert History & Historical Data Integration Implemented)
 - **Database Engine:** SQLite 3 (Python built-in `sqlite3`)
-- **Status:** **Schema, All 5 Repositories, `PersistenceCoordinator`, Default App Persistence Wiring & Automatic Startup Energy Recovery Implemented** (`328/328` tests passing). **Not yet implemented:** cost/alert persistence wiring & dashboard historical analytics (Task 5), Phase 9 final checkpoint (Task 6).
+- **Status:** **Full Phase 9 Storage & Integration Implemented** (`331/331` tests passing; measurements, power, energy, tariff snapshots, cost summaries, alert state/events, startup energy & alert recovery, and bounded dashboard historical views). **Pending:** Phase 9 final documentation & Git checkpoint (Task 6).
 
 ---
 

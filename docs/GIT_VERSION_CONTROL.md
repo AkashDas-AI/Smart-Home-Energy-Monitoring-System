@@ -255,6 +255,10 @@ type(scope): descriptive commit message
 | `test(storage): cover persistence transactions and restart recovery` | `tests/unit/test_persistence_integration.py` | Local only |
 | `docs(storage): document pipeline logging integration` | `docs/DATABASE_DESIGN.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, `GIT_VERSION_CONTROL.md` | Local only |
 | `fix(storage): enable default persistence and startup energy recovery` | `dashboard/state.py`, `dashboard/data_provider.py`, tests, updated `docs/` | Local only |
+| `feat(storage): add cost, alert lifecycle and historical query support` | `backend/alerts/lifecycle.py`, `backend/database/coordinator.py` | Local only |
+| `feat(dashboard): integrate alert persistence and historical history views` | `dashboard/data_provider.py`, `dashboard/pages/{energy_analytics,cost_analytics,alerts}.py` | Local only |
+| `test(storage): cover cost, alert restoration and history retrieval` | `tests/unit/test_cost_alert_history_integration.py` | Local only |
+| `docs(storage): document cost, alert and historical integration` | Updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 
