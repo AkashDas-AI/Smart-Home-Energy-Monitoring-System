@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Pre-Execution (Documentation Framework Created)
+- **Status:** Phase 1 – Environment Setup (Modular Folder Structure Created)
 
 ---
 
@@ -32,10 +32,11 @@ A foundational rule of this project is strict separation between simulated and p
 | **Calibration Required** | No (mathematically generated) | Yes (voltage/current divider & sensor calibration constants) |
 | **Documentation File** | [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md) | [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md) |
 
-## 4. Scope (Current State)
+## 4. Scope & Technology Stack
 
-- **In Scope Now:** Technical documentation framework inside `docs/`.
-- **Deferred to Future Phases:** Application source code, firmware sketches, MQTT broker setup, Python backend, SQLite database creation, dashboard UI, alert engine, testing execution, and dependency installation.
+- **Current Scope:** Technical documentation inside `docs/` and modular, GitHub-ready folder structure (no source code or dependencies installed yet).
+- **Confirmed Stack:** ESP32, PZEM-004T V3 (or suitable AC measurement modules), Python, MQTT (Eclipse Mosquitto), SQLite, Streamlit, Plotly, and Git/GitHub.
+- **Root-Level Structure:** Separate directories for `arduino_code/`, `python_simulation/`, `backend/`, `dashboard/`, `config/`, `data/`, `outputs/`, `images/`, `circuit_diagram/`, `tests/`, `scripts/`, and `docs/`.
 
 ## 5. Key Terminology
 

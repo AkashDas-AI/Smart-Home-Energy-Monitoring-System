@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Pre-Execution — No Dependencies Installed Yet
+- **Status:** Phase 1 – Environment Setup (`.env.example` and `requirements.txt` initialized; no dependencies installed yet)
 
 ---
 
@@ -10,15 +10,18 @@
 
 *No dependencies have been installed yet. This table will be updated strictly as packages are installed during execution phases.*
 
-### 1.1 Python Backend & Simulator Dependencies (Planned)
+### 1.1 Confirmed Stack & Planned Python Dependencies
+
+*Target stack confirmed: ESP32, PZEM-004T V3, Python, MQTT (Eclipse Mosquitto), SQLite, Streamlit, Plotly, Git/GitHub.*
 
 | Package | Role | Version | Installed? | Phase |
 | :--- | :--- | :--- | :--- | :--- |
-| `paho-mqtt` (planned) | MQTT client for simulator & backend subscriber | TBD | No | Phase II |
-| `streamlit` / dashboard framework (TBD) | Interactive monitoring dashboard | TBD | No | Phase VII |
-| `pandas` (planned) | Time-series aggregation & chart data handling | TBD | No | Phase VII |
-| `pytest` (planned) | Automated unit & integration testing | TBD | No | Phase IV |
-| `python-dotenv` / YAML parser (TBD) | Configuration loading | TBD | No | Phase I |
+| `paho-mqtt` (planned) | MQTT client for simulator & backend subscriber | TBD | No | Phase 3 |
+| `streamlit` (planned) | Interactive monitoring dashboard | TBD | No | Phase 7 |
+| `plotly` (planned) | Historical & interactive visualizations | TBD | No | Phase 7 |
+| `pandas` (planned) | Time-series aggregation & chart data handling | TBD | No | Phase 7 |
+| `pytest` (planned) | Automated unit & integration testing | TBD | No | Phase 4 |
+| `python-dotenv` / YAML parser (TBD) | Configuration loading | TBD | No | Phase 1 |
 
 ### 1.2 External Services & Firmware Libraries (Planned)
 

@@ -80,7 +80,36 @@ The system is intentionally modular so that **Physical Hardware** and **Virtual 
 
 ---
 
-## 4. Document Cross-References
+## 4. Project Directory Organization
+
+The repository is organized into clear, decoupled directories supporting both virtual simulation and physical ESP32 hardware implementations:
+
+| Directory / File | Responsibility |
+| :--- | :--- |
+| `arduino_code/` (`src/`, `include/`) | Physical ESP32 firmware and pin/sensor headers (`source: hardware`) |
+| `python_simulation/` (`sensors/`, `appliances/`) | Virtual electrical sensor generators and household appliance load profiles (`source: simulated`) |
+| `backend/mqtt/` | Eclipse Mosquitto MQTT client (publish/subscribe) and payload validation |
+| `backend/calculations/` | Active power, kWh accumulation, and electricity cost estimation modules |
+| `backend/alerts/` | Configurable threshold, spike, and voltage anomaly detection engine |
+| `backend/database/` | SQLite database schema management, persistence, and query helpers |
+| `dashboard/` (`components/`, `pages/`) | Streamlit monitoring UI, KPI cards, source badges, and Plotly historical charts |
+| `config/` | Runtime configuration files and templates |
+| `data/` (`sample/`) | Local SQLite runtime database storage (gitignored) and optional fixture location |
+| `outputs/` (`reports/`) | Generated reports and exports (runtime outputs gitignored) |
+| `images/` | Screenshots, diagrams, and README visual assets |
+| `circuit_diagram/` | ESP32 hardware schematics and wiring diagrams |
+| `tests/` (`unit/`, `integration/`) | Automated unit and end-to-end integration tests |
+| `scripts/` | Setup, automation, and utility scripts |
+| `docs/` | Complete technical documentation (ALL CAPS naming convention) |
+| `.env.example` | Environment variable template (no real secrets) |
+| `.gitignore` | Excludes secrets, virtual environments, caches, runtime DBs, logs, and build artifacts |
+| `requirements.txt` | Python dependency manifest (currently empty pending installation) |
+| `README.md` | Public project overview and quick-navigation guide |
+| `LICENSE` | MIT License (Copyright 2026 Akash Das) |
+
+---
+
+## 5. Document Cross-References
 
 - Data flow & sequence diagrams: [DATA_FLOW_AND_COMMUNICATION.md](DATA_FLOW_AND_COMMUNICATION.md)
 - Hardware edge details: [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md)
