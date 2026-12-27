@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import streamlit as st
 
+from backend.alerts import DEFAULT_ALERT_RULES
 from dashboard.config import DEFAULT_HISTORY_LIMIT, DEFAULT_REFRESH_INTERVAL_S
 from dashboard.data_provider import LocalSimulationDataProvider
 
@@ -20,5 +21,6 @@ def get_or_create_provider() -> LocalSimulationDataProvider:
             refresh_interval_s=DEFAULT_REFRESH_INTERVAL_S,
             history_limit=DEFAULT_HISTORY_LIMIT,
             tariff=None,  # No invented utility tariff rate
+            alert_rules=DEFAULT_ALERT_RULES,  # Empty default rule collection
         )
     return st.session_state[PROVIDER_SESSION_KEY]

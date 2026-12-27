@@ -29,6 +29,7 @@ PAGE_LABELS: dict[str, str] = {
     "energy_analytics": "Energy Analytics",
     "cost_analytics": "Cost Analytics",
     "system_info": "System Information",
+    "alerts": "Alerts",
 }
 
 REFRESH_MODE_LABEL = "Manual / on-demand (interval gates sampling eligibility only)"

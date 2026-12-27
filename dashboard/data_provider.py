@@ -10,12 +10,22 @@ Author: Akash Das
 from __future__ import annotations
 
 from collections import deque
+from collections.abc import Iterable
 from datetime import datetime, timezone
 from decimal import Decimal
 import logging
 import time
 from typing import Any, Callable, Protocol
 
+from backend.alerts import (
+    DEFAULT_ALERT_RULES,
+    Alert,
+    AlertDetectionEngine,
+    AlertLifecycleManager,
+    AlertRule,
+    AlertSeverity,
+    validate_rule_set,
+)
 from backend.calculations import (
     CostCalculationError,
     EnergyCalculationProcessor,
@@ -64,6 +74,8 @@ class LocalSimulationDataProvider:
         *,
         simulator: VirtualHomeSimulator | None = None,
         tariff: TariffConfig | None = None,
+        alert_rules: Iterable[AlertRule] = DEFAULT_ALERT_RULES,
+        alert_history_limit: int = 200,
         refresh_interval_s: float = DEFAULT_REFRESH_INTERVAL_S,
         history_limit: int = DEFAULT_HISTORY_LIMIT,
         monotonic_fn: Callable[[], float] = time.monotonic,
@@ -84,10 +96,19 @@ class LocalSimulationDataProvider:
         self._last_sample_mono: float | None = None
         self._last_sample_ts: str | None = None
         self._last_error: str | None = None
+        self._alert_error: str | None = None
         self._latest_readings: dict[str, dict[str, Any]] = {}
         self._household_history: deque[dict[str, Any]] = deque(maxlen=history_limit)
         self._energy_results_history: deque[Any] = deque(maxlen=history_limit * 4)
         self._raw_sink = InMemorySink()
+
+        validated_rules = validate_rule_set(alert_rules)
+        self.alert_rules: tuple[AlertRule, ...] = validated_rules
+        self.alert_engine = AlertDetectionEngine(validated_rules)
+        self.alert_manager = AlertLifecycleManager(
+            validated_rules,
+            history_limit=alert_history_limit,
+        )
 
         self.simulator: VirtualHomeSimulator | None = None
         self.energy_processor = EnergyCalculationProcessor(calculator=EnergyCalculator())
@@ -169,7 +190,65 @@ class LocalSimulationDataProvider:
             for e_res in self.energy_processor.last_batch.results:
                 self._energy_results_history.append(e_res)
 
+        self._evaluate_alerts(result, cycle_ts)
         return True
+
+    def _evaluate_alerts(self, collection_result: Any, cycle_ts: datetime) -> None:
+        """Run alert detection and lifecycle updates without interrupting collection."""
+        if not self.alert_rules:
+            self._alert_error = None
+            return
+        try:
+            power_batch = self.power_sink.last_batch
+            energy_batch = self.energy_processor.last_batch
+            detections = self.alert_engine.evaluate(
+                readings=collection_result.valid_readings,
+                power_results=power_batch.results if power_batch is not None else (),
+                energy_results=energy_batch.results if energy_batch is not None else (),
+                collection_result=collection_result,
+                power_batch=power_batch,
+                timestamp=cycle_ts,
+                data_age_s=0.0,
+            )
+            self.alert_manager.process_batch(detections)
+            self._alert_error = None
+        except Exception as exc:
+            self._alert_error = f"Alert processing failed: {exc}"
+            self._logger.error(self._alert_error)
+
+    def get_active_alerts(self) -> tuple[Alert, ...]:
+        """Return immutable snapshot of active and acknowledged alerts."""
+        return self.alert_manager.active_alerts()
+
+    def get_alert_history(self) -> tuple[Alert, ...]:
+        """Return immutable snapshot of bounded resolved alert history."""
+        return self.alert_manager.history()
+
+    def get_alert_summary(self) -> dict[str, Any]:
+        """Return compact severity counts and status for Overview & Alerts pages."""
+        active = self.alert_manager.active_alerts()
+        return {
+            "rules_configured": len(self.alert_rules),
+            "total_active": len(active),
+            "critical": sum(1 for a in active if a.severity == AlertSeverity.CRITICAL),
+            "warning": sum(1 for a in active if a.severity == AlertSeverity.WARNING),
+            "info": sum(1 for a in active if a.severity == AlertSeverity.INFO),
+            "suppressed_count": self.alert_manager.suppressed_count,
+            "error": self._alert_error,
+        }
+
+    def acknowledge_alert(
+        self,
+        alert_id: str,
+        acknowledged_by: str = "dashboard_user",
+        timestamp: datetime | None = None,
+    ) -> Alert:
+        """Acknowledge an active alert via the session lifecycle manager."""
+        return self.alert_manager.acknowledge(
+            alert_id,
+            acknowledged_by,
+            timestamp=timestamp,
+        )
 
     def get_freshness(self) -> str:
         """Return ``'no_data'``, ``'error'``, ``'stale'``, or ``'live'``."""
@@ -206,6 +285,8 @@ class LocalSimulationDataProvider:
             "known_appliances": known_count,
             "active_appliances": active_count if self._latest_readings else None,
             "error": self._last_error,
+            "alert_error": self._alert_error,
+            "alert_rules_configured": len(self.alert_rules),
             "tariff_configured": self.tariff is not None,
         }
 
