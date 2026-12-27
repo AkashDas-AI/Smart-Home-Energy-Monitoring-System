@@ -3,9 +3,9 @@
 - **Project Name:** Smart Home Energy Monitoring System
 - **Project Author:** Akash Das
 - **Documentation Root:** `docs/`
-- **Current Phase:** Phase 6 – Cost Estimation **Completed** (Ready for Phase 7 – Dashboard Integration)
+- **Current Phase:** Phase 7 – Dashboard Integration **Completed** (Ready for Phase 8 – Alert Generation)
 - **Date Initialized:** 2026-12-27
-- **Application Status:** Virtual sensor simulator, validator, collection engine, JSON serialization, MQTT publisher/subscriber/receiver, power/energy calculation & analysis, and tariff/cost estimation complete (`235/235` Python tests + live local Mosquitto E2E passing; no dashboard/alerts/DB yet)
+- **Application Status:** Virtual sensor simulator, validator, collection engine, JSON serialization, MQTT publisher/subscriber/receiver, power/energy calculation & analysis, tariff/cost estimation, and Streamlit/Plotly monitoring dashboard complete (`258/258` recorded Python tests + live local Mosquitto E2E + user-reported local browser verification passing; no alerts or SQLite persistence yet)
 
 ---
 
@@ -28,7 +28,7 @@ This `docs/` folder is the single source of truth for all technical documentatio
 | [ELECTRICAL_CALCULATIONS_AND_BILLING.md](ELECTRICAL_CALCULATIONS_AND_BILLING.md) | Formulas for V, I, Active Power, Power Factor, kWh accumulation, and cost estimation | Initialized |
 | [MQTT_PROTOCOL_SPECIFICATION.md](MQTT_PROTOCOL_SPECIFICATION.md) | MQTT broker topology, topics, QoS, LWT, and JSON telemetry schemas | Initialized |
 | [DATABASE_DESIGN.md](DATABASE_DESIGN.md) | SQLite schema design, ER diagram, indexes, and retention rules | Initialized |
-| [DASHBOARD_DESIGN.md](DASHBOARD_DESIGN.md) | Real-time display, historical graphs, cost panels, source badges, and alert feed | Initialized |
+| [DASHBOARD_DESIGN.md](DASHBOARD_DESIGN.md) | Streamlit/Plotly dashboard architecture, pages, analytics, manual refresh, and validation (`dashboard/README.md`) | Completed (Phase 7) |
 | [ALERT_GENERATION_SYSTEM.md](ALERT_GENERATION_SYSTEM.md) | High-consumption detection rules, severity levels, cooldown, and alert lifecycle | Initialized |
 | [CONFIGURATION_AND_DEPENDENCIES.md](CONFIGURATION_AND_DEPENDENCIES.md) | Installed dependencies, configuration schemas, and environment variables | Empty (Pre-Execution) |
 | [EXECUTION_LOG.md](EXECUTION_LOG.md) | Chronological development log of all actions and phase progress | Active |

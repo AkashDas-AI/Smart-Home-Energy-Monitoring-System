@@ -342,8 +342,23 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`; no `AppTest` per `DASH-001`, no browser automation in sandbox)
 - **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
 - **Actual Result:** **`258 passed in 2.72s`** (`5` new deterministic validation tests in `tests/unit/test_dashboard_validation.py` + `253` existing tests; `0` failed). Verified removal of stale `LIVE_INTEGRATION_NOTICE`, friendly freshness labels, formatted Appliances table rows (with and without tariff/missing values), manual sample deduplication on immediate rerun, and consistent `"Unavailable"` formatting.
-- **Browser Visual Verification:** **Not performed** in this restricted environment; manual local browser checklist provided in final report.
-- **Result:** **PASS** (Phase 7 Task 5 complete; ready for final Phase 7 checkpoint/review).
+- **Browser Visual Verification:** **Not performed** inside the sandbox.
+- **Result:** **PASS**
+
+### Report — Phase 7, Task 6: Final Phase 7 Checkpoint & User Browser Verification (2026-12-27)
+- **Phase:** Phase 7 – Dashboard Integration (**COMPLETED**)
+- **Automated Regression Suite (Latest Recorded Result — No Code/Test Changes in Task 6):** **`258 passed in 2.72s`** (`0` failed; covers Phases 1–7, including dashboard foundation, integration, analytics, and usability validation tests). Note: not rerun in Task 6 because only documentation changed.
+- **Automated Testing Limitation (`DASH-001`):** `streamlit.testing.v1.AppTest.from_file()` remains unusable in the restricted Windows sandbox due to hanging.
+- **User-Reported Local Browser Verification (Project Author, Akash Das — NOT independently executed by Antigravity):**
+  1. Dashboard launches successfully — **Confirmed**
+  2. All five pages open without errors — **Confirmed**
+  3. Overview displays simulation readings after sampling — **Confirmed**
+  4. Appliance table displays correctly — **Confirmed**
+  5. Energy charts populate when data is available — **Confirmed**
+  6. Cost remains unavailable without a tariff — **Confirmed**
+  7. Provider state survives page navigation — **Confirmed**
+  8. System Information shows manual refresh mode — **Confirmed**
+- **Result:** **PASS** — **Phase 7 – Dashboard Integration** officially completed.
 
 ---
 
