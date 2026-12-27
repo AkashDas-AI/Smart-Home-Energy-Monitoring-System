@@ -14,7 +14,7 @@
 
 A modular, virtual-first IoT-based Smart Home Energy Monitoring System built with Python, MQTT, SQLite, Streamlit, and Plotly. It simulates household appliance telemetry, validates electrical readings, calculates active/apparent/reactive power and accumulated energy in kWh using trapezoidal integration, estimates electricity expenses using exact `Decimal` arithmetic, detects configurable threshold and data-quality anomalies, persists time-series and alert lifecycle records in SQLite with restart recovery, and presents live and historical analytics on a six-page web dashboard.
 
-**Current Status:** Phases 1 through 9 are complete (`332` automated pytest tests passing). Phase 10 (GitHub Upload) is currently in progress. All electrical measurements currently come from Python virtual sensor simulation; physical ESP32 and PZEM-004T V3 hardware integration is planned via hardware-independent interfaces and has not been physically tested. No Machine Learning model or external dataset is used.
+**Project Status: COMPLETED (10/10 Original Phases).** All ten phases of the original roadmap (including Phase 10: GitHub Upload) are complete and published at [github.com/AkashDas-AI/Smart-Home-Energy-Monitoring-System](https://github.com/AkashDas-AI/Smart-Home-Energy-Monitoring-System). All electrical measurements currently come from Python virtual sensor simulation; physical ESP32 and PZEM-004T V3 hardware integration is planned via hardware-independent interfaces and has not been physically tested. No Machine Learning model or external dataset is used. Future enhancements are optional and outside the original ten-phase scope.
 
 ---
 
