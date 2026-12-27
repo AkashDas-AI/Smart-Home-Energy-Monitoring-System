@@ -3,9 +3,10 @@
 - **Project Name:** Smart Home Energy Monitoring System
 - **Project Author:** Akash Das
 - **Documentation Root:** `docs/`
-- **Current Phase:** Phase 9 – Data Logging **Completed** (Ready for **Phase 10 – GitHub Upload**)
+- **Current Phase:** **PROJECT STATUS: COMPLETED (10/10 Original Phases — Phase 10 – GitHub Upload Complete)**
+- **Public Repository:** https://github.com/AkashDas-AI/Smart-Home-Energy-Monitoring-System (`main`, Public)
 - **Date Initialized:** 2026-12-27
-- **Application Status:** Simulation, validation, collection, JSON serialization, MQTT pub/sub, power/energy/cost calculations, 6-page Streamlit/Plotly dashboard, alert generation, and SQLite data logging (schema, 5 repositories, `PersistenceCoordinator`, restart recovery, historical views) complete (`332/332` Python tests passing + live local Mosquitto E2E)
+- **Application Status:** Simulation, validation, collection, JSON serialization, MQTT pub/sub, power/energy/cost calculations, 6-page Streamlit/Plotly dashboard, alert generation, SQLite persistence with restart recovery, 10 verified screenshots, and GitHub Actions CI (`332/332` tests passing) published on GitHub
 
 ---
 
