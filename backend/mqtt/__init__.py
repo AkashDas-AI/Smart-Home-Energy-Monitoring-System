@@ -15,6 +15,14 @@ from backend.mqtt.client import (
     PublishResult,
     build_telemetry_topic,
 )
+from backend.mqtt.subscriber import (
+    MeasurementReceiver,
+    MqttSubscriber,
+    ReceiverStats,
+    SubscriberConfig,
+    build_subscription_topic,
+    parse_telemetry_topic,
+)
 from backend.mqtt.serialization import (
     SerializationError,
     deserialize_measurement,
@@ -23,14 +31,20 @@ from backend.mqtt.serialization import (
 )
 
 __all__ = [
+    "MeasurementReceiver",
     "MqttConfig",
     "MqttError",
     "MqttMeasurementSink",
     "MqttPublisher",
+    "MqttSubscriber",
     "PublishResult",
+    "ReceiverStats",
     "SerializationError",
+    "SubscriberConfig",
+    "build_subscription_topic",
     "build_telemetry_topic",
     "deserialize_measurement",
+    "parse_telemetry_topic",
     "serialize_measurement",
     "serialize_measurements",
 ]
