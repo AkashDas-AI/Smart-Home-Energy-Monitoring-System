@@ -125,6 +125,9 @@ type(scope): descriptive commit message
 | `feat(mqtt): implement configurable MQTT publisher and collection sink` | `backend/mqtt/client.py`, `backend/mqtt/__init__.py`, `.env.example` | Local only |
 | `test(mqtt): add MQTT client and publishing tests` | `tests/unit/test_mqtt_client.py` | Local only |
 | `docs(mqtt): document communication and broker configuration` | Updated `docs/` files | Local only |
+| `feat(mqtt): implement reusable MQTT subscriber and receiver` | `backend/mqtt/subscriber.py`, `backend/mqtt/__init__.py` | Local only |
+| `test(mqtt): add subscriber and receiver unit tests` | `tests/unit/test_mqtt_subscriber.py` | Local only |
+| `docs(mqtt): document MQTT reception and integration results` | Updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Phase 3, Task 4 – Collection, JSON Serialization & MQTT Publisher Implemented (Verified via Mocked Unit Tests & Local Mosquitto Smoke Test)
+- **Status:** Phase 3, Task 5 – End-to-End MQTT Pub/Sub Pipeline Implemented & Verified (Mocked Unit Tests + Live Local Mosquitto E2E)
 
 ---
 
@@ -34,7 +34,7 @@ flowchart LR
 | Provider & Collection Engine | `SensorDataProvider`, `VirtualSimulatorProvider`, `DataCollectionManager`, `CollectionConfig`, `CollectionResult`, `MeasurementSink`, `InMemorySink` | **Implemented** (`python_simulation/collection/`, Phase 3 Task 2; `65/65` tests passing) |
 | JSON Serialization | `backend/mqtt/serialization.py` (`serialize_measurement`, `serialize_measurements`, `deserialize_measurement`) | **Implemented** (Phase 3 Task 3; broker-independent) |
 | MQTT Publisher & Sink | `backend/mqtt/client.py` (`MqttConfig`, `MqttPublisher`, `MqttMeasurementSink`, `build_telemetry_topic`) | **Implemented** (Phase 3 Task 4; verified with mocked tests + live local Mosquitto) |
-| MQTT Subscriber Service | `backend/mqtt/` | **Planned** (later Phase 3 / downstream ingestion) |
+| MQTT Subscriber & Receiver | `backend/mqtt/subscriber.py` (`MqttSubscriber`, `SubscriberConfig`, `MeasurementReceiver`, `ReceiverStats`) | **Implemented** (Phase 3 Task 5; verified with mocked tests + live local Mosquitto E2E) |
 | SQLite Persistence & Dashboard | `backend/database/`, `dashboard/` | **Planned** (Phases 7 & 9) |
 
 ---

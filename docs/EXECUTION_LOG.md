@@ -184,6 +184,17 @@
 - **Dependencies Installed:** None (reused existing `paho-mqtt 2.2.0`).
 - **Next Step:** Await review before proceeding to Phase 3, Task 5.
 
+### 2026-12-27 — Phase 3, Task 5: MQTT Data Reception & Integration Testing
+- **Phase:** Phase 3 – Data Collection
+- **Actions Performed:**
+  - Created `backend/mqtt/subscriber.py` (`build_subscription_topic`, `parse_telemetry_topic`, `ReceiverStats`, `MeasurementReceiver`, `SubscriberConfig`, `MqttSubscriber`).
+  - Updated `backend/mqtt/__init__.py` exports.
+  - Created `tests/unit/test_mqtt_subscriber.py` and executed full suite (`107 passed in 0.37s`, mocked clients).
+  - Executed live local Eclipse Mosquitto E2E test on `127.0.0.1:18832`: 4 valid appliances accepted, 1 malformed JSON rejected cleanly without crashing, all processes stopped cleanly.
+  - Updated `MQTT_PROTOCOL_SPECIFICATION.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `SYSTEM_ARCHITECTURE.md`, `DEVELOPMENT_ROADMAP.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Dependencies / DB / Dashboard:** No new dependencies; no DB or dashboard added.
+- **Next Step:** Await review before proceeding to Phase 3 wrap-up / Phase 4.
+
 ---
 
 ## Entry Template (For Future Phases)

@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Phase 3, Task 4 – Paho MQTT v2 Publisher & Sink Adapter Implemented (`101/101` mocked unit tests + live local Mosquitto smoke test passing)
+- **Status:** Phase 3, Task 5 – MQTT Publisher, Subscriber & Receiver Implemented (`107/107` mocked unit tests + live local Mosquitto E2E test passing)
 
 ---
 
@@ -135,3 +135,15 @@ Implemented in Phase 3, Task 3 (completely broker-independent; **no MQTT client 
 - **Topic Builder (`build_telemetry_topic`):** Produces `{topic_prefix}/{source}/{device_id}/telemetry`, validating `source` and allowing only `[A-Za-z0-9._-]` in `device_id`.
 - **Publishing & Error Handling:** `MqttPublisher.publish_measurement()` reuses `serialize_measurement()`, publishes with configured QoS (`retain=False`), checks `info.rc == MQTT_ERR_SUCCESS`, and returns `PublishResult`. Supports bounded `reconnect()` and clean `disconnect()`.
 - **Collection Integration:** `MqttMeasurementSink` implements `MeasurementSink`, publishes validated batches from `DataCollectionManager`, and raises `MqttError` on failure.
+
+---
+
+## 7. Implemented MQTT Subscriber & Receiver (`backend/mqtt/subscriber.py`)
+
+- **Subscription Filter (`build_subscription_topic` / `SubscriberConfig`):** Defaults to `{topic_prefix}/+/+/telemetry` (`smarthome/energy/+/+/telemetry`), rejecting overly broad `#` wildcards. Reuses `MqttConfig`.
+- **Topic Parsing (`parse_telemetry_topic`):** Strictly validates `{topic_prefix}/{source}/{device_id}/telemetry` and extracts `(source, device_id)`.
+- **Validated Reception (`MeasurementReceiver`):**
+  - Safely parses topic, deserializes via `deserialize_measurement()`, verifies topic `source` and `device_id` match payload fields, rejects duplicate (`curr_ts == prev_ts`) and out-of-order (`curr_ts < prev_ts`) timestamps per device, re-checks energy sequence rules via `validate_measurement(..., previous=...)`, and forwards valid readings to its sink.
+  - Never crashes on malformed JSON, invalid UTF-8, mismatches, or sink errors.
+- **In-Memory Activity Counters (`ReceiverStats`):** `received_count`, `decoded_count`, `accepted_count`, `rejected_count`, `topic_mismatch_count`, `duplicate_count`, `out_of_order_count`, `processing_error_count`, and `last_error`.
+- **Subscriber (`MqttSubscriber`):** Paho MQTT v2 client that automatically subscribes on connect/reconnect and supports clean `disconnect()`.

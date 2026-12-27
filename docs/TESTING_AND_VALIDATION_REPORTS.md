@@ -143,6 +143,17 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
   - Result: **`INTEGRATION_OK count=4`** — all 4 virtual appliances received on `smarthome/energy/simulation/{device_id}/telemetry` with `"source": "simulation"`.
 - **Result:** **PASS** (both mocked unit tests and real local broker smoke test verified).
 
+### Report — Phase 3, Task 5: MQTT Subscriber & Live E2E Integration Test (2026-12-27)
+- **Phase:** Phase 3 – Data Collection (Task 5)
+- **Mocked Unit Tests:**
+  - Command: `.\.venv\Scripts\python.exe -m pytest -v`
+  - Result: **`107 passed in 0.37s`** (`6` new subscriber/receiver test functions + `101` existing tests).
+- **Live Local Broker E2E Test (Eclipse Mosquitto):**
+  - Temporary Mosquitto broker on `127.0.0.1:18832` (`allow_anonymous true`).
+  - Published all 4 virtual appliances through `DataCollectionManager` → `MqttMeasurementSink` → `MqttPublisher`, plus 1 malformed JSON payload directly to test safe rejection.
+  - Actual Result: `ReceiverStats(received_count=5, decoded_count=4, accepted_count=4, rejected_count=1, topic_mismatch_count=0, duplicate_count=0, out_of_order_count=0, processing_error_count=0)`. All 4 appliances delivered intact; malformed payload rejected cleanly without crashing. Broker, publisher, and subscriber stopped cleanly.
+- **Result:** **PASS** (both mocked unit tests and live local broker E2E test verified).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)
