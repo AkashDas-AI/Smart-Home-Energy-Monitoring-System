@@ -35,6 +35,8 @@ This `docs/` folder is the single source of truth for all technical documentatio
 | [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md) | Testing strategy, validation procedures, and recorded test results | Active (Awaiting Execution) |
 | [DEBUGGING_AND_KNOWN_ISSUES.md](DEBUGGING_AND_KNOWN_ISSUES.md) | Known issues, debugging log, root-cause records, and troubleshooting guide | Active |
 | [GIT_VERSION_CONTROL.md](GIT_VERSION_CONTROL.md) | Git repository details, commit conventions, workflow, and phase-wise commit history | Active |
+| [PROJECT_SCREENSHOTS.md](PROJECT_SCREENSHOTS.md) | Verified manual project screenshot manifest and notes on unavailable items | Active |
+| [GITHUB_ACTIONS_CI.md](GITHUB_ACTIONS_CI.md) | GitHub Actions CI workflow triggers, checks, permissions, and troubleshooting | Configured (Pending Remote Run) |
 
 ---
 

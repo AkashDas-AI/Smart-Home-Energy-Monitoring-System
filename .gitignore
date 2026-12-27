@@ -51,3 +51,6 @@ Desktop.ini
 htmlcov/
 .coverage
 *.tmp
+
+# Private Personal Interview-Preparation Notes (excluded from public GitHub)
+docs/interview-preparation/
