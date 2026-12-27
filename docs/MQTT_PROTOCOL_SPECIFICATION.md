@@ -104,4 +104,6 @@ Messages are rejected and logged if:
 - Payload is not valid JSON.
 - Any required field is missing or null.
 - `source` is not `"simulation"`, `"firmware_mock"`, or `"hardware"`.
-- Numeric readings violate sanity bounds (e.g., negative voltage/current/power, or `power_factor` outside `[0.0, 1.0]`).
+- `appliance_status` is not `"ON"` or `"OFF"`.
+- Any numeric field is `NaN`, infinite, non-numeric, negative (or `frequency_hz <= 0`), or violates `power_factor` in `[0.0, 1.0]`.
+- `OFF` reading reports non-zero `current_a` or `active_power_w`, or `ON` reading violates `P = V × I × PF` beyond tolerance.

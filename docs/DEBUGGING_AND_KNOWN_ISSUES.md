@@ -14,7 +14,7 @@
 | ENV-002 | Phase 1 | Python `.venv` | Bundled `pip` inside `.venv` is `22.3` (notice shown that newer pip is available). | Info | Open | Functional as-is; optional upgrade (`python -m pip install --upgrade pip`) can be run later if needed. |
 | ENV-003 | Phase 1 | VS Code Config | `.vscode/settings.json` is excluded from Git via `.gitignore` (intentional to avoid committing local IDE settings). | Info | Resolved | Each collaborator can create `.vscode/settings.json` with `${workspaceFolder}/.venv/Scripts/python.exe` as documented. |
 | SIM-001 | Phase 2 | Virtual Sensor | In-memory `energy_kwh` resets to `initial_energy_kwh` (`0.0`) on simulator restart (no persistence yet). | Info | Expected | Intended until Phase 9 (Data Logging / SQLite persistence). |
-| FW-001 | Phase 2 | ESP32 Firmware | No host C++ compiler (`g++`/`clang++`/`cl`) or Arduino IDE/PlatformIO installed; firmware syntax/compilation not yet verified. | Low | Open | Compile `mock_pzem_sensor.cpp` / `main.ino` once a toolchain is installed. |
+| FW-001 | Phase 2 | ESP32 Firmware | No host C++ compiler (`g++`/`clang++`/`cl`) or Arduino IDE/PlatformIO installed; firmware syntax/compilation (including updated `energy_measurement.h`) not yet verified. | Low | Open | Compile `mock_pzem_sensor.cpp` / `main.ino` once a toolchain is installed. |
 | FW-002 | Phase 2 | Physical Hardware | No ESP32 or PZEM-004T V3 hardware available; `Pzem004tV3Adapter` returns `HARDWARE_UNAVAILABLE`. | Info | Expected | Physical integration deferred until hardware is available. |
 
 ---

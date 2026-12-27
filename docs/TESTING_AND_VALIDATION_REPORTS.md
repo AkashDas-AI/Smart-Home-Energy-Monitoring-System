@@ -95,6 +95,14 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
   - Checked for `g++`, `clang++`, `cl`, `pio` -> none installed.
 - **Result:** **STATIC DESIGN COMPLETE / COMPILATION NOT VERIFIED** (toolchain unavailable; hardware testing not performed).
 
+### Report — Phase 2, Task 4: Sensor Data Validation Tests (2026-12-27)
+- **Phase:** Phase 2 – Sensor Setup (Task 4)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -v`
+- **Actual Result:** **`48 passed in 0.13s`** (`26` new validation tests + `22` existing virtual sensor tests). Verified valid ON/OFF, missing fields, empty device_id, invalid timestamps, `NaN`/`Inf`, negative values, invalid PF/frequency, invalid/mismatched source, invalid status, inconsistent `P = V * I * PF`, OFF non-zero load, decreasing energy, duplicate timestamp with energy jump, excessive time gap, and end-to-end `VirtualHomeSimulator` validation.
+- **C++ Validation Review:** `EnergyMeasurement::is_valid()` strengthened with `std::isfinite`, allowed `source`/`appliance_status`, OFF zero-load, and `P = V * I * PF` tolerance checks via static source review. **Compilation not verified** (no C++ compiler installed).
+- **Result:** **PASS** (Python) / **STATIC REVIEW ONLY** (C++).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)

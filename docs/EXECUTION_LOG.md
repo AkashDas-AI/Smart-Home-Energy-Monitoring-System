@@ -121,6 +121,17 @@
 - **Hardware / Compilation Note:** No ESP32, PZEM-004T V3, host C++ compiler, or Arduino IDE available; compilation and hardware testing are explicitly unverified.
 - **Next Step:** Await user review before proceeding to Phase 2, Task 4.
 
+### 2026-12-27 — Phase 2, Task 4: Sensor Data Validation
+- **Phase:** Phase 2 – Sensor Setup
+- **Actions Performed:**
+  - Created `python_simulation/sensors/measurement_validator.py` (`ValidationLimits`, `ValidationResult`, `validate_measurement()`).
+  - Exported validator from `python_simulation/sensors/__init__.py` and added optional `validate=True` integration in `VirtualHomeSimulator.sample_all()`.
+  - Strengthened C++ `EnergyMeasurement::is_valid()` in `arduino_code/include/energy_measurement.h` (`std::isfinite`, source/status literals, OFF zero-load, `P = V * I * PF` check).
+  - Created `tests/unit/test_measurement_validator.py` and executed full test suite (`48 passed in 0.13s`).
+  - Updated all 10 relevant `docs/` files.
+- **Hardware / Compiler Note:** No C++ compiler or physical hardware available; C++ checks are static review only.
+- **Next Step:** Await user review before proceeding to Phase 3.
+
 ---
 
 ## Entry Template (For Future Phases)

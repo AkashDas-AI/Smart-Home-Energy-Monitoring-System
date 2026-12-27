@@ -105,6 +105,10 @@ type(scope): descriptive commit message
 | `feat(firmware): define common energy measurement interface and ESP32 config` | `arduino_code/include/energy_measurement.h`, `energy_sensor_interface.h`, `esp32_config.h`, `pzem_hardware_adapter.h` | Local only |
 | `feat(firmware): implement mock PZEM sensor adapter and sketch skeleton` | `arduino_code/include/mock_pzem_sensor.h`, `arduino_code/src/mock_pzem_sensor.cpp`, `arduino_code/src/main.ino` | Local only |
 | `docs(hardware): document hardware-independent firmware architecture` | Updated `docs/` files | Local only |
+| `feat(validation): implement reusable sensor measurement validator` | `python_simulation/sensors/measurement_validator.py`, `__init__.py`, `simulator.py` | Local only |
+| `fix(firmware): strengthen energy measurement validation` | `arduino_code/include/energy_measurement.h` | Local only |
+| `test(validation): add comprehensive measurement validation tests` | `tests/unit/test_measurement_validator.py` | Local only |
+| `docs(validation): document sensor validation rules and results` | Updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

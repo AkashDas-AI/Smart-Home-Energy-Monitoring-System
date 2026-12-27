@@ -3,7 +3,7 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Implementation Mode:** Virtual Simulation (`"source": "simulation"`)
-- **Status:** Phase 2 – Sensor Setup, Task 2 **Implemented & Unit-Tested** (`22/22` tests passing)
+- **Status:** Phase 2 – Sensor Setup, Tasks 2 & 4 **Implemented & Validated** (`48/48` Python unit tests passing)
 
 > **Separation Notice:** This document specifies **software-generated virtual electrical sensors** (`"source": "simulation"`) in `python_simulation/`. It is distinct from both the **ESP32 firmware mock adapter** (`"source": "firmware_mock"` in `arduino_code/`) and future **physical ESP32 + PZEM-004T V3 hardware** (`"source": "hardware"`). See [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md).
 
@@ -66,7 +66,8 @@ Every simulated measurement payload, database record, alert, and dashboard view 
 | :--- | :--- |
 | `python_simulation/appliances/profiles.py` | `ApplianceProfile` dataclass (with validation, `turn_on`/`turn_off`, `status` property) and `build_default_appliances()` |
 | `python_simulation/sensors/virtual_sensor.py` | `SimulationConfig` (validated config + optional `random_seed`) and `VirtualEnergySensor` (electrical consistency, trapezoidal energy accumulation, gap/duplicate guards, UTC ISO 8601 timestamps) |
-| `python_simulation/simulator.py` | `VirtualHomeSimulator` coordinating all appliances with deterministic per-sensor seeding, `sample_all()`, `run_steps()`, and runnable CLI demo |
+| `python_simulation/sensors/measurement_validator.py` | `ValidationLimits`, `ValidationResult`, and `validate_measurement()` enforcing structural, numeric (`NaN`/`Inf`/range), `P = V * I * PF`, OFF zero-load, source, and sequential energy/timestamp rules without mutating readings |
+| `python_simulation/simulator.py` | `VirtualHomeSimulator` coordinating all appliances with deterministic per-sensor seeding, optional `validate=True` check inside `sample_all()`, `run_steps()`, and runnable CLI demo |
 
 ### 3.1 Default Household Appliance Profiles (Illustrative Synthetic Parameters)
 | `device_id` | Name | Rated Power (`W`) | Nominal `PF` | Load Variation | PF Variation |

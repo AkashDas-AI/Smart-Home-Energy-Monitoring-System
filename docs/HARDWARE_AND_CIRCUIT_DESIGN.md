@@ -117,7 +117,7 @@ Because no physical ESP32 or PZEM-004T V3 hardware is currently available, the f
 
 | File | Responsibility | Source Identifier |
 | :--- | :--- | :--- |
-| `arduino_code/include/energy_measurement.h` | Common `EnergyMeasurement` struct, `SensorError` enum, and `is_valid()` check | — |
+| `arduino_code/include/energy_measurement.h` | Common `EnergyMeasurement` struct, `SensorError` enum, and strengthened `is_valid()` (`std::isfinite`, allowed `source` & `ON`/`OFF` status, OFF zero-load, and `P = V * I * PF` tolerance check) | — |
 | `arduino_code/include/energy_sensor_interface.h` | Abstract `IEnergySensor` interface (`begin`, `is_available`, `read`, `last_error`, `source_name`) | — |
 | `arduino_code/include/esp32_config.h` | Future ESP32 UART2 (`GPIO16`/`GPIO17`, `9600 8N1`), sampling, and error-handling constants (unverified plan) | — |
 | `arduino_code/include/mock_pzem_sensor.h` & `src/mock_pzem_sensor.cpp` | `MockPzemSensor` simulating PZEM-004T V3 behavior (ON/OFF, noise, $P = V \times I \times PF$, elapsed-time kWh) | `"firmware_mock"` |

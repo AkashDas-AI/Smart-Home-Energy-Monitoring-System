@@ -84,7 +84,7 @@ Both the **Virtual Simulation** (`"source": "simulation"`) and **Physical ESP32 
 | `energy_kwh` | `float` | Kilowatt-hour (`kWh`) | Yes | `>= 0.0`, monotonically non-decreasing per session/register |
 | `power_factor` | `float` | Unitless | Yes | `0.0 <= power_factor <= 1.0` |
 | `frequency_hz` | `float` | Hertz (`Hz`) | Yes | `> 0.0` (typical `45–65 Hz`) |
-| `appliance_status` | `string` | e.g., `idle`, `normal`, `high_load`, `overload` | Optional | Descriptive load/state label |
+| `appliance_status` | `string` | `"ON"` or `"OFF"` | Yes | Must strictly match one of the two allowed state literals |
 | `source` | `string` | `"simulation"`, `"firmware_mock"`, or `"hardware"` | Yes | Must strictly match one of the three allowed source literals |
 
 ---
