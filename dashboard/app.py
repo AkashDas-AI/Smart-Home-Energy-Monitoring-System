@@ -25,6 +25,7 @@ from dashboard.config import (
     PAGE_LABELS,
     PROJECT_AUTHOR,
 )
+from dashboard.pages.alerts import render_alerts_page
 from dashboard.pages.appliances import render_appliances_page
 from dashboard.pages.cost_analytics import render_cost_analytics_page
 from dashboard.pages.energy_analytics import render_energy_analytics_page
@@ -87,6 +88,11 @@ def main() -> None:
             render_system_info_page,
             title=PAGE_LABELS["system_info"],
             url_path="system-info",
+        ),
+        st.Page(
+            render_alerts_page,
+            title=PAGE_LABELS["alerts"],
+            url_path="alerts",
         ),
     ]
 

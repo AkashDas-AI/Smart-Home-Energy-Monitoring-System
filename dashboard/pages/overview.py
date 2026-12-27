@@ -49,6 +49,26 @@ def render_overview_page() -> None:
         )
 
     st.divider()
+    alert_summary = provider.get_alert_summary()
+    st.subheader("Alert Summary")
+    if alert_summary["error"]:
+        st.warning("Alert subsystem reported an error. Visit the **Alerts** page or System Information.")
+    elif alert_summary["total_active"] == 0:
+        note = (
+            "No alert rules configured."
+            if alert_summary["rules_configured"] == 0
+            else "No active alerts."
+        )
+        st.caption(f"{note} Open **Alerts** in the sidebar for details and history.")
+    else:
+        a1, a2, a3, a4 = st.columns(4)
+        a1.metric("Active Alerts", str(alert_summary["total_active"]), border=True)
+        a2.metric("Critical", str(alert_summary["critical"]), border=True)
+        a3.metric("Warning", str(alert_summary["warning"]), border=True)
+        a4.metric("Info", str(alert_summary["info"]), border=True)
+        st.caption("Open **Alerts** in the sidebar to inspect details or acknowledge active alerts.")
+
+    st.divider()
     history_df = pd.DataFrame(provider.get_history())
     render_chart_or_empty(
         build_power_over_time_chart(history_df),
