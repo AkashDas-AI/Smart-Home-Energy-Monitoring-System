@@ -445,6 +445,17 @@
 - **Code / Test Changes:** None (requirements & architecture documentation only).
 - **Next Step:** Await user review and answers to open questions before starting Phase 8, Task 2.
 
+### 2026-12-27 — Phase 8, Task 2: Alert Models & Configuration
+- **Phase:** Phase 8 – Alert Generation
+- **Actions Performed:**
+  - Created `backend/alerts/models.py` (`AlertValidationError`, enums, UTC/numeric validators, immutable `Alert` model with `to_dict()` / `from_mapping()`).
+  - Created `backend/alerts/config.py` (immutable `AlertRule` with recovery hysteresis validation, `validate_rule_set()`, `to_dict()` / `from_mapping()`, and empty `DEFAULT_ALERT_RULES = ()`).
+  - Created `backend/alerts/__init__.py` public exports.
+  - Created `tests/unit/test_alert_models.py` (33 deterministic tests) and ran full suite (`291 passed in 3.31s`).
+  - Updated `ALERT_GENERATION_SYSTEM.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Dependencies / Persistence:** No new dependencies; no detection engine, UI page, or database persistence added.
+- **Next Step:** Await review before starting Phase 8, Task 3.
+
 ---
 
 ## Entry Template (For Future Phases)

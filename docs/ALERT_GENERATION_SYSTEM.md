@@ -2,8 +2,8 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Phase:** Phase 8 – Alert Generation (Task 1 – Requirements and Architecture)
-- **Status:** Architecture & Requirements Defined (Not Yet Implemented — `backend/alerts/` contains `.gitkeep` only)
+- **Phase:** Phase 8 – Alert Generation (Task 2 – Alert Models and Configuration Implemented)
+- **Status:** Enums, `Alert` model, validated `AlertRule` config (with optional recovery hysteresis), serialization, and empty `DEFAULT_ALERT_RULES` implemented in `backend/alerts/` (`291/291` tests passing). Detection engine, lifecycle manager, and dashboard UI not yet implemented.
 
 ---
 
@@ -206,7 +206,13 @@ VirtualHomeSimulator
 1. **No Default Regulatory Thresholds:** Project does not assume universal household power or safe-voltage limits; demonstration defaults (if added in Task 2) must be explicitly labeled as illustrative and configurable.
 2. **Partial Session History:** Daily/monthly `high_energy` alerts cannot be considered authoritative until Phase 9 SQLite persistence exists.
 3. **Manual Dashboard Refresh (`DASH-002`):** Because UI refresh is manual/on-demand, alerts are evaluated when samples are collected (not on a background daemon timer).
-4. **Open Questions for User Review Before Task 2:**
-   - Should Task 2 include a small set of **opt-in illustrative demo rules** (clearly labeled as demo/simulation-only) or start with an empty rule list requiring explicit configuration?
-   - Should **Alerts** be added as a 6th page in `st.navigation` (recommended) or embedded inside `Household Overview`?
-   - Should hysteresis (a small recovery deadband) be included in Task 2 or deferred until after basic auto-resolution is verified?
+## 12. Task 2 Implementation Summary (`backend/alerts/`)
+
+- **`backend/alerts/models.py`:** `AlertValidationError`, `AlertCategory`, `AlertSeverity`, `AlertStatus`, `AlertScope`, `AlertOperator`, `ALLOWED_UNITS_BY_CATEGORY`, `ALLOWED_SOURCES`, UTC/numeric validation helpers, and frozen `Alert` dataclass with deterministic `to_dict()` / `from_mapping()` serialization (ISO 8601 UTC `Z`, status/timestamp consistency checks).
+- **`backend/alerts/config.py`:** Frozen `AlertRule` dataclass supporting all category-specific threshold/range validations, optional recovery hysteresis (`recovery_threshold` for single-threshold rules; `min_value < recovery_min_value < recovery_max_value < max_value` for `voltage_anomaly`), `validate_rule_set()` duplicate-ID check, `to_dict()` / `from_mapping()`, and empty `DEFAULT_ALERT_RULES: tuple[AlertRule, ...] = ()`.
+- **`backend/alerts/__init__.py`:** Clean public exports with zero circular imports.
+- **Approved Design Decisions Applied:**
+  1. Empty default rule list (no arbitrary electrical thresholds enabled automatically).
+  2. Dedicated 6th **Alerts** dashboard page planned for later task (plus compact active-alert summary on Overview).
+  3. Optional recovery hysteresis fields included in `AlertRule` (detection/transition logic deferred to Tasks 3–4).
+  4. Bounded in-memory/session-scoped state for Phase 8; no database persistence or external notifications.
