@@ -174,6 +174,13 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Actual Result:** **`127 passed in 0.45s`** (`20` new power calculation tests + `107` existing tests). Verified active/apparent/reactive magnitude/PF, zero-current/OFF/zero-apparent-power, unity PF, rounding tolerance, warning status on reported mismatch / exceeding apparent power, invalid inputs (`NaN`, `Inf`, negative, PF bounds, frequency, timestamp, missing fields, OFF nonzero current), and input immutability.
 - **Result:** **PASS** (MQTT integration deferred; Phase 4 not yet marked complete).
 
+### Report — Phase 4, Task 3: Power Calculation Integration Tests (2026-12-27)
+- **Phase:** Phase 4 – Power Calculation (Task 3)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -v`
+- **Actual Result:** **`131 passed in 0.40s`** (`4` new integration test functions + `127` existing tests). Verified single/multi-device order preservation, immutability, empty batch, repeated calls, error isolation (`status="partial"`), callback delivery, unchanged forwarding of original readings to downstream sink, and exact 10-field `serialize_measurement()` MQTT compatibility.
+- **Result:** **PASS** (Phase 4 not yet marked complete).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)

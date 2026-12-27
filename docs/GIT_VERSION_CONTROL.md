@@ -137,6 +137,9 @@ type(scope): descriptive commit message
 | `feat(calculations): implement electrical power calculation engine` | `backend/calculations/__init__.py`, `backend/calculations/power_calculator.py` | Local only |
 | `test(calculations): add power calculation unit tests` | `tests/unit/test_power_calculator.py` | Local only |
 | `docs(calculations): document power calculation implementation` | Updated `docs/` files | Local only |
+| `feat(calculations): integrate power processing with data collection` | `backend/calculations/processor.py`, `backend/calculations/__init__.py` | Local only |
+| `test(calculations): add power calculation integration tests` | `tests/unit/test_power_calculation_integration.py` | Local only |
+| `docs(calculations): document collection integration` | Updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

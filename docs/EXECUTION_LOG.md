@@ -225,6 +225,15 @@
 - **Dependencies / Scope:** No new dependencies; no energy accumulation, billing, MQTT integration, DB, or dashboard added.
 - **Next Step:** Await review before proceeding to Phase 4, Task 3.
 
+### 2026-12-27 — Phase 4, Task 3: Integrate Power Calculations with Data Collection
+- **Phase:** Phase 4 – Power Calculation
+- **Actions Performed:**
+  - Created `backend/calculations/processor.py` (`PowerBatchResult`, `PowerCalculationProcessor`, `PowerCalculationSink`) and exported via `backend/calculations/__init__.py`.
+  - Kept existing collector, validator, serializer, and MQTT publisher/subscriber untouched; original 10-field measurements remain unchanged and are always forwarded downstream.
+  - Created `tests/unit/test_power_calculation_integration.py` and executed full test suite (`131 passed in 0.40s`).
+  - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Next Step:** Await review before proceeding to Phase 4, Task 4.
+
 ---
 
 ## Entry Template (For Future Phases)

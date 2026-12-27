@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Phase 4, Task 2 – Power Calculation Engine Implemented & Unit-Tested (`127/127` tests passing; Pipeline Integration Pending)
+- **Status:** Phase 4, Task 3 – Power Calculation Integrated with Data Collection (`131/131` tests passing; MQTT Schema Unchanged)
 
 ---
 
@@ -78,10 +78,14 @@ Consumes validated measurements from `MeasurementReceiver` / `DataCollectionMana
 backend/
 └── calculations/
     ├── __init__.py          # Public exports
-    └── power_calculator.py  # PowerCalculationError, PowerCalculationResult, calculate_power()
+    ├── power_calculator.py  # PowerCalculationError, PowerCalculationResult, calculate_power()
+    └── processor.py         # PowerBatchResult, PowerCalculationProcessor, PowerCalculationSink
 ```
 
 - **Public API:** `calculate_power(measurement, *, abs_tolerance_w=0.1, rel_tolerance=0.01) -> PowerCalculationResult`.
+- **Integration API (`processor.py`):**
+  - `PowerCalculationProcessor.process_one(measurement)` / `.process_batch(measurements) -> PowerBatchResult` (isolates errors per device, preserves order, never mutates inputs).
+  - `PowerCalculationSink(processor, downstream, result_callback)` wraps any `MeasurementSink`, records `last_batch` / `batches` separately, invokes optional callback, and **always forwards the original, unmodified 10-field measurements** downstream (preserving full MQTT serialization compatibility even on calculation errors).
 - **Immutability:** Never mutates the input mapping; returns a frozen `PowerCalculationResult` dataclass.
 - **Validation & Warnings:** Raises `PowerCalculationError(ValueError)` on invalid/missing/non-finite fields, `OFF` non-zero load, or calculated $P > S$ beyond tolerance. Mismatches between reported and calculated active power preserve both values, set `status = "warning"`, and attach descriptive messages in `warnings`.
 - **Future Integration Boundary:** `MqttSubscriber` → `MeasurementReceiver` → Validated Measurement → `calculate_power()` → `PowerCalculationResult` (integration deferred to a later task).
