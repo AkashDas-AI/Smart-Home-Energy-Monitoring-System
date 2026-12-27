@@ -119,7 +119,7 @@ backend/
 
 ---
 
-## 7. Phase 5 — Energy Consumption Calculation (`backend/calculations/energy_calculator.py` — Implemented Task 2)
+## 7. Phase 5 — Energy Consumption Calculation (`backend/calculations/energy_*.py` — Tasks 2–5 Verified; `190/190` Tests Passing)
 
 ### 7.1 Existing Virtual Sensor Energy Integration (Inspected)
 In `python_simulation/sensors/virtual_sensor.py` (`VirtualEnergySensor._update_energy`):

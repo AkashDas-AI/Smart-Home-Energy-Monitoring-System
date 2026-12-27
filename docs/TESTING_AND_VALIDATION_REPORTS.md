@@ -236,6 +236,21 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Actual Result:** **`185 passed in 0.42s`** (`5` new analysis tests in `tests/unit/test_energy_analysis.py` + `180` existing tests; `0` failed). Verified single/multi-appliance summaries, household totals, empty household, snapshot aggregation, non-double-counting, skipped/coverage warnings, hourly/daily UTC grouping, invalid energy rejection, and input immutability.
 - **Result:** **PASS** (Phase 5 not yet marked complete).
 
+### Report — Phase 5, Task 5: Automated Energy Verification Audit (2026-12-27)
+- **Phase:** Phase 5 – Energy Consumption Calculation (Task 5)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -v`
+- **Actual Result:** **`190 passed in 0.44s`** (`5` new verification tests in `tests/unit/test_energy_verification.py` + `185` existing tests; `0` failed). Public export check confirmed `EXPORTS_OK 25`.
+- **Verified Numerical Scenarios:**
+  - `1000 W × 1 hr = 1.0 kWh`
+  - `500 W × 2 hr = 1.0 kWh`
+  - Linear ramp `500 W → 1500 W` over `1 hr = 1.0 kWh`
+  - Household total across 3 devices = `3.0 kWh`
+  - Fractional long-running: `100 W` sampled every `10 s` for `3600 s` = `0.1 kWh`
+- **Additional Edge Cases:** Snapshot preserves device without recent readings, frozen summary immutability (`FrozenInstanceError`), midnight UTC boundary closing-timestamp attribution, and non-finite `accumulated_energy_kwh` (`inf`) rejection.
+- **Defects Found:** None.
+- **Result:** **PASS** (Phase 5 not yet marked complete).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)

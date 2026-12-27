@@ -296,6 +296,15 @@
   - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
 - **Next Step:** Await review before proceeding to Phase 5, Task 5 (final verification/checkpoint).
 
+### 2026-12-27 — Phase 5, Task 5: Automated Testing & Energy Verification
+- **Phase:** Phase 5 – Energy Consumption Calculation
+- **Actions Performed:**
+  - Added targeted verification suite `tests/unit/test_energy_verification.py` (hand-calculated scenarios, fractional 360-step accumulation, snapshot offline device preservation, frozen dataclass immutability, midnight UTC boundary attribution, non-finite energy rejection).
+  - Ran full regression suite (`190 passed in 0.44s`) and verified all 25 public exports from `backend.calculations`.
+  - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Defects Found:** None.
+- **Next Step:** Await review before proceeding to Phase 5, Task 6 (final checkpoint).
+
 ---
 
 ## Entry Template (For Future Phases)
