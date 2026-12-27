@@ -3,7 +3,7 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Stack:** Streamlit (`1.69.0`), Plotly (`6.9.0`), Pandas (`2.3.3`) — already installed in `.venv`
-- **Status:** Phase 7, Task 1 – Dashboard Requirements & Architecture Designed (No Dashboard Code Implemented Yet)
+- **Status:** Phase 7, Task 2 – Dashboard Foundation & Layout Implemented (`240/240` tests passing; Live Data Pending)
 
 ---
 
@@ -26,7 +26,12 @@
 
 ---
 
-## 2. Proposed Directory Structure (`dashboard/` — Planned, Not Created Yet)
+## 2. Implemented Directory Structure (`dashboard/` — Phase 7 Task 2)
+
+Run locally:
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
+```
 
 ```text
 dashboard/

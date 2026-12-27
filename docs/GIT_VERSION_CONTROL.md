@@ -189,6 +189,10 @@ type(scope): descriptive commit message
 | Commit Message | Scope / Files | Push Status |
 | :--- | :--- | :--- |
 | `docs(dashboard): define dashboard requirements and architecture` | Updated `docs/` files | Local only |
+| `feat(dashboard): create Streamlit application foundation` | `dashboard/__init__.py`, `app.py`, `config.py`, `data_provider.py` | Local only |
+| `feat(dashboard): add reusable dashboard pages and components` | `dashboard/components/`, `dashboard/pages/` | Local only |
+| `test(dashboard): add dashboard foundation tests` | `tests/unit/test_dashboard_foundation.py` | Local only |
+| `docs(dashboard): document dashboard foundation` | `dashboard/README.md`, updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

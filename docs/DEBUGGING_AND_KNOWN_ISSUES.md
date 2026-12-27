@@ -20,6 +20,7 @@
 | ENG-001 | Phase 5 | Time Bucketing | `summarize_energy_by_period()` attributes intervals spanning an hour/day boundary to the closing UTC measurement timestamp. | Info | Expected | Documented design behavior; split-interval interpolation not required for current phase. |
 | COST-001 | Phase 6 | Tariff Validation | `TariffConfig.currency` validates 3-letter uppercase format (`^[A-Z]{3}$`), not full ISO 4217 currency membership. | Info | Expected | Documented contract; full ISO registry lookup not added without requirement. |
 | COST-002 | Phase 6 | Billing Scope | Daily fixed-charge policy uses `ceil(duration_days)` (duration-based, not calendar-day); slab/ToU tariffs and taxes/subsidies/meter rent are excluded; historical monthly accuracy depends on Phase 9 SQLite persistence. | Info | Expected | Documented scope boundary for Phase 6 estimates. |
+| DASH-001 | Phase 7 | Dashboard Testing | `streamlit.testing.v1.AppTest.from_file()` hung in the restricted Windows sandbox environment during automated pytest run. | Low | Open | Replaced with deterministic non-blocking AST/import checks in `test_dashboard_foundation.py`; browser visual check deferred to user's local run. |
 
 ---
 
