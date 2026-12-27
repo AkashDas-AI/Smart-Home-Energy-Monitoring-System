@@ -166,6 +166,11 @@ type(scope): descriptive commit message
 
 **Phase 5 Verified Commit Hashes:** `7514b77` (architecture); `85a7787`, `91dec16`, `f45c303` (engine); `c486e48`, `22213aa`, `d89edd5` (integration); `f9bf325`, `8ce8266`, `dad7567` (analysis); `1ddfb65`, `2b08dfb` (verification).
 
+### Phase 6 – Cost Estimation (2026-12-27)
+| Commit Message | Scope / Files | Push Status |
+| :--- | :--- | :--- |
+| `docs(cost): define cost estimation requirements and architecture` | Updated `docs/` files | Local only |
+
 *Subsequent commits will be recorded here as development executes.*
 
 ---

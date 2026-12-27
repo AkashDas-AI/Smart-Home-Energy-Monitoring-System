@@ -188,5 +188,53 @@ In `python_simulation/sensors/virtual_sensor.py` (`VirtualEnergySensor._update_e
 
 ---
 
-## 8. Future Billing Phase (Deferred)
-- **Phase 6 – Cost Estimation:** Configurable flat-rate ($\text{Cost} = E_{kWh} \times R_{flat}$) and tiered slab-rate billing models.
+## 8. Phase 6 — Cost Estimation Requirements & Architecture (Designed — Not Implemented Yet)
+
+### 8.1 Functional & Non-Functional Requirements
+- Estimate electricity expenses from Phase 5 energy outputs (`kWh`) — **never** maintaining a second energy accumulator and **never** confusing cumulative lifetime energy with interval energy.
+- Support per-appliance energy cost and total household energy cost.
+- Support configurable tariff rates (no hardcoded utility provider tariff).
+- Support configurable currency with **INR (`₹`)** as the initial default and configurable display precision (default `2` decimal places).
+- Support billing-period cost estimates (daily, monthly, configurable cycle start day, partial periods).
+- Clearly distinguish **energy charges** (and optional fixed charge) from a complete official utility bill (taxes, subsidies, meter rent, demand charges, fuel surcharges are out of scope unless explicitly added later).
+- Propagate incomplete-coverage warnings from Phase 5 summaries transparently.
+- Validate and reject negative, missing, non-finite (`NaN`/`Inf`), or inconsistent tariff configurations.
+
+### 8.2 Proposed Tariff Configuration Architecture
+- **Initial Priority:** Flat per-kWh tariff (`rate_per_kwh >= 0.0`).
+- **Optional Fixed Charge:** `fixed_charge: float = 0.0` with explicit `fixed_charge_period: "billing_period" | "daily"` (applied only to household/billing-period totals — never multiplied per appliance).
+- **Metadata:** `name`, `currency` (`"INR"`), `currency_symbol` (`"₹"`), `display_precision` (`2`), optional `effective_from` / `effective_to` UTC validity dates.
+- **Future Extensibility:** Progressive slab-rate and Time-of-Use (peak/off-peak) structures are noted as future extensions and are **deferred** until exact utility data/requirements are supplied.
+
+### 8.3 Cost Calculation Formulas & Rounding Policy
+- **Energy Charge:** $\text{energy\_cost} = E_{kWh} \times R_{per\_kWh}$
+- **Household Energy Charge:** $\text{household\_energy\_cost} = \sum_{d=1}^{n} \text{energy\_cost}_d$ (using unique device accumulated totals or `HouseholdEnergySummary`, never double-counting).
+- **Estimated Total (with optional fixed charge):** $\text{estimated\_total} = \text{household\_energy\_cost} + \text{applicable\_fixed\_charge}$
+- **Rounding Policy:** Keep full floating-point precision during internal intermediate calculations and apply `round(value, display_precision)` only when formatting displayed monetary values.
+
+#### Hand-Calculated Examples (Illustrative Tariff: `INR 8.00 / kWh`, Fixed Charge `INR 100.00 / billing_period`)
+| Scenario | Consumed Energy (`kWh`) | Energy Charge (`INR`) | Fixed Charge (`INR`) | Estimated Total (`INR`) |
+| :--- | :--- | :--- | :--- | :--- |
+| Appliance A | `1.25 kWh` | `10.00` | N/A (household-level) | `10.00` |
+| Appliance B | `0.75 kWh` | `6.00` | N/A (household-level) | `6.00` |
+| Household (energy only) | `2.00 kWh` | `16.00` | `0.00` | `16.00` |
+| Household (with fixed charge) | `2.00 kWh` | `16.00` | `100.00` | `116.00` |
+
+### 8.4 Proposed Module & Data Model Layout (Planned — Not Created Yet)
+```text
+backend/calculations/
+├── tariff.py           # TariffConfig, TariffError (validation & optional validity window)
+├── cost_calculator.py  # ApplianceCostResult, HouseholdCostSummary, calculate_appliance_cost(), calculate_household_cost()
+└── cost_analysis.py    # BillingPeriodCostSummary, calculate_period_cost()
+```
+- Consumes Phase 5 `ApplianceEnergySummary`, `HouseholdEnergySummary`, `energy_snapshot()`, or `summarize_energy_by_period()` outputs directly.
+- Planned integration flow: `EnergyCalculator / EnergyCalculationProcessor / EnergyAnalysis → Cost Estimation → Cost Summaries`.
+- Existing 10-field MQTT schema, Phase 4 power formulas, and Phase 5 energy formulas remain unchanged.
+
+### 8.5 Billing-Period Design & Limitations
+- **Daily Estimates:** Can be derived directly from `summarize_energy_by_period(..., period="daily")` (UTC day buckets).
+- **Monthly / Custom Billing Cycles:** Group daily UTC buckets by configurable cycle start day (`1..28`).
+- **Partial Periods & Coverage:** Flag partial periods clearly when coverage is incomplete or skipped intervals exist; never fabricate missing consumption as zero cost.
+- **Devices Without Recent Readings:** Retains prior snapshot kWh when passed via `HouseholdEnergySummary` / `snapshot`.
+- **Persistence Limitation:** Phase 5 energy state is in memory (`SIM-001`); durable multi-day/monthly billing history requires **Phase 9 – Data Logging** (SQLite).
+- **UTC Limitation:** Daily/hourly buckets follow Phase 5 closing-timestamp UTC attribution (`ENG-001`). Local utility timezone alignment is deferred until required.

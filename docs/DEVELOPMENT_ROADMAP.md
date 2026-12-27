@@ -3,7 +3,7 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Roadmap Structure:** Official 10 Phases
-- **Current Status:** Phase 5 – Energy Consumption Calculation **COMPLETED** (Ready for Phase 6 – Cost Estimation)
+- **Current Status:** Phase 6 – Cost Estimation (In Progress — Task 1 Requirements & Architecture Designed)
 
 > This document tracks the official 10-phase development roadmap in its exact sequence. No phase is marked completed until executed and validated.
 
@@ -18,7 +18,7 @@
 | **Phase 3** | Data Collection | Acquire and transmit electrical measurements (MQTT / Mosquitto) | **Completed** (2026-12-27) | `107/107` unit tests + live Mosquitto E2E pub/sub & invalid-message test passed |
 | **Phase 4** | Power Calculation | Determine active electrical power | **Completed** (2026-12-27) | `162/162` tests passing (calculator, processor, analysis & verification) |
 | **Phase 5** | Energy Consumption Calculation | Calculate accumulated kWh | **Completed** (2026-12-27) | `190/190` tests passing + `EXPORTS_OK 25` |
-| **Phase 6** | Cost Estimation | Calculate estimated electricity expenses | Pending | Tariff/slab cost calculations validated |
+| **Phase 6** | Cost Estimation | Calculate estimated electricity expenses | In Progress (Task 1 design complete) | Tariff/slab cost calculations validated |
 | **Phase 7** | Dashboard Integration | Display live readings and historical graphs (Streamlit + Plotly) | Pending | Live KPIs, source badges & charts display accurately |
 | **Phase 8** | Alert Generation | Detect unusually high consumption | Pending | Threshold/anomaly rules & cooldown validated |
 | **Phase 9** | Data Logging | Store historical measurements and reports (SQLite) | Pending | Persistence, historical queries & reports verified |

@@ -315,6 +315,15 @@
   - Updated `INDEX.md`, `PROJECT_OVERVIEW.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `DEBUGGING_AND_KNOWN_ISSUES.md` (added `ENG-001`), `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
 - **Next Step:** Await explicit user instruction to begin **Phase 6 – Cost Estimation**.
 
+### 2026-12-27 — Phase 6, Task 1: Cost Estimation Requirements & Architecture
+- **Phase:** Phase 6 – Cost Estimation
+- **Actions Performed:**
+  - Inspected Phase 5 energy modules and public APIs (`energy_calculator.py`, `energy_processor.py`, `energy_analysis.py`).
+  - Documented functional/non-functional requirements, flat-rate tariff configuration (INR default, optional fixed charge, extensible for future slabs/ToU), formulas, rounding policy, hand-calculated examples, proposed module layout (`tariff.py`, `cost_calculator.py`, `cost_analysis.py`), billing-period design, and limitations.
+  - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `DEVELOPMENT_ROADMAP.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Code / Dependencies Changed:** None (documentation-only task).
+- **Next Step:** Await review before starting Phase 6, Task 2.
+
 ---
 
 ## Entry Template (For Future Phases)
