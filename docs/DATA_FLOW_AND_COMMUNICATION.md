@@ -2,72 +2,105 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Design Baseline (Pre-Execution)
+- **Status:** Phase 3, Task 1 – Data Collection Architecture & Interfaces Designed (Implementation Pending)
 
 ---
 
-## 1. End-to-End Data Flow
-
-Electrical readings move through five logical stages from source to user display:
-
-1. **Acquisition (Edge):** Either the physical PZEM-004T V3 + ESP32 (`hardware`, future), the firmware mock adapter (`firmware_mock`, created in `arduino_code/` in Phase 2 Task 3), or the Python Virtual Sensor Simulator (`simulation`, implemented in `python_simulation/` in Phase 2 Task 2) produce the common electrical measurements (`device_id`, `timestamp`, `voltage_v`, `current_a`, `active_power_w`, `energy_kwh`, `power_factor`, `frequency_hz`, `appliance_status`, `source`).
-2. **Validation & Transport (Pre-MQTT / MQTT):** Readings are validated against structural, numeric (`NaN`/`Inf`/operating bounds), `P = V × I × PF` consistency, `OFF` zero-load, allowed `source` (`simulation`/`firmware_mock`/`hardware`), and sequential energy monotonicity rules (`python_simulation/sensors/measurement_validator.py` and C++ `EnergyMeasurement::is_valid()`). In Phase 3, validated readings will be serialized to JSON and published to Eclipse Mosquitto.
-3. **Ingestion & Calculation (Python Backend):** The MQTT subscriber receives the message, validates required fields and numeric bounds, updates the cumulative kWh accumulator, and computes estimated electricity cost.
-4. **Persistence & Alerting:** Validated telemetry and computed values are written to SQLite. In parallel, the Alert Generation System checks active rules and persists any triggered alert events.
-5. **Visualization (Dashboard):** The dashboard queries SQLite for historical graphs, aggregated totals, and alert logs, and refreshes live KPI cards at the configured interval (or via direct live stream updates).
-
----
-
-## 2. Sequence Diagram (Telemetry Pipeline)
+## 1. End-to-End Planned Telemetry Pipeline
 
 ```mermaid
-sequenceDiagram
-    participant SRC as Data Source (ESP32 or Simulator)
-    participant BRK as MQTT Broker
-    participant SUB as Python Backend Subscriber
-    participant CALC as Calc & Cost Engine
-    participant ALT as Alert Engine
-    participant DB as SQLite Database
-    participant UI as Dashboard
+flowchart LR
+    PROV["Virtual Sensor Provider\n(Phase 2: VirtualHomeSimulator)\n[Implemented]"]
+    MGR["Data Collection Manager\n[Designed — Planned]"]
+    VAL["Measurement Validation\n(validate_measurement)\n[Implemented]"]
+    SER["JSON Serialization\n[Planned — Later Phase 3]"]
+    PUB["MQTT Publisher\n[Planned — Later Phase 3]"]
+    BRK["Eclipse Mosquitto\nMQTT Broker\n[Planned — Later Phase 3]"]
+    SUB["MQTT Subscriber\n[Planned — Later Phase 3]"]
 
-    SRC->>BRK: PUBLISH telemetry JSON (source, device_id, V, I, P, PF, ts)
-    BRK->>SUB: Forward message (QoS configured)
-    SUB->>SUB: Validate JSON schema & value bounds
-    alt Invalid payload
-        SUB-->>SUB: Log warning & discard (increment error counter)
-    else Valid payload
-        SUB->>CALC: Pass normalized reading
-        CALC->>CALC: Compute delta kWh & estimated cost
-        CALC->>DB: INSERT telemetry reading & update energy summary
-        CALC->>ALT: Evaluate consumption rules
-        opt Threshold / Anomaly exceeded
-            ALT->>DB: INSERT alert record (with cooldown check)
-        end
-    end
-    loop Periodic / Live Refresh
-        UI->>DB: Query latest reading, historical range & alerts
-        DB-->>UI: Return tagged records (simulation / hardware)
-    end
+    PROV --> MGR
+    MGR --> VAL
+    VAL -->|"MeasurementSink handoff"| SER
+    SER --> PUB
+    PUB --> BRK
+    BRK --> SUB
 ```
+
+### Stage Status Breakdown
+| Stage | Component | Status |
+| :--- | :--- | :--- |
+| Virtual Edge Generation | `VirtualHomeSimulator`, `VirtualEnergySensor` | **Implemented** (Phase 2) |
+| Validation Rules | `python_simulation/sensors/measurement_validator.py` | **Implemented** (Phase 2) |
+| Provider & Collection Interfaces | `SensorDataProvider`, `DataCollectionManager`, `CollectionConfig`, `CollectionResult`, `MeasurementSink` | **Designed** (Phase 3 Task 1; not implemented yet) |
+| JSON Serialization & MQTT Pub/Sub | `backend/mqtt/` | **Planned** (later Phase 3 tasks) |
+| SQLite Persistence & Dashboard | `backend/database/`, `dashboard/` | **Planned** (Phases 7 & 9) |
 
 ---
 
-## 3. Data Direction Summary
+## 2. Data Collection Architecture & Interfaces (Phase 3 Task 1 Design)
+
+### 2.1 Component Responsibilities
+- **Sensor Data Provider (`SensorDataProvider`):** Abstraction over a measurement source (`VirtualHomeSimulator` today; another provider or bridge later). Prevents the collection manager from depending on individual appliance profile internals.
+  - Proposed methods: `list_devices() -> list[str]`, `collect(timestamp: datetime | None) -> list[dict[str, Any]]`, `source_name() -> str`.
+- **Data Collection Manager (`DataCollectionManager`):** Coordinates sampling cycles, filters enabled devices, tracks collection interval and consecutive failures, invokes existing `validate_measurement()` with per-device `previous` state, collects `CollectionResult`, and passes valid readings to the downstream handoff.
+- **Validation Boundary:** Reuses `validate_measurement()` directly without duplicating any structural, numeric, electrical consistency, source, or energy sequence rules. Invalid measurements never pass downstream and are never silently modified.
+- **Measurement Handoff (`MeasurementSink`):** Minimal callback/protocol (`handle(readings: list[dict[str, Any]]) -> None`) isolating collection logic from future JSON serialization and MQTT publishing.
+
+### 2.2 Proposed Configuration Model (`CollectionConfig`)
+| Parameter | Type | Default | Purpose |
+| :--- | :--- | :--- | :--- |
+| `interval_s` | `float` | `2.0` | Target seconds between collection cycles |
+| `enabled_devices` | `tuple[str, ...] \| None` | `None` | Optional allowlist of `device_id` values (`None` = all) |
+| `max_consecutive_failures` | `int` | `5` | Consecutive failed cycles before clean session stop |
+| `invalid_reading_policy` | `"skip" \| "stop_cycle"` | `"skip"` | Whether an invalid reading is skipped or aborts the cycle |
+| `log_level` | `str` | `"INFO"` | Logging verbosity for collection events |
+
+### 2.3 Proposed Result / Status Model (`CollectionResult`)
+- `cycle_timestamp` (`str`, ISO 8601 UTC)
+- `collected_count` (`int`)
+- `valid_readings` (`list[dict[str, Any]]`)
+- `rejected_readings` (`list[tuple[str, tuple[str, ...]]]`) — device ID + validation errors
+- `errors` (`list[str]`) — provider or cycle-level exceptions
+- `consecutive_failures` (`int`)
+- `status` (`"ok" | "partial" | "failed" | "stopped"`)
+
+### 2.4 Planned Future Module Organization (Not Created Yet)
+- `python_simulation/collection/provider.py` — `SensorDataProvider` protocol and `VirtualSimulatorProvider` adapter.
+- `python_simulation/collection/collector.py` — `CollectionConfig`, `CollectionResult`, `MeasurementSink`, and `DataCollectionManager`.
+- `backend/mqtt/` — Future JSON serialization, MQTT publisher, and MQTT subscriber.
+
+---
+
+## 3. Collection Behaviour & Error-Handling Decisions
+
+| Scenario | Intended Behaviour |
+| :--- | :--- |
+| **Start Session** | Initialize provider, validate `CollectionConfig`, reset `consecutive_failures = 0`, mark session running |
+| **Request Measurements** | Call `provider.collect(ts_utc)` once per cycle |
+| **Multi-Device Collection** | Collect batch for all devices, filter by `enabled_devices` if configured |
+| **Validation** | Validate each reading via `validate_measurement(reading, previous=last_valid.get(device_id), expected_source=provider.source_name())` |
+| **Invalid Measurement** | Record in `rejected_readings` and log warning; never mutate or forward downstream. Under `"skip"`, other valid devices still proceed (`status="partial"`); under `"stop_cycle"`, abort cycle (`status="failed"`) |
+| **Duplicate / Out-of-Order Timestamp** | Rejected by `validate_measurement()` using `previous` reading state; `last_valid` is not overwritten |
+| **Unavailable Sensor / Provider Exception** | Catch exception, record in `errors`, increment `consecutive_failures`; stop session cleanly once `max_consecutive_failures` is reached |
+| **Stop Session** | Exit loop cleanly, record final status, flush/close optional downstream sink |
+
+---
+
+## 4. Data Direction Summary (Target Architecture)
 
 | From | To | Protocol / Mechanism | Data Format | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| AC Sensors | ESP32 | Analog (ADC) / UART (sensor-dependent) | Voltage/Current signal or digital registers | Physical hardware path only |
-| ESP32 | MQTT Broker | MQTT over TCP (Wi-Fi) | JSON payload | Tagged `"source": "hardware"` |
-| Virtual Simulator | MQTT Broker | MQTT over TCP (localhost/LAN) | JSON payload | Tagged `"source": "simulation"` |
-| MQTT Broker | Python Backend | MQTT Subscribe | JSON payload | Validated before storage |
-| Python Backend | SQLite Database | Local SQL (`sqlite3` / ORM) | Relational rows | Parameterized queries |
-| SQLite Database | Dashboard | Local query / API | Structured records / DataFrames | Filtered by `source` & time range |
+| Virtual Simulator (`simulation`) | Data Collection Manager | In-process Python call (`SensorDataProvider`) | `dict` (common schema) | Implemented source; manager planned |
+| Data Collection Manager | Measurement Validator | Direct call (`validate_measurement`) | `dict` → `ValidationResult` | Reuses Phase 2 validator |
+| Data Collection Manager | JSON Serializer / MQTT Publisher | `MeasurementSink` handoff | List of validated `dict` | Planned (later Phase 3) |
+| ESP32 (`hardware` / `firmware_mock`) | MQTT Broker | MQTT over TCP (Wi-Fi) | JSON payload | Future hardware path |
+| MQTT Broker | Python Backend | MQTT Subscribe | JSON payload | Planned (later Phase 3) |
+| Python Backend | SQLite Database | Local SQL (`sqlite3`) | Relational rows | Planned (Phase 9) |
+| SQLite Database | Dashboard | Streamlit + Plotly queries | DataFrames / charts | Planned (Phase 7) |
 
 ---
 
-## 4. Fault & Backpressure Handling Plan
-
-- **Broker Disconnect:** Both ESP32 and Python subscriber will implement reconnection with backoff and LWT status topics (`offline` / `online`).
-- **Malformed Payloads:** Validation errors are logged and tracked without crashing the ingestion loop.
-- **Database Locking:** SQLite WAL mode and short write transactions will be considered during Phase V to allow concurrent dashboard reads during backend writes.
-- **Timestamp Gaps:** kWh accumulation guards against abnormally large `delta_t` gaps after downtime so disconnected periods do not produce phantom energy spikes (see [ELECTRICAL_CALCULATIONS_AND_BILLING.md](ELECTRICAL_CALCULATIONS_AND_BILLING.md)).
+## 5. Fault & Backpressure Notes
+- **Broker Disconnect (future):** Reconnection with backoff and LWT (`online`/`offline`) status topics.
+- **Database Locking (future Phase 9):** SQLite WAL mode and short write transactions.
+- **Timestamp Gaps:** Enforced both in `VirtualEnergySensor` and `validate_measurement()` via `max_integration_gap_s`.

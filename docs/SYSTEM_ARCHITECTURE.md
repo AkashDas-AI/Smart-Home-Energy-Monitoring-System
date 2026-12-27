@@ -60,7 +60,8 @@ The system is intentionally modular so that **Physical Hardware** and **Virtual 
 | Layer | Planned Module | Core Responsibilities | Status |
 | :--- | :--- | :--- | :--- |
 | **Edge — Hardware** | ESP32 Firmware | Read voltage/current sensors via `IEnergySensor`, tag `source: "hardware"` (or `"firmware_mock"` via `MockPzemSensor`), publish JSON over Wi-Fi to MQTT | Interface & Mock Created (`arduino_code/`, Phase 2 Task 3; physical HW unavailable, uncompiled) |
-| **Edge — Simulation** | Virtual Sensor Simulator | Generate realistic synthetic home electrical signals with appliance profiles and noise, tag `source: "simulation"`, publish identical JSON schema to MQTT | **Implemented** (`python_simulation/`, Phase 2 Task 2; MQTT deferred to Phase 3) |
+| **Edge — Simulation** | Virtual Sensor Simulator | Generate realistic synthetic home electrical signals with appliance profiles and noise, tag `source: "simulation"` | **Implemented** (`python_simulation/`, Phase 2) |
+| **Collection (Planned)** | Data Collection Manager | Abstract `SensorDataProvider`, coordinate multi-device cycles, reuse `validate_measurement()`, hand off via `MeasurementSink` | **Designed** (Phase 3 Task 1; not implemented yet) |
 | **Messaging** | MQTT Broker | Decouple producers and consumers, manage QoS, retain last device status, handle LWT disconnect notifications | Planned (Phase II) |
 | **Backend — Ingestion** | MQTT Subscriber & Validator | Subscribe to telemetry topics, validate JSON structure/ranges/timestamps, reject malformed packets, route to processing pipeline | Planned (Phase V) |
 | **Backend — Processing** | Electrical Calculations & Billing | Compute apparent/active power, power factor, accumulate kWh via time-delta integration, calculate estimated cost from tariff config | Planned (Phase IV) |

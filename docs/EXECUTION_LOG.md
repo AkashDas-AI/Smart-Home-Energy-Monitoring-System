@@ -142,6 +142,17 @@
 - **Retained Open Limitations:** `FW-001` (no C++ compiler / Arduino IDE), `FW-002` (no physical ESP32 / PZEM hardware), `SIM-001` (in-memory energy reset until Phase 9).
 - **Next Step:** Await explicit user instruction to begin **Phase 3 – Data Collection**.
 
+### 2026-12-27 — Phase 3, Task 1: Data Collection Architecture & Interface Design
+- **Phase:** Phase 3 – Data Collection
+- **Actions Performed:**
+  - Inspected `VirtualHomeSimulator`, `sample_all()`, `validate_measurement()`, and `DATA_FLOW_AND_COMMUNICATION.md`.
+  - Designed modular collection pipeline: `SensorDataProvider` → `DataCollectionManager` → existing `validate_measurement()` → `MeasurementSink` handoff → future JSON/MQTT layers.
+  - Defined `CollectionConfig`, `CollectionResult`, error-isolation policies (`skip` vs `stop_cycle`), duplicate/out-of-order handling, and clean start/stop lifecycle.
+  - Proposed future module placement (`python_simulation/collection/{provider,collector}.py`, `backend/mqtt/`) without creating empty files.
+  - Updated `DATA_FLOW_AND_COMMUNICATION.md`, `SYSTEM_ARCHITECTURE.md`, `VIRTUAL_SENSOR_SIMULATION.md`, `MQTT_PROTOCOL_SPECIFICATION.md`, `DEVELOPMENT_ROADMAP.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Code / Dependencies Changed:** None (architecture & documentation only).
+- **Next Step:** Await review before starting Phase 3, Task 2.
+
 ---
 
 ## Entry Template (For Future Phases)

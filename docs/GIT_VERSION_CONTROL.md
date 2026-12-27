@@ -111,6 +111,11 @@ type(scope): descriptive commit message
 | `docs(validation): document sensor validation rules and results` | Updated `docs/` files | Local only |
 | `docs(phase2): finalize sensor setup documentation and completion record` | Phase 2 consistency & completion checkpoint across `docs/` | Local only |
 
+### Phase 3 – Data Collection (2026-12-27)
+| Commit Message | Scope / Files | Push Status |
+| :--- | :--- | :--- |
+| `docs(collection): define data collection architecture and interfaces` | `docs/DATA_FLOW_AND_COMMUNICATION.md`, `docs/SYSTEM_ARCHITECTURE.md`, `docs/VIRTUAL_SENSOR_SIMULATION.md`, `docs/MQTT_PROTOCOL_SPECIFICATION.md`, `docs/DEVELOPMENT_ROADMAP.md`, `docs/EXECUTION_LOG.md`, `docs/TESTING_AND_VALIDATION_REPORTS.md`, `docs/GIT_VERSION_CONTROL.md` | Local only |
+
 *Subsequent commits will be recorded here as development executes.*
 
 ---

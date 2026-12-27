@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Protocol Baseline (Broker Not Yet Installed/Started)
+- **Status:** Protocol Baseline (Broker Not Yet Installed/Started; Collection Handoff Boundary Designed in Phase 3 Task 1)
 
 ---
 
