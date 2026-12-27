@@ -1,0 +1,89 @@
+# System Architecture
+
+- **Project:** Smart Home Energy Monitoring System
+- **Author:** Akash Das
+- **Status:** Design Baseline (No Source Code Implemented Yet)
+
+---
+
+## 1. High-Level Architecture Diagram
+
+```mermaid
+flowchart LR
+    subgraph EDGE_HW["Edge Layer — Physical Hardware"]
+        SENS["AC Sensors\n(Voltage & Current)"]
+        ESP["ESP32 Microcontroller\n(Sampling & MQTT Client)"]
+        SENS --> ESP
+    end
+
+    subgraph EDGE_SIM["Edge Layer — Virtual Simulation"]
+        SIM["Virtual Sensor Simulator\n(Python Load Profiles)"]
+    end
+
+    subgraph BROKER_LAYER["Messaging Layer"]
+        MQTT["MQTT Broker\n(Pub/Sub Topic Router)"]
+    end
+
+    subgraph BACKEND["Python Backend Layer"]
+        ING["MQTT Subscriber &\nPayload Validator"]
+        CALC["Electrical Calculation\n& Cost Engine"]
+        ALERT["Alert Generation\nSystem"]
+        DB_SVC["Database Access\nLayer"]
+    end
+
+    subgraph STORAGE["Persistence Layer"]
+        SQLITE[("SQLite Database\n(Telemetry, Energy, Alerts, Config)")]
+    end
+
+    subgraph UI["Presentation Layer"]
+        DASH["Web Dashboard\n(Real-Time & Historical Views)"]
+    end
+
+    ESP -->|"JSON (source: hardware)"| MQTT
+    SIM -->|"JSON (source: simulated)"| MQTT
+    MQTT --> ING
+    ING --> CALC
+    CALC --> ALERT
+    CALC --> DB_SVC
+    ALERT --> DB_SVC
+    DB_SVC --> SQLITE
+    SQLITE --> DASH
+    MQTT -.->|"Optional Live Stream"| DASH
+```
+
+---
+
+## 2. Architectural Layers & Modules
+
+The system is intentionally modular so that **Physical Hardware** and **Virtual Simulation** share the exact same downstream MQTT, calculation, storage, alerting, and visualization pipeline.
+
+| Layer | Planned Module | Core Responsibilities | Status |
+| :--- | :--- | :--- | :--- |
+| **Edge — Hardware** | ESP32 Firmware | Read voltage/current sensors, compute RMS/power locally (or forward sensor registers), tag `source: "hardware"`, publish JSON over Wi-Fi to MQTT | Planned (Phase IX) |
+| **Edge — Simulation** | Virtual Sensor Simulator | Generate realistic synthetic home electrical signals with appliance profiles and noise, tag `source: "simulated"`, publish identical JSON schema to MQTT | Planned (Phase III) |
+| **Messaging** | MQTT Broker | Decouple producers and consumers, manage QoS, retain last device status, handle LWT disconnect notifications | Planned (Phase II) |
+| **Backend — Ingestion** | MQTT Subscriber & Validator | Subscribe to telemetry topics, validate JSON structure/ranges/timestamps, reject malformed packets, route to processing pipeline | Planned (Phase V) |
+| **Backend — Processing** | Electrical Calculations & Billing | Compute apparent/active power, power factor, accumulate kWh via time-delta integration, calculate estimated cost from tariff config | Planned (Phase IV) |
+| **Backend — Alerting** | Alert Generation Engine | Evaluate thresholds, spikes, and sustained-load rules; apply cooldown; emit structured alert events | Planned (Phase VI) |
+| **Persistence** | SQLite Repository | Manage database schema, parameterized inserts, time-range aggregations, alert storage, and configuration persistence | Planned (Phase V) |
+| **Presentation** | Monitoring Dashboard | Render live gauges, source badges (`simulated` vs. `hardware`), historical graphs, cost summaries, and alert history | Planned (Phases VII–VIII) |
+
+---
+
+## 3. Key Design Principles
+
+1. **Source Transparency:** Every reading carries an explicit `source` attribute (`simulated` or `hardware`) end-to-end—from edge payload to SQLite row to dashboard UI.
+2. **Loose Coupling:** Producers communicate solely via MQTT; the backend and dashboard do not depend on whether data comes from hardware or simulation.
+3. **Deterministic Calculations:** Electrical formulas and billing logic live in isolated, testable Python functions.
+4. **Local-First Persistence:** SQLite provides zero-configuration, portable storage suited for single-node smart home deployments.
+5. **Configuration-Driven:** Broker host/port, tariff rates, simulation intervals, and alert thresholds are externalized into configuration rather than hardcoded.
+
+---
+
+## 4. Document Cross-References
+
+- Data flow & sequence diagrams: [DATA_FLOW_AND_COMMUNICATION.md](DATA_FLOW_AND_COMMUNICATION.md)
+- Hardware edge details: [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md)
+- Simulation edge details: [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md)
+- MQTT contract: [MQTT_PROTOCOL_SPECIFICATION.md](MQTT_PROTOCOL_SPECIFICATION.md)
+- Database design: [DATABASE_DESIGN.md](DATABASE_DESIGN.md)
