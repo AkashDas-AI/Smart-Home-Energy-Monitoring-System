@@ -63,8 +63,8 @@ The system is intentionally modular so that **Physical Hardware** and **Virtual 
 | **Edge — Simulation** | Virtual Sensor Simulator | Generate realistic synthetic home electrical signals with appliance profiles and noise, tag `source: "simulation"` | **Implemented** (`python_simulation/`, Phase 2) |
 | **Collection** | Data Collection Manager | Abstract `SensorDataProvider`, coordinate multi-device cycles, reuse `validate_measurement()`, hand off via `MeasurementSink` | **Implemented** (`python_simulation/collection/`, Phase 3 Task 2; JSON/MQTT deferred) |
 | **Messaging** | MQTT Broker | Decouple producers and consumers, manage QoS, retain last device status, handle LWT disconnect notifications | Planned (Phase II) |
-| **Backend — Serialization** | JSON Serializer / Deserializer | Validate & convert readings to/from canonical UTF-8 JSON without MQTT coupling | **Implemented** (`backend/mqtt/serialization.py`, Phase 3 Task 3) |
-| **Backend — Ingestion** | MQTT Subscriber & Validator | Subscribe to telemetry topics, deserialize & validate payloads, route to processing pipeline | Planned (later Phase 3) |
+| **Backend — Serialization & MQTT Pub** | JSON Serializer & Paho v2 Publisher | Validate & convert readings to canonical UTF-8 JSON; publish to `{prefix}/{source}/{device_id}/telemetry` via `MqttMeasurementSink` | **Implemented** (`backend/mqtt/{serialization,client}.py`, Phase 3 Tasks 3–4) |
+| **Backend — Ingestion** | MQTT Subscriber | Subscribe to telemetry topics, deserialize & validate payloads, route to processing pipeline | Planned (later Phase 3) |
 | **Backend — Processing** | Electrical Calculations & Billing | Compute apparent/active power, power factor, accumulate kWh via time-delta integration, calculate estimated cost from tariff config | Planned (Phase IV) |
 | **Backend — Alerting** | Alert Generation Engine | Evaluate thresholds, spikes, and sustained-load rules; apply cooldown; emit structured alert events | Planned (Phase VI) |
 | **Persistence** | SQLite Repository | Manage database schema, parameterized inserts, time-range aggregations, alert storage, and configuration persistence | Planned (Phase V) |

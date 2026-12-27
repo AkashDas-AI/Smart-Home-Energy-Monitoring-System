@@ -87,6 +87,7 @@ All runtime parameters will be centralized in configuration (e.g., `.env` or `co
 - **Git:** `git version 2.51.0.windows.2`
 - **Visual Studio Code:** `1.151.1` (`x64`)
 - **Arduino IDE / `arduino-cli`:** Not detected (required only when physical ESP32 integration begins)
+- **Eclipse Mosquitto:** Installed locally at `C:\Program Files\mosquitto\mosquitto.exe` (verified via temporary local integration smoke test on `127.0.0.1:18831`).
 - **Gitignore Verification:** Confirmed `.venv/` and `.env` are ignored via `git check-ignore`.
 - **VS Code Interpreter:** Configured in `.vscode/settings.json` (gitignored, local) using `${workspaceFolder}/.venv/Scripts/python.exe` with `python.terminal.activateEnvironment: true` (no machine-specific absolute paths).
 - **Dependency Integrity:** `pip check` reported `No broken requirements found.`; `pip install --no-index -r requirements.txt` confirmed all declared dependencies are satisfied.

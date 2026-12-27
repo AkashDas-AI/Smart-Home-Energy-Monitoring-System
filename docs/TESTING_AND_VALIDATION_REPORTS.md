@@ -133,6 +133,16 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Actual Result:** **`85 passed in 0.20s`** (`20` new serialization tests + `65` existing tests). Verified canonical field order, numeric types, determinism, immutability, invalid/missing field rejection, `NaN`/`Infinity` rejection, unexpected-field rejection, UTF-8 `str`/`bytes` round-trip, malformed/non-object JSON rejection, batch ordering, and atomic batch error rejection.
 - **Result:** **PASS** (MQTT communication not yet implemented).
 
+### Report — Phase 3, Task 4: MQTT Client Unit Tests & Local Mosquitto Smoke Test (2026-12-27)
+- **Phase:** Phase 3 – Data Collection (Task 4)
+- **Mocked Unit Tests:**
+  - Command: `.\.venv\Scripts\python.exe -m pytest -v`
+  - Result: **`101 passed in 0.44s`** (`16` new mocked MQTT tests + `85` existing tests). Covered `MqttConfig` validation, topic safety, connect success/refused/timeout, QoS, payload round-trip, invalid measurement rejection, publish failure, disconnect, bounded reconnect, clean shutdown, and `MqttMeasurementSink` integration with `DataCollectionManager`.
+- **Live Local Broker Integration Smoke Test (Eclipse Mosquitto):**
+  - Started `C:\Program Files\mosquitto\mosquitto.exe` temporarily on `127.0.0.1:18831` (`allow_anonymous true`, test-only config), ran `DataCollectionManager` → `MqttMeasurementSink` → `MqttPublisher` → Mosquitto → Paho v2 subscriber (`deserialize_measurement`), then terminated broker cleanly.
+  - Result: **`INTEGRATION_OK count=4`** — all 4 virtual appliances received on `smarthome/energy/simulation/{device_id}/telemetry` with `"source": "simulation"`.
+- **Result:** **PASS** (both mocked unit tests and real local broker smoke test verified).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)

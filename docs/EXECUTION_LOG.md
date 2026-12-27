@@ -173,6 +173,17 @@
 - **MQTT / Dependencies Status:** No MQTT broker/client implemented; no new dependencies installed.
 - **Next Step:** Await review before proceeding to Phase 3, Task 4.
 
+### 2026-12-27 — Phase 3, Task 4: MQTT Communication & Data Transmission
+- **Phase:** Phase 3 – Data Collection
+- **Actions Performed:**
+  - Implemented `backend/mqtt/client.py` (`MqttConfig`, `MqttError`, `PublishResult`, `build_telemetry_topic`, `MqttPublisher`, `MqttMeasurementSink`) using `paho-mqtt` v2 (`CallbackAPIVersion.VERSION2`).
+  - Updated `backend/mqtt/__init__.py` exports and `.env.example` with additional MQTT environment variable names.
+  - Created `tests/unit/test_mqtt_client.py` and ran full Python suite (`101 passed in 0.44s`, mocked MQTT clients).
+  - Verified live local Eclipse Mosquitto end-to-end smoke test (`C:\Program Files\mosquitto\mosquitto.exe` on `127.0.0.1:18831`): `INTEGRATION_OK count=4`, broker stopped cleanly afterward.
+  - Updated `MQTT_PROTOCOL_SPECIFICATION.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `SYSTEM_ARCHITECTURE.md`, `CONFIGURATION_AND_DEPENDENCIES.md`, `DEVELOPMENT_ROADMAP.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Dependencies Installed:** None (reused existing `paho-mqtt 2.2.0`).
+- **Next Step:** Await review before proceeding to Phase 3, Task 5.
+
 ---
 
 ## Entry Template (For Future Phases)

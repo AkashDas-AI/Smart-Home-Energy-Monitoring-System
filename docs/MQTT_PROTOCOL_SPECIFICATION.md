@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Phase 3, Task 3 – Broker-Independent JSON Serialization Implemented (`85/85` tests passing; MQTT Broker/Client Pending)
+- **Status:** Phase 3, Task 4 – Paho MQTT v2 Publisher & Sink Adapter Implemented (`101/101` mocked unit tests + live local Mosquitto smoke test passing)
 
 ---
 
@@ -123,3 +123,15 @@ Implemented in Phase 3, Task 3 (completely broker-independent; **no MQTT client 
   - Strictly decodes UTF-8 `bytes` or `str`, rejects malformed JSON, non-object JSON, non-standard constants (`NaN`, `Infinity`, `-Infinity`), unexpected keys, and invalid measurements.
 - **Exception Type:** `SerializationError(ValueError)`.
 - **Future MQTT Integration Boundary:** A future MQTT `MeasurementSink` will call `serialize_measurement()` on each validated reading returned by `DataCollectionManager` before publishing over Eclipse Mosquitto.
+
+---
+
+## 6. Implemented MQTT Publisher & Sink (`backend/mqtt/client.py`)
+
+- **Library & API:** `paho-mqtt 2.2.0` using `CallbackAPIVersion.VERSION2` (`MQTTv311`).
+- **Configuration (`MqttConfig` / `MqttConfig.from_env()`):**
+  - `MQTT_HOST` (`localhost`), `MQTT_PORT` (`1883`), `MQTT_CLIENT_ID` (`smarthome-energy-publisher`), `MQTT_KEEPALIVE` (`60`), `MQTT_CONNECT_TIMEOUT` (`5.0`), `MQTT_PUBLISH_QOS` (`1`), `MQTT_CLEAN_SESSION` (`true`), `MQTT_USERNAME`, `MQTT_PASSWORD`, `MQTT_TLS_ENABLED` (`false`), `MQTT_TOPIC_PREFIX` (`smarthome/energy`).
+  - Passwords are never hardcoded or logged.
+- **Topic Builder (`build_telemetry_topic`):** Produces `{topic_prefix}/{source}/{device_id}/telemetry`, validating `source` and allowing only `[A-Za-z0-9._-]` in `device_id`.
+- **Publishing & Error Handling:** `MqttPublisher.publish_measurement()` reuses `serialize_measurement()`, publishes with configured QoS (`retain=False`), checks `info.rc == MQTT_ERR_SUCCESS`, and returns `PublishResult`. Supports bounded `reconnect()` and clean `disconnect()`.
+- **Collection Integration:** `MqttMeasurementSink` implements `MeasurementSink`, publishes validated batches from `DataCollectionManager`, and raises `MqttError` on failure.
