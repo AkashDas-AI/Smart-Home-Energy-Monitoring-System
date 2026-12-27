@@ -1,0 +1,106 @@
+# MQTT Protocol Specification
+
+- **Project:** Smart Home Energy Monitoring System
+- **Author:** Akash Das
+- **Status:** Protocol Baseline (Broker Not Yet Installed/Started)
+
+---
+
+## 1. Broker Configuration Plan
+
+| Parameter | Planned Default | Notes |
+| :--- | :--- | :--- |
+| Broker Software | Eclipse Mosquitto (local / Docker) | To be decided in Phase II |
+| Host | `localhost` (dev) / LAN IP (ESP32) | Externalized in config |
+| Port | `1883` (plain TCP, local dev) | TLS (`8883`) optional for future hardening |
+| Keep-Alive | `60` seconds | Standard MQTT heartbeat |
+| Authentication | Configurable username/password | Recommended beyond local loopback |
+
+---
+
+## 2. Topic Hierarchy
+
+Topics explicitly separate **simulated** and **hardware** sources at the topic level in addition to the JSON payload:
+
+| Purpose | Topic Pattern | Publisher | Subscriber | QoS | Retain |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Simulated Telemetry | `smarthome/energy/simulated/{device_id}/telemetry` | Virtual Simulator | Python Backend | `1` | `false` |
+| Hardware Telemetry | `smarthome/energy/hardware/{device_id}/telemetry` | ESP32 | Python Backend | `1` | `false` |
+| Backend Wildcard Subscription | `smarthome/energy/+/+/telemetry` | — | Python Backend | `1` | — |
+| Device Status / LWT | `smarthome/energy/{source}/{device_id}/status` | Edge Node / Broker LWT | Backend & Dashboard | `1` | `true` |
+| Alert Events (optional pub) | `smarthome/energy/alerts/{device_id}` | Python Backend | Optional consumers | `1` | `false` |
+
+---
+
+## 3. Telemetry JSON Payload Schema
+
+### 3.1 Field Definitions
+
+| Field | Type | Required | Unit / Allowed Values | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `timestamp` | string (ISO 8601 UTC) | Yes | e.g., `2026-12-27T04:10:00Z` | Time measurement was taken |
+| `device_id` | string | Yes | e.g., `sim-node-01`, `esp32-node-01` | Unique edge node identifier |
+| `source` | string | Yes | `"simulated"` or `"hardware"` | Explicitly distinguishes data origin |
+| `voltage_v` | float | Yes | Volts (`V`) | RMS mains voltage |
+| `current_a` | float | Yes | Amperes (`A`) | RMS load current |
+| `active_power_w` | float | Yes | Watts (`W`) | Real active power |
+| `apparent_power_va` | float | Optional | Volt-Amperes (`VA`) | Computed if omitted |
+| `power_factor` | float | Yes | `0.0` to `1.0` | Ratio of active to apparent power |
+| `frequency_hz` | float | Optional | Hertz (`Hz`) | Mains frequency (e.g., `50.0` or `60.0`) |
+| `energy_kwh` | float | Optional | `kWh` | Device-reported cumulative energy (hardware meter) |
+
+### 3.2 Example Payload — Virtual Simulation
+
+```json
+{
+  "timestamp": "2026-12-27T04:10:00Z",
+  "device_id": "sim-node-01",
+  "source": "simulated",
+  "voltage_v": 230.4,
+  "current_a": 4.25,
+  "active_power_w": 881.3,
+  "apparent_power_va": 979.2,
+  "power_factor": 0.90,
+  "frequency_hz": 50.0
+}
+```
+
+### 3.3 Example Payload — Physical ESP32 Hardware
+
+```json
+{
+  "timestamp": "2026-12-27T04:10:05Z",
+  "device_id": "esp32-node-01",
+  "source": "hardware",
+  "voltage_v": 229.8,
+  "current_a": 3.12,
+  "active_power_w": 660.0,
+  "apparent_power_va": 717.0,
+  "power_factor": 0.92,
+  "frequency_hz": 50.0,
+  "energy_kwh": 14.325
+}
+```
+
+### 3.4 Status / LWT Payload
+
+```json
+{
+  "timestamp": "2026-12-27T04:10:00Z",
+  "device_id": "esp32-node-01",
+  "source": "hardware",
+  "status": "online"
+}
+```
+
+On unexpected disconnect, the broker publishes `"status": "offline"` via the configured Last Will and Testament (LWT).
+
+---
+
+## 4. Validation Rules (Backend Subscriber)
+
+Messages are rejected and logged if:
+- Payload is not valid JSON.
+- Any required field is missing or null.
+- `source` is not `"simulated"` or `"hardware"`.
+- Numeric readings violate sanity bounds (e.g., negative voltage/current/power, or `power_factor` outside `[0.0, 1.0]`).
