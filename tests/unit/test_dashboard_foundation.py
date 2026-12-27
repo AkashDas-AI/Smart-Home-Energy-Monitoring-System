@@ -41,7 +41,7 @@ def test_dashboard_config_defaults() -> None:
     assert cfg.currency == DEFAULT_CURRENCY == "INR"
     assert cfg.currency_symbol == DEFAULT_CURRENCY_SYMBOL == "₹"
     assert cfg.display_precision == DEFAULT_DISPLAY_PRECISION == 2
-    assert len(PAGE_LABELS) == 5
+    assert len(PAGE_LABELS) == 6
 
 
 def test_format_metric_value_missing_and_present() -> None:

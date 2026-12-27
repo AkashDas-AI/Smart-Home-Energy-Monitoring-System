@@ -23,7 +23,7 @@ from python_simulation.simulator import VirtualHomeSimulator
 def test_config_removes_stale_task2_notice_and_documents_manual_refresh() -> None:
     assert not hasattr(config_module, "LIVE_INTEGRATION_NOTICE")
     assert "manual" in config_module.REFRESH_MODE_LABEL.lower()
-    assert len(config_module.PAGE_LABELS) == 5
+    assert len(config_module.PAGE_LABELS) == 6
 
 
 def test_freshness_labels_are_user_friendly() -> None:
