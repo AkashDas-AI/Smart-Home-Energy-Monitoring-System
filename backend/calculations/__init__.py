@@ -15,6 +15,12 @@ from backend.calculations.analysis import (
     analyze_power,
     classify_power_factor,
 )
+from backend.calculations.energy_calculator import (
+    DEFAULT_MAX_INTEGRATION_GAP_S,
+    EnergyCalculationError,
+    EnergyCalculationResult,
+    EnergyCalculator,
+)
 from backend.calculations.power_calculator import (
     DEFAULT_ABS_TOLERANCE_W,
     DEFAULT_REL_TOLERANCE,
@@ -30,7 +36,11 @@ from backend.calculations.processor import (
 
 __all__ = [
     "DEFAULT_ABS_TOLERANCE_W",
+    "DEFAULT_MAX_INTEGRATION_GAP_S",
     "DEFAULT_REL_TOLERANCE",
+    "EnergyCalculationError",
+    "EnergyCalculationResult",
+    "EnergyCalculator",
     "GOOD_PF_THRESHOLD",
     "MODERATE_PF_THRESHOLD",
     "NEAR_UNITY_PF_THRESHOLD",
