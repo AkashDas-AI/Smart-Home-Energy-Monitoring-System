@@ -2,9 +2,9 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Phase:** Phase 9 – Data Logging (Task 2 – Database Schema & Repository Design Implemented)
+- **Phase:** Phase 9 – Data Logging (Task 3 – SQLite Storage Layer Implemented)
 - **Database Engine:** SQLite 3 (Python built-in `sqlite3`)
-- **Status:** **Schema, Connection, Migrations & Repository Contracts Implemented** (`315/315` tests passing). **Not yet implemented:** repository CRUD implementations (Task 3), pipeline persistence integration (Task 4), cost/alert persistence wiring (Task 5).
+- **Status:** **Schema, Connection, Migrations & All 5 Concrete SQLite Repositories Implemented** (`322/322` tests passing). **Not yet implemented:** live pipeline persistence integration (Task 4), cost/alert persistence wiring & dashboard historical analytics (Task 5).
 
 ---
 
@@ -274,8 +274,8 @@ Future Phase 9 tests must use `tmp_path` SQLite files (never the user's real DB)
   - `backend/database/schema.py` — `schema_migrations`, v1 DDL for all 9 tables, constraints, CHECKs, 7 query indexes, atomic `apply_migrations()`, `verify_integrity()`, and explicit `initialize_database()`.
   - `backend/database/interfaces.py` — `Protocol` contracts (`MeasurementRepository`, `PowerRepository`, `EnergyRepository`, `CostRepository`, `AlertRepository`).
   - `backend/database/__init__.py` — Clean public exports with zero import-time filesystem side effects.
-- **Task 3 – SQLite Storage Layer Implementation (**Pending**):**
-  - Full repository CRUD implementations.
-  - Serialization and deserialization mapping.
-  - Transactional multi-table cycle writes and database error handling.
-  - Comprehensive temporary-database repository tests.
+- **Task 3 – SQLite Storage Layer Implementation (**Implemented**):**
+  - `backend/database/repositories/_helpers.py` — `RepositoryError`, `normalize_utc_iso()`, `is_unique_violation()` (strictly `UNIQUE` only; FK/CHECK errors raise), `upsert_device()`, `require_limit()`.
+  - `SqliteMeasurementRepository`, `SqlitePowerRepository`, `SqliteEnergyRepository`, `SqliteCostRepository` (with `compute_tariff_hash()`), `SqliteAlertRepository` — all accept caller-owned `sqlite3.Connection` and never commit/rollback independently.
+  - Exported via `backend/database/repositories/__init__.py` and `backend/database/__init__.py`.
+  - Temporary-DB test suites covering all 5 repositories and multi-repository rollback.

@@ -243,6 +243,12 @@ type(scope): descriptive commit message
 | `test(storage): cover database initialization and schema constraints` | `tests/unit/test_database_schema.py` | Local only |
 | `docs(storage): document database schema implementation` | `docs/DATABASE_DESIGN.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, `GIT_VERSION_CONTROL.md` | Local only |
 | `fix(storage): correct energy record uniqueness constraints` | `backend/database/schema.py`, `tests/unit/test_database_schema.py`, updated `docs/` | Local only |
+| `feat(storage): implement measurement and power repositories` | `backend/database/repositories/_helpers.py`, `measurement_repository.py`, `power_repository.py` | Local only |
+| `feat(storage): implement energy repository` | `backend/database/repositories/energy_repository.py` | Local only |
+| `feat(storage): implement tariff and cost repositories` | `backend/database/repositories/cost_repository.py` | Local only |
+| `feat(storage): implement alert repository and event history` | `backend/database/repositories/alert_repository.py`, `repositories/__init__.py`, `backend/database/__init__.py` | Local only |
+| `test(storage): cover SQLite repository operations` | 5 repository test modules under `tests/unit/` | Local only |
+| `docs(storage): document repository implementation` | `docs/DATABASE_DESIGN.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, `GIT_VERSION_CONTROL.md` | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

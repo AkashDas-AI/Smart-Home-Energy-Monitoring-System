@@ -519,6 +519,16 @@
 - **Uniqueness Correction (2026-12-27):** Replaced single `energy_records` `UNIQUE` constraint with two SQLite partial unique indexes (`idx_energy_unique_integrated` and `idx_energy_unique_non_integrated`) so multiple distinct `initialized`/`skipped` records per device/source are accepted while exact replays are rejected.
 - **Next Step:** Await review before starting Phase 9, Task 3.
 
+### 2026-12-27 — Phase 9, Task 3: SQLite Storage Layer Implementation
+- **Phase:** Phase 9 – Data Logging
+- **Actions Performed:**
+  - Created `backend/database/repositories/{__init__,_helpers,measurement_repository,power_repository,energy_repository,cost_repository,alert_repository}.py` and exported via `backend/database/__init__.py`.
+  - Caller-owned connection/transaction pattern; strict `UNIQUE`-only duplicate handling; exact `Decimal`-as-`TEXT` tariff snapshots (`SHA-256` hash) and cost summaries; partial unique index handling for energy records; alert latest-state upsert + deduplicated `alert_events`.
+  - Created 5 temporary-DB repository test suites and ran full regression suite (`322 passed in 3.46s`).
+  - Updated `DATABASE_DESIGN.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Scope Boundary:** No live pipeline integration, energy restart restoration, or dashboard historical analytics added (Tasks 4–5).
+- **Next Step:** Await review before starting Phase 9, Task 4.
+
 ---
 
 ## Entry Template (For Future Phases)
