@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Phase 4, Task 3 – Power Calculation Integrated with Data Collection (`131/131` tests passing; MQTT Schema Unchanged)
+- **Status:** Phase 4, Task 4 – Power Calculation, Integration & PF Analysis Implemented (`148/148` tests passing)
 
 ---
 
@@ -79,8 +79,18 @@ backend/
 └── calculations/
     ├── __init__.py          # Public exports
     ├── power_calculator.py  # PowerCalculationError, PowerCalculationResult, calculate_power()
-    └── processor.py         # PowerBatchResult, PowerCalculationProcessor, PowerCalculationSink
+    ├── processor.py         # PowerBatchResult, PowerCalculationProcessor, PowerCalculationSink
+    └── analysis.py          # classify_power_factor(), PowerAnalysisResult, analyze_power()
 ```
+
+### Power Factor Classification & Analysis (`analysis.py`)
+- **Project-defined indicative thresholds** *(not regulatory standards; do not prove appliance faults)*:
+  - `near_unity`: `PF >= 0.95`
+  - `good`: `0.85 <= PF < 0.95`
+  - `moderate`: `0.70 <= PF < 0.85`
+  - `low`: `PF < 0.70` (emits indicative warning)
+  - `no_load`: returned when `apparent_power_va == 0.0` (`OFF` / zero-current loads are never penalized)
+- **`analyze_power(result: PowerCalculationResult) -> PowerAnalysisResult`:** Consumes `PowerCalculationResult` without recalculating `P`, `S`, or `Q`, propagates calculation warnings, warns if `reactive_power_var is None`, and attaches non-alarmist observations. Kept cleanly independent of `PowerCalculationProcessor` and `PowerCalculationSink`.
 
 - **Public API:** `calculate_power(measurement, *, abs_tolerance_w=0.1, rel_tolerance=0.01) -> PowerCalculationResult`.
 - **Integration API (`processor.py`):**

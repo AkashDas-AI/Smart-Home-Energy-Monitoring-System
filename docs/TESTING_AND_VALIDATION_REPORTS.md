@@ -181,6 +181,13 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Actual Result:** **`131 passed in 0.40s`** (`4` new integration test functions + `127` existing tests). Verified single/multi-device order preservation, immutability, empty batch, repeated calls, error isolation (`status="partial"`), callback delivery, unchanged forwarding of original readings to downstream sink, and exact 10-field `serialize_measurement()` MQTT compatibility.
 - **Result:** **PASS** (Phase 4 not yet marked complete).
 
+### Report — Phase 4, Task 4: Power Factor & Electrical Parameter Analysis Tests (2026-12-27)
+- **Phase:** Phase 4 – Power Calculation (Task 4)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -v`
+- **Actual Result:** **`148 passed in 0.45s`** (`17` new analysis test cases + `131` existing tests). Verified all PF classification categories (`near_unity`, `good`, `moderate`, `low`), invalid PF rejection, `no_load` zero-power/OFF handling, low-PF and mismatch warning propagation, unavailable reactive power warning, and immutability.
+- **Result:** **PASS** (Phase 4 not yet marked complete).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)

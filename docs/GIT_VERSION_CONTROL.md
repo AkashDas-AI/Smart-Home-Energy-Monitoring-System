@@ -140,6 +140,9 @@ type(scope): descriptive commit message
 | `feat(calculations): integrate power processing with data collection` | `backend/calculations/processor.py`, `backend/calculations/__init__.py` | Local only |
 | `test(calculations): add power calculation integration tests` | `tests/unit/test_power_calculation_integration.py` | Local only |
 | `docs(calculations): document collection integration` | Updated `docs/` files | Local only |
+| `feat(calculations): add power factor and electrical parameter analysis` | `backend/calculations/analysis.py`, `backend/calculations/__init__.py` | Local only |
+| `test(calculations): add electrical parameter analysis tests` | `tests/unit/test_power_analysis.py` | Local only |
+| `docs(calculations): document power factor analysis` | Updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 
