@@ -15,6 +15,13 @@ from backend.calculations.analysis import (
     analyze_power,
     classify_power_factor,
 )
+from backend.calculations.cost_calculator import (
+    ApplianceCostResult,
+    CostCalculationError,
+    HouseholdCostSummary,
+    calculate_appliance_cost,
+    calculate_household_cost,
+)
 from backend.calculations.energy_analysis import (
     ApplianceEnergySummary,
     HouseholdEnergySummary,
@@ -51,7 +58,9 @@ from backend.calculations.tariff import (
 )
 
 __all__ = [
+    "ApplianceCostResult",
     "ApplianceEnergySummary",
+    "CostCalculationError",
     "DEFAULT_ABS_TOLERANCE_W",
     "DEFAULT_MAX_INTEGRATION_GAP_S",
     "DEFAULT_REL_TOLERANCE",
@@ -62,6 +71,7 @@ __all__ = [
     "EnergyCalculator",
     "FixedChargePeriod",
     "GOOD_PF_THRESHOLD",
+    "HouseholdCostSummary",
     "HouseholdEnergySummary",
     "MODERATE_PF_THRESHOLD",
     "NEAR_UNITY_PF_THRESHOLD",
@@ -75,6 +85,8 @@ __all__ = [
     "TariffError",
     "aggregate_energy_snapshot",
     "analyze_power",
+    "calculate_appliance_cost",
+    "calculate_household_cost",
     "calculate_power",
     "classify_power_factor",
     "summarize_energy_by_period",
