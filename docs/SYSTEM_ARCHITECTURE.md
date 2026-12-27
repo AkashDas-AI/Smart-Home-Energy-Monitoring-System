@@ -70,7 +70,7 @@ The system is intentionally modular so that **Physical Hardware** and **Virtual 
 | **Backend — Cost** | Tariff, Cost Estimator & Period Analysis | Configurable flat-rate `Decimal` tariff (INR default), per-appliance/household cost & UTC daily/monthly/custom summaries | **Implemented** (`backend/calculations/{tariff,cost_calculator,cost_analysis}.py`, Phase 6 Tasks 2–4) |
 | **Backend — Alerting** | Alert Generation Engine | Evaluate thresholds, spikes, and sustained-load rules; apply cooldown; emit structured alert events | Planned (Phase VI) |
 | **Persistence** | SQLite Repository | Manage database schema, parameterized inserts, time-range aggregations, alert storage, and configuration persistence | Planned (Phase V) |
-| **Presentation** | Monitoring Dashboard | Render live gauges, source badges (`simulation` / `firmware_mock` / `hardware`), historical graphs, cost summaries, and alert history | Planned (Phase 7) |
+| **Presentation** | Monitoring Dashboard | Streamlit + Plotly UI consuming backend results via `DashboardDataProvider` (`simulation` / `firmware_mock` / `hardware` badged) | **Designed** (`dashboard/`, Phase 7 Task 1; not implemented yet) |
 
 ---
 

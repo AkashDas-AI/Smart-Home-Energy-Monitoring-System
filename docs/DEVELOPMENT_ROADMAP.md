@@ -3,7 +3,7 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Roadmap Structure:** Official 10 Phases
-- **Current Status:** Phase 6 – Cost Estimation **COMPLETED** (Ready for Phase 7 – Dashboard Integration)
+- **Current Status:** Phase 7 – Dashboard Integration (In Progress — Task 1 Requirements & Architecture Designed)
 
 > This document tracks the official 10-phase development roadmap in its exact sequence. No phase is marked completed until executed and validated.
 
@@ -19,7 +19,7 @@
 | **Phase 4** | Power Calculation | Determine active electrical power | **Completed** (2026-12-27) | `162/162` tests passing (calculator, processor, analysis & verification) |
 | **Phase 5** | Energy Consumption Calculation | Calculate accumulated kWh | **Completed** (2026-12-27) | `190/190` tests passing + `EXPORTS_OK 25` |
 | **Phase 6** | Cost Estimation | Calculate estimated electricity expenses | **Completed** (2026-12-27) | `235/235` tests passing + `EXPORTS_OK 40` |
-| **Phase 7** | Dashboard Integration | Display live readings and historical graphs (Streamlit + Plotly) | Pending | Live KPIs, source badges & charts display accurately |
+| **Phase 7** | Dashboard Integration | Display live readings and historical graphs (Streamlit + Plotly) | In Progress (Task 1 design complete) | Live KPIs, source badges & charts display accurately |
 | **Phase 8** | Alert Generation | Detect unusually high consumption | Pending | Threshold/anomaly rules & cooldown validated |
 | **Phase 9** | Data Logging | Store historical measurements and reports (SQLite) | Pending | Persistence, historical queries & reports verified |
 | **Phase 10** | GitHub Upload | Document and publish the completed project | Pending | Final README, docs review & GitHub publication complete |

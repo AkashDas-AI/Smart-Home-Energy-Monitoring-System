@@ -2,57 +2,94 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** UI/UX Design Baseline (Framework Selection & Implementation Pending Phases VII–VIII)
+- **Stack:** Streamlit (`1.69.0`), Plotly (`6.9.0`), Pandas (`2.3.3`) — already installed in `.venv`
+- **Status:** Phase 7, Task 1 – Dashboard Requirements & Architecture Designed (No Dashboard Code Implemented Yet)
 
 ---
 
-## 1. Purpose
+## 1. Functional Requirements
 
-The dashboard provides an intuitive interface for monitoring real-time electrical metrics, exploring historical energy consumption, estimating electricity costs, distinguishing **simulated** vs. **hardware** data sources, and viewing high-consumption alerts.
+### A. Household Overview
+- Current total active power (`W` / `kW`), total accumulated energy (`kWh`), estimated electricity cost (with currency symbol, INR `₹` default), active appliance count, and overall monitoring status.
 
----
+### B. Appliance Monitoring
+- Per-device name/ID, `ON`/`OFF` status, voltage (`V`), current (`A`), active power (`W`), power factor (`PF`), frequency (`Hz`), and accumulated energy (`kWh`).
 
-## 2. Planned Dashboard Layout
+### C. Energy Analytics
+- Power over time, appliance-wise energy comparison, household consumption trends, and UTC hourly/daily summaries where session data supports them.
 
-### 2.1 Top Header / Global Controls
-- **Data Source Filter:** Toggle between `Simulated`, `Hardware`, or `All (clearly badged)`.
-- **Device Selector:** Filter by `device_id` (e.g., `sim-node-01`, `esp32-node-01`).
-- **Connection Status Indicator:** Online / Offline badge derived from MQTT LWT & `last_seen_at`.
-- **Source Mode Badge:** Prominent indicator showing whether displayed data is **SIMULATED** or **HARDWARE**.
+### D. Cost Analytics
+- Estimated household & per-appliance costs using Phase 6 `TariffConfig` and `cost_calculator` / `cost_analysis`, clearly labeled as **estimates (not official utility bills)**.
 
-### 2.2 Real-Time Monitoring Section (Phase VII)
-- **KPI Cards:**
-  - Voltage (`V`)
-  - Current (`A`)
-  - Active Power (`W` / `kW`)
-  - Power Factor (`PF`)
-  - Cumulative Energy (`kWh`)
-  - Estimated Electricity Cost (currency configurable)
-- **Live Power Gauge / Sparkline:** Recent rolling window (e.g., last 5–15 minutes) updated at the configured refresh interval.
-
-### 2.3 Historical Analysis Section (Phase VIII)
-- **Time-Range Selector:** Last Hour, Last 24 Hours, Last 7 Days, Last 30 Days, Custom Range.
-- **Time-Series Graphs:**
-  - Active Power (`W`) over time
-  - Voltage (`V`) & Current (`A`) trends
-  - Hourly / Daily Energy Consumption (`kWh` bar chart)
-  - Estimated Cost breakdown over time
-- **Summary Metrics:** Peak power, average power, total kWh, total estimated cost for selected range.
-
-### 2.4 Alerts Panel (Phase VIII)
-- Live table of triggered alerts sorted newest first.
-- Columns: Timestamp, Device, Source (`simulation` / `firmware_mock` / `hardware`), Alert Type, Severity, Measured vs. Threshold, Message, Status.
-- Filter by severity (`info`, `warning`, `critical`) and acknowledgement status.
+### E. Monitoring & Data Integrity Status
+- Latest UTC timestamp, explicit data source badge (`simulation` / `firmware_mock` / `hardware`), freshness indicator, collection status, and clear empty/stale/error handling. **Missing values are never silently displayed as zero.**
 
 ---
 
-## 3. Data Refresh Mechanism
+## 2. Proposed Directory Structure (`dashboard/` — Planned, Not Created Yet)
 
-- **Historical Views:** Loaded from SQLite via indexed time-range queries (`energy_aggregates` for long ranges, `telemetry_readings` for fine-grained ranges).
-- **Live Views:** Periodic polling of the latest SQLite row(s) at a configurable interval (e.g., every 2–5 seconds) to remain decoupled from MQTT thread timing.
+```text
+dashboard/
+├── app.py                     # Streamlit entry point & navigation
+├── config.py                  # Dashboard defaults (refresh interval, history cap, default tariff fixture)
+├── data_provider.py           # DashboardDataProvider protocol + LocalSimulationDataProvider
+├── components/
+│   ├── kpi_cards.py           # Household KPI metrics & source/status badges
+│   ├── charts.py              # Plotly chart builders (power, energy, cost)
+│   └── tables.py              # Appliance overview & summary tables (Pandas)
+└── pages/
+    ├── overview.py            # Household Overview (live KPIs, power chart, table, cost summary)
+    ├── appliances.py          # Appliance Details
+    ├── energy_analytics.py    # Energy Analytics
+    ├── cost_analytics.py      # Cost Analytics
+    └── system_info.py         # Data source, freshness, config & limitations
+```
+
+UI modules contain **zero** duplicated electrical, energy, or cost formulas — they reuse `backend/calculations/` and `python_simulation/` directly.
 
 ---
 
-## 4. Visual Distinction Requirement
+## 3. Data Flow & Provider Interface
 
-Simulated readings and physical ESP32 hardware readings must never be silently blended without clear visual labeling so users always know whether a chart or cost figure reflects synthetic test data or real mains electricity.
+```text
+VirtualHomeSimulator → VirtualSimulatorProvider → DataCollectionManager
+  → validate_measurement() → PowerCalculationSink
+      ├── PowerCalculationProcessor → EnergyCalculationProcessor
+      └── latest readings & bounded session history
+  → LocalSimulationDataProvider (implements DashboardDataProvider)
+  → Streamlit UI + Plotly Charts
+```
+
+- **Broker-Free Default:** Initial implementation uses the local in-process simulation pipeline (no external MQTT broker required).
+- **Future Hardware / MQTT Swap:** A future `MqttDashboardProvider` or `SqliteDashboardProvider` (Phase 9) can implement `DashboardDataProvider` without changing UI pages or chart components.
+- **No Second Accumulator:** Consumes existing Phase 5 `EnergyCalculator` / `EnergyCalculationProcessor` outputs and Phase 6 `cost_calculator` / `cost_analysis` outputs directly.
+
+---
+
+## 4. Live-Update & State-Management Strategy
+
+- Store the simulator, `DataCollectionManager`, `PowerCalculationSink`, `EnergyCalculationProcessor`, and a bounded history buffer (e.g., `collections.deque(maxlen=300)` per device) inside Streamlit session/resource state so reruns **never** reset energy state or recreate the simulator.
+- Guard sampling with an elapsed monotonic timestamp check (`now - last_sample >= refresh_interval_s`) so UI widget interactions/reruns **never** trigger duplicate collection cycles.
+- Configurable refresh interval (default `2 s`) with manual Pause/Resume and Reset controls.
+- Display stale-data indicator if age exceeds `3 × refresh_interval_s`.
+- **Persistence Limitation:** Session history is in memory only (`SIM-001`); durable multi-day/monthly persistence is deferred to **Phase 9 – Data Logging** (SQLite).
+
+---
+
+## 5. Chart Specifications (Plotly)
+
+| Chart | Type | X-Axis | Y-Axis | Empty-Data Behavior |
+| :--- | :--- | :--- | :--- | :--- |
+| Household Power Over Time | Line | UTC Timestamp | Total Active Power (`W`) | Show info banner ("No readings yet") |
+| Energy by Appliance | Bar | Appliance / `device_id` | Accumulated Energy (`kWh`) | Show info banner |
+| Hourly / Daily Energy | Bar | UTC Bucket (`HH:00Z` / `YYYY-MM-DD`) | Interval Energy (`kWh`) | Show info banner + note session scope |
+| Estimated Cost by Appliance | Bar | Appliance / `device_id` | Estimated Cost (`₹` / currency) | Show info banner |
+
+*Note:* Multi-day/monthly trend charts require Phase 9 persistence; in Phase 7 they display only session-available data with explicit coverage notices.
+
+---
+
+## 6. Error Handling & Testing Strategy
+
+- **Error Handling:** Surface simulator/collection/validation/cost errors cleanly in status banners without crashing the app or turning missing readings into `0`. Always badge `simulation` vs. `firmware_mock` vs. `hardware`.
+- **Planned Tests (Future Task):** Unit tests for `LocalSimulationDataProvider`, rerun deduplication, bounded history cap, empty/stale/error handling, KPI mapping from backend results, chart input DataFrames, Streamlit startup smoke check, and full Phases 1–6 regression suite.

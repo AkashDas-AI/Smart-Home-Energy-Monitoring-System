@@ -185,6 +185,11 @@ type(scope): descriptive commit message
 
 **Phase 6 Verified Commit Hashes:** `d27b506` (Task 1); `aff797c`, `9fd8abe`, `dc9d69a` (Task 2); `5c56951`, `fdeeac2`, `f17e551` (Task 3); `faf3579`, `5a75228`, `f3c5148` (Task 4); `8eea5ad`, `55dfa29` (Task 5).
 
+### Phase 7 – Dashboard Integration (2026-12-27)
+| Commit Message | Scope / Files | Push Status |
+| :--- | :--- | :--- |
+| `docs(dashboard): define dashboard requirements and architecture` | Updated `docs/` files | Local only |
+
 *Subsequent commits will be recorded here as development executes.*
 
 ---
