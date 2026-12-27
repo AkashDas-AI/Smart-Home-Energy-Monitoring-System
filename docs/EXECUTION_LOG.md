@@ -215,6 +215,16 @@
 - **Code / Dependencies Changed:** None (requirements/architecture only).
 - **Next Step:** Await review before starting Phase 4, Task 2.
 
+### 2026-12-27 — Phase 4, Task 2: Electrical Power Calculations Implementation
+- **Phase:** Phase 4 – Power Calculation
+- **Actions Performed:**
+  - Created `backend/calculations/__init__.py` and `backend/calculations/power_calculator.py` (`PowerCalculationError`, `PowerCalculationResult`, `calculate_power()`).
+  - Implemented $S$, $P$, $Q$ magnitude (simplified sinusoidal model), derived $PF$ with safe zero-apparent-power handling, input validation, and warning-based reported-vs-calculated comparison.
+  - Created `tests/unit/test_power_calculator.py` and ran full Python suite (`127 passed in 0.45s`).
+  - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `SYSTEM_ARCHITECTURE.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Dependencies / Scope:** No new dependencies; no energy accumulation, billing, MQTT integration, DB, or dashboard added.
+- **Next Step:** Await review before proceeding to Phase 4, Task 3.
+
 ---
 
 ## Entry Template (For Future Phases)

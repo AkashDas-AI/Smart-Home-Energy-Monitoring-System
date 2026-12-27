@@ -134,6 +134,9 @@ type(scope): descriptive commit message
 | Commit Message | Scope / Files | Push Status |
 | :--- | :--- | :--- |
 | `docs(calculations): define power calculation requirements and architecture` | `docs/ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `docs/SYSTEM_ARCHITECTURE.md`, `docs/DATA_FLOW_AND_COMMUNICATION.md`, `docs/DEVELOPMENT_ROADMAP.md`, `docs/TESTING_AND_VALIDATION_REPORTS.md`, `docs/EXECUTION_LOG.md`, `docs/GIT_VERSION_CONTROL.md` | Local only |
+| `feat(calculations): implement electrical power calculation engine` | `backend/calculations/__init__.py`, `backend/calculations/power_calculator.py` | Local only |
+| `test(calculations): add power calculation unit tests` | `tests/unit/test_power_calculator.py` | Local only |
+| `docs(calculations): document power calculation implementation` | Updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Phase 4, Task 1 – Power Calculation Requirements & Architecture Designed (Backend Engine Not Implemented Yet)
+- **Status:** Phase 4, Task 2 – Power Calculation Engine Implemented & Unit-Tested (`127/127` tests passing; Pipeline Integration Pending)
 
 ---
 
@@ -72,17 +72,19 @@ Consumes validated measurements from `MeasurementReceiver` / `DataCollectionMana
 
 ---
 
-## 5. Proposed Module Architecture (Planned — Not Created Yet)
+## 5. Implemented Module (`backend/calculations/`)
 
 ```text
 backend/
 └── calculations/
-    ├── __init__.py          # Planned exports
-    └── power_calculator.py  # Planned PowerCalculationResult & calculate_power()
+    ├── __init__.py          # Public exports
+    └── power_calculator.py  # PowerCalculationError, PowerCalculationResult, calculate_power()
 ```
 
-### Future Integration Boundary
-`MqttSubscriber` → `MeasurementReceiver` → Validated Measurement → `calculate_power()` → `PowerCalculationResult` (independent of MQTT, SQLite, and Streamlit dashboard).
+- **Public API:** `calculate_power(measurement, *, abs_tolerance_w=0.1, rel_tolerance=0.01) -> PowerCalculationResult`.
+- **Immutability:** Never mutates the input mapping; returns a frozen `PowerCalculationResult` dataclass.
+- **Validation & Warnings:** Raises `PowerCalculationError(ValueError)` on invalid/missing/non-finite fields, `OFF` non-zero load, or calculated $P > S$ beyond tolerance. Mismatches between reported and calculated active power preserve both values, set `status = "warning"`, and attach descriptive messages in `warnings`.
+- **Future Integration Boundary:** `MqttSubscriber` → `MeasurementReceiver` → Validated Measurement → `calculate_power()` → `PowerCalculationResult` (integration deferred to a later task).
 
 ---
 

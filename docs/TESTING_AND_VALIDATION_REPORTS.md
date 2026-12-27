@@ -167,6 +167,13 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Checks Performed:** Verified formulas ($P$, $S$, $Q$, $PF$), sinusoidal assumption, input vs. output model separation, validation constraints, and planned deterministic test strategy in `ELECTRICAL_CALCULATIONS_AND_BILLING.md`.
 - **Result:** **PASS** (Design complete; implementation and unit tests deferred to Phase 4, Task 2).
 
+### Report — Phase 4, Task 2: Power Calculation Unit Tests (2026-12-27)
+- **Phase:** Phase 4 – Power Calculation (Task 2)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -v`
+- **Actual Result:** **`127 passed in 0.45s`** (`20` new power calculation tests + `107` existing tests). Verified active/apparent/reactive magnitude/PF, zero-current/OFF/zero-apparent-power, unity PF, rounding tolerance, warning status on reported mismatch / exceeding apparent power, invalid inputs (`NaN`, `Inf`, negative, PF bounds, frequency, timestamp, missing fields, OFF nonzero current), and input immutability.
+- **Result:** **PASS** (MQTT integration deferred; Phase 4 not yet marked complete).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)
