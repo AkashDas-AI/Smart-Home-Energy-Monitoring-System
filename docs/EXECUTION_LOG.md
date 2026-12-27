@@ -527,6 +527,7 @@
   - Created 5 temporary-DB repository test suites and ran full regression suite (`322 passed in 3.46s`).
   - Updated `DATABASE_DESIGN.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
 - **Scope Boundary:** No live pipeline integration, energy restart restoration, or dashboard historical analytics added (Tasks 4–5).
+- **Conflict-Handling Fix (2026-12-27):** Replaced `INSERT OR IGNORE` in `SqliteCostRepository.save_tariff_snapshot()` with targeted `ON CONFLICT(tariff_hash) DO NOTHING` so CHECK/NOT NULL/unexpected DB errors propagate instead of being suppressed.
 - **Next Step:** Await review before starting Phase 9, Task 4.
 
 ---

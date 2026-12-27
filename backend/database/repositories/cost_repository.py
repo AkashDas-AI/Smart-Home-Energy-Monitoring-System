@@ -112,11 +112,12 @@ class SqliteCostRepository:
 
         self._conn.execute(
             """
-            INSERT OR IGNORE INTO tariff_snapshots (
+            INSERT INTO tariff_snapshots (
                 tariff_hash, name, rate_per_kwh_text, currency, currency_symbol,
                 display_precision, fixed_charge_text, fixed_charge_period,
                 effective_from_utc, effective_until_utc, created_at_utc
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(tariff_hash) DO NOTHING;
             """,
             (
                 tariff_hash,

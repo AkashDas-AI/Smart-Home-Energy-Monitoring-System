@@ -65,3 +65,36 @@ def test_tariff_snapshot_and_cost_summary_decimal_precision(tmp_path: Path) -> N
         assert len(rows) == 1
         assert rows[0]["total_energy_cost"] == Decimal("24.49755")
         assert rows[0]["estimated_total_cost"] == Decimal("36.99755")
+
+        # Duplicate snapshot did not create extra rows
+        snap_count = conn.execute("SELECT COUNT(*) FROM tariff_snapshots;").fetchone()[0]
+        assert snap_count == 1
+
+        # Invalid tariff type rejected
+        import pytest
+        from backend.database import RepositoryError
+
+        with pytest.raises(RepositoryError):
+            repo.save_tariff_snapshot("not-a-tariff")  # type: ignore[arg-type]
+
+        # Unrelated CHECK constraint failure is NOT suppressed by ON CONFLICT(tariff_hash)
+        import sqlite3
+        from dataclasses import replace
+
+        bad_tariff = object.__new__(TariffConfig)
+        for field in (
+            "name",
+            "rate_per_kwh",
+            "currency",
+            "currency_symbol",
+            "display_precision",
+            "fixed_charge",
+            "fixed_charge_period",
+            "effective_from",
+            "effective_until",
+        ):
+            object.__setattr__(bad_tariff, field, getattr(tariff, field))
+        object.__setattr__(bad_tariff, "display_precision", 99)  # violates CHECK (<= 6)
+
+        with pytest.raises(sqlite3.IntegrityError):
+            repo.save_tariff_snapshot(bad_tariff)

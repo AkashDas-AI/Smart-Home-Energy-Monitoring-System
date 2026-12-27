@@ -212,7 +212,7 @@ VirtualHomeSimulator
 | `power_records` | `(device_id, timestamp_utc, source)` | `INSERT OR IGNORE` |
 | `energy_records` (`integrated`) | Partial unique index on `(device_id, source, interval_start_utc, interval_end_utc)` `WHERE status = 'integrated'` | `INSERT OR IGNORE` (accepts adjacent intervals sharing an endpoint; rejects exact replays) |
 | `energy_records` (`initialized` / `skipped`) | Partial unique index on `(device_id, source, status, timestamp_utc)` `WHERE status IN ('initialized', 'skipped')` | `INSERT OR IGNORE` (allows distinct timestamps per device/source/status; rejects exact replays) |
-| `tariff_snapshots` | `(tariff_hash)` | `INSERT OR IGNORE` |
+| `tariff_snapshots` | `(tariff_hash)` | `INSERT ... ON CONFLICT(tariff_hash) DO NOTHING` (reuses identical snapshot; CHECK/NOT NULL errors remain visible) |
 | `cost_summaries` | `(period_type, period_start_utc, period_end_utc, tariff_hash)` | Upsert summary |
 | `alerts` | `(alert_id)` | Upsert latest lifecycle state |
 | `alert_events` | `(alert_id, event_type, event_timestamp_utc, occurrence_count)` | `INSERT OR IGNORE` (prevents duplicate event rows on replay/rerun) |

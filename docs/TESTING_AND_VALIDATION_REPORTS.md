@@ -424,7 +424,7 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Phase:** Phase 9 – Data Logging (Task 3)
 - **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`; `tmp_path` temporary SQLite DBs only)
 - **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
-- **Actual Result:** **`322 passed in 3.46s`** (`7` new test functions across 5 modules: `test_measurement_repository.py`, `test_power_repository.py`, `test_energy_repository.py`, `test_cost_repository.py`, `test_alert_repository.py` + `315` existing tests; `0` failed). Verified CRUD, UTC round-trips, partial unique indexes (`integrated` vs. `initialized`/`skipped`), integrated-only energy totals, `Decimal`-as-`TEXT` tariff/cost precision, immutable tariff hash reuse, alert upsert + deduplicated chronological `alert_events`, FK error propagation (not swallowed), and atomic multi-repo rollback.
+- **Actual Result:** **`322 passed in 3.46s`** (`7` new test functions across 5 modules: `test_measurement_repository.py`, `test_power_repository.py`, `test_energy_repository.py`, `test_cost_repository.py`, `test_alert_repository.py` + `315` existing tests; `0` failed). Verified CRUD, UTC round-trips, partial unique indexes (`integrated` vs. `initialized`/`skipped`), integrated-only energy totals, `Decimal`-as-`TEXT` tariff/cost precision, immutable tariff hash reuse with targeted `ON CONFLICT(tariff_hash) DO NOTHING` (CHECK errors propagate), alert upsert + deduplicated chronological `alert_events`, FK error propagation (not swallowed), and atomic multi-repo rollback.
 - **Note:** Live pipeline persistence integration and dashboard historical analytics are not yet implemented (deferred to Tasks 4–5).
 - **Result:** **PASS** (Task 4 not started).
 
