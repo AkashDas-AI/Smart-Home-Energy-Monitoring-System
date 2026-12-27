@@ -15,6 +15,13 @@ from backend.calculations.analysis import (
     analyze_power,
     classify_power_factor,
 )
+from backend.calculations.energy_analysis import (
+    ApplianceEnergySummary,
+    HouseholdEnergySummary,
+    aggregate_energy_snapshot,
+    summarize_energy_by_period,
+    summarize_energy_results,
+)
 from backend.calculations.energy_calculator import (
     DEFAULT_MAX_INTEGRATION_GAP_S,
     EnergyCalculationError,
@@ -39,6 +46,7 @@ from backend.calculations.processor import (
 )
 
 __all__ = [
+    "ApplianceEnergySummary",
     "DEFAULT_ABS_TOLERANCE_W",
     "DEFAULT_MAX_INTEGRATION_GAP_S",
     "DEFAULT_REL_TOLERANCE",
@@ -48,6 +56,7 @@ __all__ = [
     "EnergyCalculationResult",
     "EnergyCalculator",
     "GOOD_PF_THRESHOLD",
+    "HouseholdEnergySummary",
     "MODERATE_PF_THRESHOLD",
     "NEAR_UNITY_PF_THRESHOLD",
     "PowerAnalysisResult",
@@ -56,7 +65,10 @@ __all__ = [
     "PowerCalculationProcessor",
     "PowerCalculationResult",
     "PowerCalculationSink",
+    "aggregate_energy_snapshot",
     "analyze_power",
     "calculate_power",
     "classify_power_factor",
+    "summarize_energy_by_period",
+    "summarize_energy_results",
 ]
