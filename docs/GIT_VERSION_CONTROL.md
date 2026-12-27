@@ -147,6 +147,11 @@ type(scope): descriptive commit message
 | `docs(calculations): record Phase 4 verification results` | Updated `docs/` files | Local only |
 | `docs(phase4): finalize power calculation documentation and completion record` | Phase 4 completion checkpoint across `docs/` | Local only |
 
+### Phase 5 – Energy Consumption Calculation (2026-12-27)
+| Commit Message | Scope / Files | Push Status |
+| :--- | :--- | :--- |
+| `docs(energy): define energy calculation requirements and architecture` | Updated `docs/` files | Local only |
+
 *Subsequent commits will be recorded here as development executes.*
 
 ---

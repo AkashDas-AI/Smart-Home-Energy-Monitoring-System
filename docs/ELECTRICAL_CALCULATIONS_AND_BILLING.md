@@ -119,6 +119,61 @@ backend/
 
 ---
 
-## 7. Future Energy & Billing Phases (Deferred)
-- **Phase 5 – Energy Consumption Calculation:** Backend trapezoidal kWh integration ($\Delta E_{kWh} = \frac{P_{n-1} + P_n}{2} \times \frac{\Delta t}{3600 \times 1000}$) with duplicate and gap guards (`max_integration_gap_s = 60 s`).
+## 7. Phase 5 — Energy Consumption Calculation Architecture (Designed — Not Implemented Yet)
+
+### 7.1 Existing Virtual Sensor Energy Integration (Inspected)
+In `python_simulation/sensors/virtual_sensor.py` (`VirtualEnergySensor._update_energy`):
+- Tracks `_energy_kwh`, `_last_timestamp`, and `_last_power_w` independently per sensor instance in memory.
+- Uses trapezoidal integration: $\Delta E_{kWh} = \frac{P_{prev} + P_{curr}}{2} \times \frac{\Delta t_{s}}{3,600,000}$.
+- Duplicate/out-of-order timestamps (`elapsed_s <= 0`) are ignored without advancing state.
+- Oversized gaps (`elapsed_s > max_integration_gap_s`, default `60 s`) skip energy integration and advance state to resume cleanly on the next reading.
+- **Limitations:** State resets to `initial_energy_kwh` (`0.0`) on restart (`SIM-001`); no backend household aggregation exists yet.
+
+### 7.2 Energy Units & Formulas
+| Unit | Meaning | Relationship |
+| :--- | :--- | :--- |
+| `W` | Instantaneous active power | From Phase 4 `PowerCalculationResult.active_power_w` |
+| `kW` | Active power in kilowatts | $P_{kW} = P_W / 1000$ |
+| `Wh` | Energy in watt-hours | $P_W \times t_{hours}$ |
+| `kWh` | Energy in kilowatt-hours | Constant: $E_{kWh} = \frac{P_W \times t_{hours}}{1000}$; Variable: $\Delta E_{kWh} = \frac{P_1 + P_2}{2} \times \frac{\Delta t_s}{3,600,000}$ |
+
+- **Household Total:** $E_{household} = \sum_{d \in devices} E_d$ (summing latest accumulated energy per unique `device_id` to prevent double counting).
+
+### 7.3 Input & Proposed Output Models (Planned)
+- **Input (from Phase 4 `PowerCalculationResult`):** `device_id`, `timestamp` (UTC ISO 8601), `active_power_w` (finite, non-negative `W`), `source`.
+- **Proposed Output (`EnergyCalculationResult`):**
+  - `device_id`, `timestamp`, `source`
+  - `active_power_w`, `previous_active_power_w` (`float | None`)
+  - `elapsed_seconds` (`float | None`)
+  - `delta_energy_kwh` (`float`)
+  - `accumulated_energy_kwh` (`float`)
+  - `status` (`"initialized" | "integrated" | "skipped"`)
+  - `warnings` (`tuple[str, ...]`)
+
+### 7.4 Sampling, Validation & State Rules
+- Timestamps must be timezone-aware UTC ISO 8601 strings.
+- First measurement for a `device_id`: initializes state with `delta_energy_kwh = 0.0`, `elapsed_seconds = None`, `status = "initialized"`.
+- Duplicate (`elapsed_s == 0`) or out-of-order (`elapsed_s < 0`) timestamps: `status = "skipped"`, state unchanged, no energy added.
+- Excessive gap (`elapsed_s > max_integration_gap_s`, default `60.0 s`): `status = "skipped"`, warning recorded, no phantom energy added, baseline timestamp/power updated for next interval.
+- Invalid inputs (`NaN`, `Inf`, negative power, empty `device_id`, invalid timestamp/source): raise `ValueError` without corrupting accumulated state.
+- **Persistence Limitation:** Phase 5 maintains per-device state in memory; durable persistence is deferred to **Phase 9 – Data Logging** (SQLite).
+
+### 7.5 Proposed Module & Pipeline (Not Created Yet)
+- Planned file: `backend/calculations/energy_calculator.py` (exported via `backend/calculations/__init__.py`).
+- Pipeline: `Virtual Sensor` → `DataCollectionManager` → `Measurement Validation` → `Phase 4 Power Calculation` → `Phase 5 Energy Calculation` → `Per-Appliance Energy Results` → `Household Energy Aggregation`.
+- Existing 10-field MQTT schema remains unchanged.
+
+### 7.6 Planned Unit Test Cases (Phase 5, Task 2)
+- First measurement initialization (`delta = 0.0, status = "initialized"`).
+- Constant `1000 W` for `3600 s` = `1.000 kWh`; `500 W` for `1800 s` = `0.250 kWh`.
+- Variable power trapezoidal: `1000 W` → `2000 W` over `1800 s` = `0.750 kWh`.
+- Zero power (`0 W`) adds `0.0 kWh`.
+- Multi-device independent tracking & household sum with zero double counting.
+- Duplicate, out-of-order, and excessive gap (`> 60 s`) skipping.
+- Invalid power (`-10 W`, `NaN`, `Inf`), empty `device_id`, invalid timestamp rejection.
+- State reset per device and full reset; input immutability.
+
+---
+
+## 8. Future Billing Phase (Deferred)
 - **Phase 6 – Cost Estimation:** Configurable flat-rate ($\text{Cost} = E_{kWh} \times R_{flat}$) and tiered slab-rate billing models.

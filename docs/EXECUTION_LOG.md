@@ -262,6 +262,15 @@
   - Verified clean working tree on `main` authored by `Akash Das`.
 - **Next Step:** Await explicit user instruction to begin **Phase 5 – Energy Consumption Calculation**.
 
+### 2026-12-27 — Phase 5, Task 1: Energy Calculation Requirements & Architecture
+- **Phase:** Phase 5 – Energy Consumption Calculation
+- **Actions Performed:**
+  - Inspected `VirtualEnergySensor._update_energy()` and existing Phase 4 calculation components.
+  - Documented energy units (`W`, `kW`, `Wh`, `kWh`), constant & trapezoidal formulas, `EnergyCalculationResult` model, sampling/timestamp/gap rules, in-memory per-device state management, household aggregation, proposed `backend/calculations/energy_calculator.py` architecture, and planned unit tests.
+  - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `DEVELOPMENT_ROADMAP.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Code / Dependencies Changed:** None (requirements/architecture only).
+- **Next Step:** Await review before starting Phase 5, Task 2.
+
 ---
 
 ## Entry Template (For Future Phases)

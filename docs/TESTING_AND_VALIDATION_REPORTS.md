@@ -209,6 +209,12 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Retained Open Limitations:** `FW-001` (no C++ compiler), `FW-002` (no physical ESP32/PZEM), `SIM-001` (in-memory energy reset until Phase 9), `MQTT-001` (auth/TLS not yet verified against a secured broker), `ENV-001`/`ENV-002`.
 - **Result:** **PASS** — Phase 4 officially completed.
 
+### Report — Phase 5, Task 1: Energy Calculation Architecture Review (2026-12-27)
+- **Phase:** Phase 5 – Energy Consumption Calculation (Task 1)
+- **Test Environment:** Documentation / Design Review Only (no energy calculation engine implemented)
+- **Checks Performed:** Inspected existing `VirtualEnergySensor._update_energy()` behavior and documented Phase 5 formulas, units, input/output models, sampling/gap rules, per-device state management, household aggregation, and planned test strategy in `ELECTRICAL_CALCULATIONS_AND_BILLING.md`.
+- **Result:** **PASS** (Design complete; implementation deferred to Phase 5, Task 2).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)
