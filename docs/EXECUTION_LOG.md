@@ -466,6 +466,16 @@
 - **Scope Boundary:** No lifecycle manager, cooldowns, dashboard UI, MQTT publishing, or SQLite persistence added.
 - **Next Step:** Await review before starting Phase 8, Task 4.
 
+### 2026-12-27 — Phase 8, Task 4: Alert Lifecycle & Management
+- **Phase:** Phase 8 – Alert Generation
+- **Actions Performed:**
+  - Created `backend/alerts/lifecycle.py` (`DEFAULT_HISTORY_LIMIT = 200`, `AlertLifecycleManager`) and exported via `backend/alerts/__init__.py`.
+  - Implemented duplicate suppression per `(rule_id, target_id)`, immutable `Alert` updates via `dataclasses.replace`, idempotent acknowledgement, auto-resolution to bounded history, post-resolution cooldown suppression, and reactivation after cooldown.
+  - Created `tests/unit/test_alert_lifecycle.py` and ran full suite (`305 passed in 3.23s`).
+  - Updated `ALERT_GENERATION_SYSTEM.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Scope Boundary:** No dashboard Alerts UI, live pipeline wiring, MQTT alert publishing, or SQLite persistence added.
+- **Next Step:** Await review before starting Phase 8, Task 5.
+
 ---
 
 ## Entry Template (For Future Phases)

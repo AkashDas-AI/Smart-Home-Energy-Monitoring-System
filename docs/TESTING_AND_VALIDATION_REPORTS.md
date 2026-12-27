@@ -380,7 +380,15 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
 - **Actual Result:** **`299 passed in 3.63s`** (`8` new test functions covering 25+ scenarios in `tests/unit/test_alert_detection.py` + `291` existing tests; `0` failed). Verified empty default rules, `>`/`>=` operators, household & appliance scopes, target filtering, consecutive reading reset, timestamp-based duration, duplicate/out-of-order guards, non-finite measurement rejection, integrated-only deduplicated high-energy detection, voltage range + hysteresis band, single-threshold hysteresis, abnormal usage, data quality (`CollectionResult` + `data_age_s`), multi-device isolation, and `.reset()`.
 - **Note:** Lifecycle manager, cooldowns, and dashboard Alerts UI are not yet implemented.
-- **Result:** **PASS** (Task 4 and later not started).
+- **Result:** **PASS**
+
+### Report — Phase 8, Task 4: Alert Lifecycle & Management Tests (2026-12-27)
+- **Phase:** Phase 8 – Alert Generation (Task 4)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`; no `AppTest`, no real-time sleeps)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
+- **Actual Result:** **`305 passed in 3.23s`** (`6` test functions covering all 28 lifecycle scenarios in `tests/unit/test_alert_lifecycle.py` + `299` existing tests; `0` failed). Verified init/history limit validation, pending/holding/trigger behavior, `first_detected_at` preservation, `peak_value`/`occurrence_count` updates, multi-device & multi-rule isolation, acknowledgement semantics/idempotency/errors, auto-resolution, repeat clear safety, cooldown suppression, reactivation after cooldown, bounded history trimming without dropping active alerts, and immutable tuple snapshots.
+- **Note:** Dashboard Alerts page, live pipeline integration, and SQLite persistence are not yet implemented.
+- **Result:** **PASS** (Task 5 and later not started).
 
 ---
 

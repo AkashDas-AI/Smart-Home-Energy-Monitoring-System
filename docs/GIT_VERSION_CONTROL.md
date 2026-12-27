@@ -221,6 +221,9 @@ type(scope): descriptive commit message
 | `feat(alerts): implement alert detection engine` | `backend/alerts/detection.py`, `backend/alerts/__init__.py` | Local only |
 | `test(alerts): cover detection and recovery evaluation` | `tests/unit/test_alert_detection.py` | Local only |
 | `docs(alerts): document detection engine behavior` | `docs/ALERT_GENERATION_SYSTEM.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, `GIT_VERSION_CONTROL.md` | Local only |
+| `feat(alerts): implement alert lifecycle manager` | `backend/alerts/lifecycle.py`, `backend/alerts/__init__.py` | Local only |
+| `test(alerts): cover alert lifecycle and cooldown behavior` | `tests/unit/test_alert_lifecycle.py` | Local only |
+| `docs(alerts): document lifecycle management` | `docs/ALERT_GENERATION_SYSTEM.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, `GIT_VERSION_CONTROL.md` | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

@@ -2,8 +2,8 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Phase:** Phase 8 – Alert Generation (Task 3 – Alert Detection Engine Implemented)
-- **Status:** Enums, `Alert` model, validated `AlertRule` config, empty `DEFAULT_ALERT_RULES`, and `AlertDetectionEngine` implemented in `backend/alerts/` (`299/299` tests passing). Lifecycle manager, cooldowns, and dashboard UI not yet implemented.
+- **Phase:** Phase 8 – Alert Generation (Task 4 – Alert Lifecycle and Management Implemented)
+- **Status:** Enums, `Alert` model, validated `AlertRule` config, `AlertDetectionEngine`, and `AlertLifecycleManager` implemented in `backend/alerts/` (`305/305` tests passing). Live pipeline integration and dashboard UI not yet implemented.
 
 ---
 
@@ -226,4 +226,12 @@ VirtualHomeSimulator
   - `voltage_anomaly`: evaluates finite `voltage_v` against `outside_range` with optional inner recovery band; missing/invalid voltages are ignored safely.
   - `data_quality`: evaluates real `CollectionResult` errors/rejections, `PowerBatchResult.errors`, and optional `data_age_s` freshness.
 - **Consecutive, Duration, Hysteresis & Guards:** Independent per-`(rule_id, target_id)` state tracks consecutive counts (reset on recovery), timestamp-based `violation_duration_s`, duplicate/out-of-order rejection (`timestamp <= last_timestamp`), and hysteresis `HOLDING` vs. `CLEARED`.
-- **Scope Boundary:** No acknowledgement, resolution timestamps, cooldowns, live pipeline integration, dashboard Alerts page, or SQLite persistence yet.
+- **Scope Boundary:** No live pipeline integration, dashboard Alerts page, MQTT alert publishing, or SQLite persistence yet.
+
+## 14. Task 4 Implementation Summary (`backend/alerts/lifecycle.py`)
+
+- **Public API:** `DEFAULT_HISTORY_LIMIT = 200` and `AlertLifecycleManager(rules=DEFAULT_ALERT_RULES, history_limit=200)` exposing `.history_limit`, `.suppressed_count`, `.active_alerts()`, `.history()`, `.process(detection)`, `.process_batch(detections)`, `.acknowledge(alert_id, acknowledged_by, timestamp=None)`, and `.reset()`.
+- **Active Identity & Updates:** Keyed by `(rule_id, target_id)`. At most one `ACTIVE` or `ACKNOWLEDGED` alert exists per key; repeated `TRIGGERED` detections replace the immutable `Alert` with updated `last_seen_at`, `measured_value`, `peak_value`, `occurrence_count`, and `description`, preserving `first_detected_at` and acknowledgement metadata. `PENDING` creates nothing; `HOLDING` updates `last_seen_at`/`measured_value`/`peak_value` only if active.
+- **Acknowledgement:** Validates non-empty ID/actor and UTC timestamp; keeps alert active (`ACKNOWLEDGED`), is idempotent on repeat calls, raises `KeyError` for unknown IDs, and raises `AlertValidationError` for resolved alerts.
+- **Resolution & Cooldown:** `CLEARED` resolves a matching active/acknowledged alert (setting `resolved_at`), moves it to bounded `deque(maxlen=history_limit)` history, and records cooldown start. Post-resolution triggers within `rule.cooldown_s` (defaults safely to `0.0` if rule unknown) are suppressed and counted in `suppressed_count`; active updates are never blocked by cooldown.
+- **Storage Limitation:** Strictly in-memory only; SQLite persistence is deferred to Phase 9.
