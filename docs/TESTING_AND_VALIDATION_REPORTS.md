@@ -215,6 +215,13 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Checks Performed:** Inspected existing `VirtualEnergySensor._update_energy()` behavior and documented Phase 5 formulas, units, input/output models, sampling/gap rules, per-device state management, household aggregation, and planned test strategy in `ELECTRICAL_CALCULATIONS_AND_BILLING.md`.
 - **Result:** **PASS** (Design complete; implementation deferred to Phase 5, Task 2).
 
+### Report — Phase 5, Task 2: Energy Calculator Unit Tests (2026-12-27)
+- **Phase:** Phase 5 – Energy Consumption Calculation (Task 2)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
+- **Actual Result:** **`177 passed in 0.42s`** (`15` new tests in `tests/unit/test_energy_calculator.py` + `162` existing tests; `0` failed). Verified first measurement init, constant `1000 W × 1 hr = 1.0 kWh`, variable trapezoidal (`1000→2000 W / 0.5 hr = 0.75 kWh`), zero power, multi-device isolation, snapshot immutability, reset, duplicate/out-of-order skipping, excessive gap baseline advance & resume, and invalid input/gap rejection.
+- **Result:** **PASS** (Phase 5 not yet marked complete).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)

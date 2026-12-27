@@ -119,7 +119,7 @@ backend/
 
 ---
 
-## 7. Phase 5 — Energy Consumption Calculation Architecture (Designed — Not Implemented Yet)
+## 7. Phase 5 — Energy Consumption Calculation (`backend/calculations/energy_calculator.py` — Implemented Task 2)
 
 ### 7.1 Existing Virtual Sensor Energy Integration (Inspected)
 In `python_simulation/sensors/virtual_sensor.py` (`VirtualEnergySensor._update_energy`):
@@ -158,10 +158,13 @@ In `python_simulation/sensors/virtual_sensor.py` (`VirtualEnergySensor._update_e
 - Invalid inputs (`NaN`, `Inf`, negative power, empty `device_id`, invalid timestamp/source): raise `ValueError` without corrupting accumulated state.
 - **Persistence Limitation:** Phase 5 maintains per-device state in memory; durable persistence is deferred to **Phase 9 – Data Logging** (SQLite).
 
-### 7.5 Proposed Module & Pipeline (Not Created Yet)
-- Planned file: `backend/calculations/energy_calculator.py` (exported via `backend/calculations/__init__.py`).
-- Pipeline: `Virtual Sensor` → `DataCollectionManager` → `Measurement Validation` → `Phase 4 Power Calculation` → `Phase 5 Energy Calculation` → `Per-Appliance Energy Results` → `Household Energy Aggregation`.
-- Existing 10-field MQTT schema remains unchanged.
+### 7.5 Implemented Module & Public API (Task 2)
+- Implemented in `backend/calculations/energy_calculator.py` (exported via `backend/calculations/__init__.py`):
+  - `EnergyCalculationError(ValueError)`
+  - `EnergyCalculationResult` (frozen dataclass with `status: "initialized" | "integrated" | "skipped"`)
+  - `EnergyCalculator(max_integration_gap_s=60.0)` with `process(measurement)`, `get_energy(device_id)`, `energy_snapshot()`, and `reset(device_id=None)`.
+- Maintains independent in-memory state per device; **does not** read or double-count `VirtualEnergySensor`'s `energy_kwh` field.
+- Pipeline integration (Task 3) and household aggregation (Task 4) are deferred to subsequent Phase 5 tasks. Existing 10-field MQTT schema remains unchanged.
 
 ### 7.6 Planned Unit Test Cases (Phase 5, Task 2)
 - First measurement initialization (`delta = 0.0, status = "initialized"`).

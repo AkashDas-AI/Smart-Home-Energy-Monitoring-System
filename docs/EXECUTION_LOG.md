@@ -271,6 +271,14 @@
 - **Code / Dependencies Changed:** None (requirements/architecture only).
 - **Next Step:** Await review before starting Phase 5, Task 2.
 
+### 2026-12-27 — Phase 5, Task 2: Implement Energy Consumption Calculation
+- **Phase:** Phase 5 – Energy Consumption Calculation
+- **Actions Performed:**
+  - Created `backend/calculations/energy_calculator.py` (`EnergyCalculationError`, `EnergyCalculationResult`, `EnergyCalculator`) and exported via `backend/calculations/__init__.py`.
+  - Created `tests/unit/test_energy_calculator.py` and executed full regression suite (`177 passed in 0.42s`).
+  - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Next Step:** Await review before proceeding to Phase 5, Task 3.
+
 ---
 
 ## Entry Template (For Future Phases)

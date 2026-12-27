@@ -36,7 +36,7 @@ flowchart LR
 | MQTT Publisher & Sink | `backend/mqtt/client.py` (`MqttConfig`, `MqttPublisher`, `MqttMeasurementSink`, `build_telemetry_topic`) | **Implemented** (Phase 3 Task 4; verified with mocked tests + live local Mosquitto) |
 | MQTT Subscriber & Receiver | `backend/mqtt/subscriber.py` (`MqttSubscriber`, `SubscriberConfig`, `MeasurementReceiver`, `ReceiverStats`) | **Implemented** (Phase 3 Task 5; verified with mocked tests + live local Mosquitto E2E) |
 | Power Calculation Module | `backend/calculations/{power_calculator,processor,analysis}.py` (`calculate_power`, `PowerCalculationProcessor`, `PowerCalculationSink`, `analyze_power`) | **Implemented** (Phase 4; exposes derived results separately without altering MQTT payload) |
-| Energy Calculation Module | `backend/calculations/energy_calculator.py` (`EnergyCalculationResult`, per-device accumulator, household aggregator) | **Designed** (Phase 5 Task 1; not implemented yet) |
+| Energy Calculation Module | `backend/calculations/energy_calculator.py` (`EnergyCalculator`, `EnergyCalculationResult`, `EnergyCalculationError`) | **Implemented** (Phase 5 Task 2; in-memory per-device state; pipeline integration pending) |
 | SQLite Persistence & Dashboard | `backend/database/`, `dashboard/` | **Planned** (Phases 7 & 9) |
 
 ---

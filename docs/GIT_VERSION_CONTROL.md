@@ -151,6 +151,9 @@ type(scope): descriptive commit message
 | Commit Message | Scope / Files | Push Status |
 | :--- | :--- | :--- |
 | `docs(energy): define energy calculation requirements and architecture` | Updated `docs/` files | Local only |
+| `feat(energy): implement per-device energy calculation engine` | `backend/calculations/energy_calculator.py`, `backend/calculations/__init__.py` | Local only |
+| `test(energy): add energy calculation unit tests` | `tests/unit/test_energy_calculator.py` | Local only |
+| `docs(energy): document energy calculation implementation` | Updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 
