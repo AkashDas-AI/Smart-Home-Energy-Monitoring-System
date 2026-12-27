@@ -352,6 +352,16 @@
   - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
 - **Next Step:** Await review before proceeding to Phase 6, Task 5.
 
+### 2026-12-27 — Phase 6, Task 5: Automated Testing & Cost Verification
+- **Phase:** Phase 6 – Cost Estimation
+- **Actions Performed:**
+  - Created `tests/unit/test_cost_verification.py` verifying Examples A–E, `ceil(duration_days)` fixed-charge boundaries, exact half-open tariff/period boundaries, mixed-tariff rejection, and full Phase 5→6 E2E + MQTT compatibility.
+  - Ran full regression suite (`235 passed in 0.53s`) and verified all 40 public exports (`EXPORTS_OK 40`).
+  - Documented currency format vs. ISO 4217 membership contract (`COST-001`).
+  - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `DEBUGGING_AND_KNOWN_ISSUES.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Defects Found:** None.
+- **Next Step:** Await review before proceeding to Phase 6, Task 6 (final checkpoint).
+
 ---
 
 ## Entry Template (For Future Phases)

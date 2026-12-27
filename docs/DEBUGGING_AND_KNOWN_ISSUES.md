@@ -18,6 +18,7 @@
 | FW-002 | Phase 2 | Physical Hardware | No ESP32 or PZEM-004T V3 hardware available; `Pzem004tV3Adapter` returns `HARDWARE_UNAVAILABLE`. | Info | Expected | Physical integration deferred until hardware is available. |
 | MQTT-001 | Phase 3 | MQTT Security | Local Mosquitto E2E tests used unauthenticated localhost (`allow_anonymous true`); broker auth/TLS not yet verified against a secured broker. | Info | Open | Configure credentials and TLS before any non-localhost/LAN deployment. |
 | ENG-001 | Phase 5 | Time Bucketing | `summarize_energy_by_period()` attributes intervals spanning an hour/day boundary to the closing UTC measurement timestamp. | Info | Expected | Documented design behavior; split-interval interpolation not required for current phase. |
+| COST-001 | Phase 6 | Tariff Validation | `TariffConfig.currency` validates 3-letter uppercase format (`^[A-Z]{3}$`), not full ISO 4217 currency membership. | Info | Expected | Documented contract; full ISO registry lookup not added without requirement. |
 
 ---
 

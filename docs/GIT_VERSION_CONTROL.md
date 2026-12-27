@@ -179,6 +179,8 @@ type(scope): descriptive commit message
 | `feat(cost): implement billing period cost analysis` | `backend/calculations/cost_analysis.py`, `backend/calculations/__init__.py` | Local only |
 | `test(cost): add billing period and cost analysis tests` | `tests/unit/test_cost_analysis.py` | Local only |
 | `docs(cost): document billing period cost analysis` | Updated `docs/` files | Local only |
+| `test(cost): verify billing period boundaries and end-to-end cost flow` | `tests/unit/test_cost_verification.py` | Local only |
+| `docs(cost): record Phase 6 verification results` | Updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

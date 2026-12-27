@@ -289,6 +289,16 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Covered:** Daily multi-appliance cost, month bounds (`28`, `29` leap, `30`, `31` Dec→Jan), daily/billing-period fixed charges, empty/incomplete warnings, duplicate & skipped handling, closing-timestamp boundary attribution, mixed-tariff rejection, and frozen immutability.
 - **Result:** **PASS** (Phase 6 not yet marked complete).
 
+### Report — Phase 6, Task 5: Automated Cost Verification Audit (2026-12-27)
+- **Phase:** Phase 6 – Cost Estimation (Task 5)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
+- **Actual Result:** **`235 passed in 0.53s`** (`7` new verification cases in `tests/unit/test_cost_verification.py` + `228` existing tests; `0` failed). Public export check: **`EXPORTS_OK 40`**.
+- **Verified:** Hand-calculated Examples A–E (`ROUND_HALF_UP`, no premature intermediate rounding), `ceil(duration_days)` daily fixed-charge boundaries (`12 h→1`, `24 h→1`, `24 h+1 s→2`, `30 d→30`), exact half-open tariff/period boundaries, mixed-tariff rejection, and full `VirtualHomeSimulator` → `DataCollectionManager` → `PowerCalculationSink` → `EnergyCalculationProcessor` → `summarize_energy_results()` → `calculate_household_cost()` + MQTT 10-field compatibility.
+- **Audit Note:** `TariffConfig.currency` checks 3-letter uppercase format (`^[A-Z]{3}$`), not full ISO 4217 membership.
+- **Defects Found:** None.
+- **Result:** **PASS** (Phase 6 not yet marked complete).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)
