@@ -170,6 +170,9 @@ type(scope): descriptive commit message
 | Commit Message | Scope / Files | Push Status |
 | :--- | :--- | :--- |
 | `docs(cost): define cost estimation requirements and architecture` | Updated `docs/` files | Local only |
+| `feat(cost): implement validated electricity tariff configuration` | `backend/calculations/tariff.py`, `backend/calculations/__init__.py` | Local only |
+| `test(cost): add tariff configuration validation tests` | `tests/unit/test_tariff.py` | Local only |
+| `docs(cost): document tariff configuration module` | Updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

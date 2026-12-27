@@ -324,6 +324,16 @@
 - **Code / Dependencies Changed:** None (documentation-only task).
 - **Next Step:** Await review before starting Phase 6, Task 2.
 
+### 2026-12-27 — Phase 6, Task 2: Electricity Tariff Configuration
+- **Phase:** Phase 6 – Cost Estimation
+- **Actions Performed:**
+  - Created `backend/calculations/tariff.py` (`TariffConfig`, `TariffError`, `FixedChargePeriod`) using `decimal.Decimal`, half-open UTC validity interval `[effective_from, effective_until)`, `is_effective_at()`, and `from_mapping()`.
+  - Exported tariff symbols in `backend/calculations/__init__.py`.
+  - Created `tests/unit/test_tariff.py` and executed full regression suite (`211 passed in 0.53s`, `TARIFF_EXPORTS_OK`).
+  - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `CONFIGURATION_AND_DEPENDENCIES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Dependencies / Scope:** No new dependencies; cost calculation engine not started.
+- **Next Step:** Await review before proceeding to Phase 6, Task 3.
+
 ---
 
 ## Entry Template (For Future Phases)

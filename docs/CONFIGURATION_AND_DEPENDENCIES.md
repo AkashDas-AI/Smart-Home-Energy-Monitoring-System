@@ -91,3 +91,4 @@ All runtime parameters will be centralized in configuration (e.g., `.env` or `co
 - **Gitignore Verification:** Confirmed `.venv/` and `.env` are ignored via `git check-ignore`.
 - **VS Code Interpreter:** Configured in `.vscode/settings.json` (gitignored, local) using `${workspaceFolder}/.venv/Scripts/python.exe` with `python.terminal.activateEnvironment: true` (no machine-specific absolute paths).
 - **Dependency Integrity:** `pip check` reported `No broken requirements found.`; `pip install --no-index -r requirements.txt` confirmed all declared dependencies are satisfied.
+- **Tariff Configuration (`backend/calculations/tariff.py`):** Uses Python standard library `decimal.Decimal` (no new dependency). Constructed explicitly via `TariffConfig(...)` or `TariffConfig.from_mapping(...)`; does not read `.env` implicitly.

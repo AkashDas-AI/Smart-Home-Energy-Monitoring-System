@@ -188,7 +188,7 @@ In `python_simulation/sensors/virtual_sensor.py` (`VirtualEnergySensor._update_e
 
 ---
 
-## 8. Phase 6 — Cost Estimation Requirements & Architecture (Designed — Not Implemented Yet)
+## 8. Phase 6 — Cost Estimation (`tariff.py` Implemented Task 2; Cost Engine Pending)
 
 ### 8.1 Functional & Non-Functional Requirements
 - Estimate electricity expenses from Phase 5 energy outputs (`kWh`) — **never** maintaining a second energy accumulator and **never** confusing cumulative lifetime energy with interval energy.
@@ -220,14 +220,16 @@ In `python_simulation/sensors/virtual_sensor.py` (`VirtualEnergySensor._update_e
 | Household (energy only) | `2.00 kWh` | `16.00` | `0.00` | `16.00` |
 | Household (with fixed charge) | `2.00 kWh` | `16.00` | `100.00` | `116.00` |
 
-### 8.4 Proposed Module & Data Model Layout (Planned — Not Created Yet)
+### 8.4 Module Layout (`tariff.py` Implemented Task 2; Others Planned)
 ```text
 backend/calculations/
-├── tariff.py           # TariffConfig, TariffError (validation & optional validity window)
-├── cost_calculator.py  # ApplianceCostResult, HouseholdCostSummary, calculate_appliance_cost(), calculate_household_cost()
-└── cost_analysis.py    # BillingPeriodCostSummary, calculate_period_cost()
+├── tariff.py           # [Implemented] TariffConfig (Decimal, frozen), TariffError, is_effective_at(), from_mapping()
+├── cost_calculator.py  # [Planned] ApplianceCostResult, HouseholdCostSummary, calculate_appliance_cost(), calculate_household_cost()
+└── cost_analysis.py    # [Planned] BillingPeriodCostSummary, calculate_period_cost()
 ```
-- Consumes Phase 5 `ApplianceEnergySummary`, `HouseholdEnergySummary`, `energy_snapshot()`, or `summarize_energy_by_period()` outputs directly.
+- `TariffConfig` uses `decimal.Decimal` for `rate_per_kwh` and `fixed_charge`, defaults to `INR` (`₹`) with `display_precision = 2` and `fixed_charge_period = "billing_period"`, normalizes timezone-aware `effective_from` / `effective_until` to UTC, and evaluates validity using the half-open interval `[effective_from, effective_until)` (`effective_from` inclusive, `effective_until` exclusive).
+- `TariffConfig.from_mapping()` constructs from an explicit mapping without implicitly reading `.env`.
+- Consumes Phase 5 `ApplianceEnergySummary`, `HouseholdEnergySummary`, `energy_snapshot()`, or `summarize_energy_by_period()` outputs directly (in future Task 3).
 - Planned integration flow: `EnergyCalculator / EnergyCalculationProcessor / EnergyAnalysis → Cost Estimation → Cost Summaries`.
 - Existing 10-field MQTT schema, Phase 4 power formulas, and Phase 5 energy formulas remain unchanged.
 

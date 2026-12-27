@@ -265,6 +265,14 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Checks Performed:** Inspected Phase 5 APIs (`energy_calculator.py`, `energy_processor.py`, `energy_analysis.py`) and documented requirements, flat-rate tariff design (INR default), optional fixed charge, formulas, rounding policy, proposed modules/models, billing-period design, and limitations in `ELECTRICAL_CALCULATIONS_AND_BILLING.md`.
 - **Result:** **PASS** (Design complete; implementation deferred to Phase 6, Task 2).
 
+### Report — Phase 6, Task 2: Electricity Tariff Configuration Tests (2026-12-27)
+- **Phase:** Phase 6 – Cost Estimation (Task 2)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
+- **Actual Result:** **`211 passed in 0.53s`** (`21` new test cases in `tests/unit/test_tariff.py` + `190` existing tests; `0` failed). Verified `TARIFF_EXPORTS_OK`.
+- **Covered:** Defaults (`INR`/`₹`, precision `2`), custom currency, zero rate, `Decimal` precision, immutability, negative/`NaN`/`Infinity`/bool/invalid currency/symbol/precision/period/name/naive datetime rejection, half-open `[effective_from, effective_until)` boundary checks, and `from_mapping()`.
+- **Result:** **PASS** (Cost engine not yet implemented; Phase 6 not complete).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)
