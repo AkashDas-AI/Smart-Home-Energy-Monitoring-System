@@ -2,88 +2,107 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Formula & Methodology Baseline (Not Yet Implemented)
+- **Status:** Phase 4, Task 1 – Power Calculation Requirements & Architecture Designed (Backend Engine Not Implemented Yet)
 
 ---
 
-## 1. Fundamental Electrical Measurements
+## 1. Existing Calculation Behavior (Inspected)
 
-| Quantity | Symbol | Unit | Source (Hardware) | Source (Simulated) |
+Currently, basic electrical relationships are computed inside the simulation layer only:
+- `python_simulation/sensors/virtual_sensor.py`:
+  - Computes `current_a = round(target_power_w / (voltage_v * power_factor), 4)` and recomputes `active_power_w = round(voltage_v * current_a * power_factor, 3)` when `ON` (`0.0` when `OFF`).
+  - Accumulates `energy_kwh` in memory via trapezoidal integration (`Phase 2`).
+- `python_simulation/sensors/measurement_validator.py`:
+  - Verifies `|active_power_w - (voltage_v * current_a * power_factor)| <= max(0.1 W, 1% * expected_power)`.
+- The backend `backend/calculations/` package does **not** yet have an implemented calculation engine (planned for Phase 4 Task 2).
+
+---
+
+## 2. Electrical Power Quantities & Formulas (Phase 4)
+
+| Quantity | Symbol | Unit | Formula (Simplified Single-Phase Sinusoidal AC) | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| RMS Voltage | $V_{rms}$ | Volt (`V`) | Measured via voltage sensor / PZEM-004T | Generated around nominal mains voltage |
-| RMS Current | $I_{rms}$ | Ampere (`A`) | Measured via CT / current sensor / PZEM-004T | Derived from active appliance load profiles |
-| Frequency | $f$ | Hertz (`Hz`) | Measured by meter module / zero-crossing | Nominal line frequency ± small jitter |
-| Apparent Power | $S$ | Volt-Ampere (`VA`) | $S = V_{rms} \times I_{rms}$ | $S = V_{rms} \times I_{rms}$ |
-| Power Factor | $PF$ | Unitless (`0`–`1`) | Measured by energy IC or $\cos(\varphi)$ | Assigned per appliance/composite load |
-| Active Power | $P$ | Watt (`W`) / (`kW`) | Measured directly or $P = V_{rms} \times I_{rms} \times PF$ | $P = V_{rms} \times I_{rms} \times PF$ |
-| Cumulative Energy | $E$ | Kilowatt-hour (`kWh`) | Hardware meter register **or** backend integration | Backend time-delta integration |
+| **Active Power** | $P$ | Watt (`W`) | $P = V_{RMS} \times I_{RMS} \times PF$ | Real power consumed by the appliance |
+| **Apparent Power** | $S$ | Volt-Ampere (`VA`) | $S = V_{RMS} \times I_{RMS}$ | Product of RMS voltage and RMS current |
+| **Reactive Power** | $Q$ | `var` | $Q = \sqrt{\max(0, S^2 - P^2)}$ | Valid **only** under simplified sinusoidal AC assumption (ignores harmonic distortion power $D$) |
+| **Power Factor** | $PF$ | Unitless (`0`–`1`) | $PF = P / S$ ($S > 0$; `0.0` if $S = 0$) | Avoids division by zero for `OFF` / zero-current loads |
+| **Energy** | $E$ | `kWh` | Time integral of active power | Cumulative quantity — **out of scope for Phase 4** (Phase 5 official roadmap phase) |
+
+### Key Model Assumptions
+- Single-phase sinusoidal AC waveforms with negligible harmonic distortion.
+- `PF` is treated as unsigned magnitude in `[0.0, 1.0]` (leading vs. lagging sign is not tracked).
+- Reactive power `Q` is derived only from valid, consistent inputs; it must not be computed when inputs are invalid or when $P > S$ beyond numerical tolerance.
 
 ---
 
-## 2. Core Formulas
+## 3. Input & Proposed Output Models (Planned — Not Implemented)
 
-### 2.1 RMS Voltage & Current (Analog Hardware Sampling Path)
-If analog waveform sampling is used on the ESP32 instead of a digital energy IC:
+### 3.1 Input Schema (Existing 10-Field Schema — Unchanged)
+Consumes validated measurements from `MeasurementReceiver` / `DataCollectionManager`:
+`device_id`, `timestamp`, `voltage_v`, `current_a`, `active_power_w`, `energy_kwh`, `power_factor`, `frequency_hz`, `appliance_status`, `source`.
 
-$$V_{rms} = \sqrt{\frac{1}{N} \sum_{k=1}^{N} v_k^2}$$
-
-$$I_{rms} = \sqrt{\frac{1}{N} \sum_{k=1}^{N} i_k^2}$$
-
-Where $N$ is the number of samples over an integer number of AC cycles, and $v_k, i_k$ are DC-bias-removed, calibrated instantaneous samples.
-
-### 2.2 Apparent Power, Active Power, and Power Factor
-
-$$S = V_{rms} \times I_{rms} \quad [\text{VA}]$$
-
-$$P = V_{rms} \times I_{rms} \times PF \quad [\text{W}]$$
-
-$$P_{kW} = \frac{P}{1000} \quad [\text{kW}]$$
-
-$$PF = \frac{P}{S} \quad (0 \le PF \le 1,\; S > 0)$$
-
----
-
-## 3. kWh Energy Accumulation Method
-
-Energy is the integral of active power over time. Between consecutive readings at timestamps $t_{n-1}$ and $t_n$ (with $\Delta t = t_n - t_{n-1}$ in seconds):
-
-### 3.1 Trapezoidal Integration (Recommended for Backend)
-
-$$\Delta E_{kWh} = \frac{P_{n-1} + P_n}{2} \times \frac{\Delta t}{3600 \times 1000}$$
-
-$$E_{total} = E_{previous} + \Delta E_{kWh}$$
-
-### 3.2 Edge-Case Guards
-- **Negative or Zero $\Delta t$:** Discard out-of-order or duplicate timestamps from energy integration.
-- **Large Gap After Downtime:** If $\Delta t$ exceeds a configurable `max_integration_gap_s` (e.g., 60 seconds), do not integrate across the offline gap to avoid phantom kWh jumps.
-- **Hardware Counter Alignment:** When using a sensor with a built-in cumulative energy register (like PZEM-004T), store both the device-reported `energy_kwh` and backend-integrated `calc_energy_kwh` or clearly designate the authoritative column during Phase IX.
+### 3.2 Proposed Output Model (`PowerCalculationResult`)
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `device_id` | `str` | Copied from input measurement |
+| `timestamp` | `str` | ISO 8601 UTC copied from input measurement |
+| `source` | `str` | `simulation`, `firmware_mock`, or `hardware` |
+| `voltage_v` | `float` | Input RMS voltage (`V`) |
+| `current_a` | `float` | Input RMS current (`A`) |
+| `reported_active_power_w` | `float` | Active power reported in input measurement (`W`) |
+| `active_power_w` | `float` | Calculated $V_{RMS} \times I_{RMS} \times PF$ (`W`) |
+| `apparent_power_va` | `float` | Calculated $S = V_{RMS} \times I_{RMS}$ (`VA`) |
+| `reactive_power_var` | `float \| None` | Calculated $Q = \sqrt{S^2 - P^2}$ (`var`), or `None` if unavailable/invalid |
+| `power_factor` | `float` | Derived $P / S$ (`0.0` when $S = 0$) |
+| `frequency_hz` | `float` | Input AC frequency (`Hz`) |
+| `power_difference_w` | `float` | `reported_active_power_w - active_power_w` (`W`) |
+| `status` | `"ok" \| "warning"` | Calculation status |
+| `warnings` | `tuple[str, ...]` | Non-fatal consistency notes (e.g., tolerance drift) |
 
 ---
 
-## 4. Electricity Cost Estimation
+## 4. Validation & Mathematical Consistency Rules
 
-Electricity cost is computed from accumulated kWh using configurable tariff settings stored in configuration/SQLite (currency configurable, e.g., INR `₹` or USD `$`).
-
-### 4.1 Flat-Rate Model
-
-$$\text{Cost} = E_{kWh} \times R_{flat}$$
-
-Where $R_{flat}$ is the price per kWh.
-
-### 4.2 Tiered / Slab-Rate Model (Supported in Design)
-For progressive utility slabs (example structure — actual rates to be configured in Phase IV):
-
-$$\text{Cost} = \sum_{j} \text{units\_in\_slab}_j \times \text{rate}_j$$
-
-Optional future additions: fixed monthly service charge, tax/duty percentage, or time-of-use (ToU) peak/off-peak rates.
+- `voltage_v`, `current_a`, `active_power_w`, `frequency_hz` must be finite (`not NaN/Inf`) and non-negative (`frequency_hz > 0`).
+- `power_factor` must be finite and within `[0.0, 1.0]`.
+- `apparent_power_va` must be `>= 0.0`.
+- Active power must satisfy $P \le S$ within tolerance (default `max(0.1 W, 1% * S)`); exceeding tolerance raises a clear error (never silently clamps invalid input measurements).
+- Zero-current / `OFF` loads yield `S = 0.0`, `P = 0.0`, `Q = 0.0`, and `PF = 0.0` without division by zero.
+- Source measurements are never mutated.
 
 ---
 
-## 5. Planned Unit Test Cases (Phase IV)
+## 5. Proposed Module Architecture (Planned — Not Created Yet)
 
-- Constant `1000 W` load for `3600 s` (1 hour) must accumulate exactly `1.000 kWh`.
-- Constant `500 W` load for `1800 s` (30 min) must accumulate `0.250 kWh`.
-- `V = 230 V, I = 5 A, PF = 0.9` must yield `S = 1150 VA` and `P = 1035 W`.
-- Zero current (`I = 0 A`) must produce `P = 0 W` and safe `PF` handling without division by zero.
-- Oversized `delta_t` gap must be clamped/ignored per `max_integration_gap_s`.
-- Slab-rate calculator must correctly split kWh across multiple tier boundaries.
+```text
+backend/
+└── calculations/
+    ├── __init__.py          # Planned exports
+    └── power_calculator.py  # Planned PowerCalculationResult & calculate_power()
+```
+
+### Future Integration Boundary
+`MqttSubscriber` → `MeasurementReceiver` → Validated Measurement → `calculate_power()` → `PowerCalculationResult` (independent of MQTT, SQLite, and Streamlit dashboard).
+
+---
+
+## 6. Planned Automated Test Strategy (Phase 4, Task 2)
+
+| Case | Example Input | Expected Outcome |
+| :--- | :--- | :--- |
+| Valid active power | `V=230, I=5, PF=0.9` | `P = 1035.0 W` (±`0.01 W`) |
+| Apparent power | `V=230, I=5` | `S = 1150.0 VA` (±`0.01 VA`) |
+| Reactive power | `S=1150, P=1035` | `Q ≈ 501.47 var` (±`0.1 var`) |
+| Power factor | `P=1035, S=1150` | `PF = 0.900` (±`0.001`) |
+| Zero current | `V=230, I=0, P=0, PF=0` | `S=0, P=0, Q=0, PF=0` (no div-by-zero) |
+| OFF appliance | `appliance_status="OFF", I=0, P=0` | `S=0, P=0, Q=0, PF=0` |
+| Invalid V / I / PF / NaN / Inf | Negative or non-finite values | Raises `ValueError` |
+| $P > S$ beyond tolerance | `V=230, I=1, P=300` | Raises `ValueError` (no Q computed) |
+| Floating-point tolerance | Tiny rounding drift (`P = S + 0.001`) | Accepted within tolerance |
+| Reported vs calculated mismatch | Input `P` differs from `V*I*PF` | Flagged in `power_difference_w` / `warnings` |
+
+---
+
+## 7. Future Energy & Billing Phases (Deferred)
+- **Phase 5 – Energy Consumption Calculation:** Backend trapezoidal kWh integration ($\Delta E_{kWh} = \frac{P_{n-1} + P_n}{2} \times \frac{\Delta t}{3600 \times 1000}$) with duplicate and gap guards (`max_integration_gap_s = 60 s`).
+- **Phase 6 – Cost Estimation:** Configurable flat-rate ($\text{Cost} = E_{kWh} \times R_{flat}$) and tiered slab-rate billing models.

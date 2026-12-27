@@ -130,6 +130,11 @@ type(scope): descriptive commit message
 | `docs(mqtt): document MQTT reception and integration results` | Updated `docs/` files | Local only |
 | `docs(phase3): finalize data collection and MQTT integration` | Phase 3 completion checkpoint across `docs/` | Local only |
 
+### Phase 4 – Power Calculation (2026-12-27)
+| Commit Message | Scope / Files | Push Status |
+| :--- | :--- | :--- |
+| `docs(calculations): define power calculation requirements and architecture` | `docs/ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `docs/SYSTEM_ARCHITECTURE.md`, `docs/DATA_FLOW_AND_COMMUNICATION.md`, `docs/DEVELOPMENT_ROADMAP.md`, `docs/TESTING_AND_VALIDATION_REPORTS.md`, `docs/EXECUTION_LOG.md`, `docs/GIT_VERSION_CONTROL.md` | Local only |
+
 *Subsequent commits will be recorded here as development executes.*
 
 ---

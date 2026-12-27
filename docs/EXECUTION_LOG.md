@@ -205,6 +205,16 @@
   - Updated `INDEX.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `DEBUGGING_AND_KNOWN_ISSUES.md` (added `MQTT-001`), `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
 - **Next Step:** Await explicit user instruction to begin **Phase 4 – Power Calculation**.
 
+### 2026-12-27 — Phase 4, Task 1: Power Calculation Requirements & Architecture
+- **Phase:** Phase 4 – Power Calculation
+- **Actions Performed:**
+  - Reviewed existing calculation logic in `virtual_sensor.py`, `measurement_validator.py`, and `ELECTRICAL_CALCULATIONS_AND_BILLING.md`.
+  - Documented $P$, $S$, $Q$ (with sinusoidal assumption), $PF$, zero-current/OFF edge cases, and deferred energy accumulation (Phase 5) & billing (Phase 6).
+  - Defined `PowerCalculationResult` output model, validation/consistency rules, proposed `backend/calculations/power_calculator.py` architecture, integration boundary, and 10-case deterministic test strategy.
+  - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `DEVELOPMENT_ROADMAP.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Code / Dependencies Changed:** None (requirements/architecture only).
+- **Next Step:** Await review before starting Phase 4, Task 2.
+
 ---
 
 ## Entry Template (For Future Phases)

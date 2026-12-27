@@ -35,6 +35,7 @@ flowchart LR
 | JSON Serialization | `backend/mqtt/serialization.py` (`serialize_measurement`, `serialize_measurements`, `deserialize_measurement`) | **Implemented** (Phase 3 Task 3; broker-independent) |
 | MQTT Publisher & Sink | `backend/mqtt/client.py` (`MqttConfig`, `MqttPublisher`, `MqttMeasurementSink`, `build_telemetry_topic`) | **Implemented** (Phase 3 Task 4; verified with mocked tests + live local Mosquitto) |
 | MQTT Subscriber & Receiver | `backend/mqtt/subscriber.py` (`MqttSubscriber`, `SubscriberConfig`, `MeasurementReceiver`, `ReceiverStats`) | **Implemented** (Phase 3 Task 5; verified with mocked tests + live local Mosquitto E2E) |
+| Power Calculation Module | `backend/calculations/power_calculator.py` (`PowerCalculationResult`, `calculate_power`) | **Designed** (Phase 4 Task 1; not implemented yet) |
 | SQLite Persistence & Dashboard | `backend/database/`, `dashboard/` | **Planned** (Phases 7 & 9) |
 
 ---
