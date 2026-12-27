@@ -10,7 +10,8 @@
 
 | Issue ID | Phase | Component | Description | Severity | Status | Resolution |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| *None* | — | — | No application code executed yet; hardware sensor part selection pending Phase IX. | — | — | — |
+| ENV-001 | Phase 1 | Hardware Tooling | Arduino IDE / `arduino-cli` not detected in PATH or default install paths. | Low | Open | Defer installation until physical ESP32 firmware phase; virtual simulation path is unaffected. |
+| ENV-002 | Phase 1 | Python `.venv` | Bundled `pip` inside `.venv` is `22.3` (notice shown that newer pip is available). | Info | Open | Functional as-is; optional upgrade (`python -m pip install --upgrade pip`) can be run later if needed. |
 
 ---
 

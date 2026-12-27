@@ -28,8 +28,12 @@
 
 ## Phase 1 Progress Notes
 
-- **Completed:** Modular, GitHub-ready project folder structure created, root files added (`.env.example`, `requirements.txt`, `README.md`, `LICENSE`), `.gitignore` updated, module `README.md` files added.
-- **Pending:** Python virtual environment setup, tool checks, dependency installation, and Eclipse Mosquitto verification (awaiting user instruction).
+- **Completed:**
+  - Modular, GitHub-ready project folder structure created, root files added (`.env.example`, `requirements.txt`, `README.md`, `LICENSE`), `.gitignore` updated, module `README.md` files added.
+  - Development tools inspected (Python `3.11.0`, Git `2.51.0.windows.2`, VS Code `1.151.1`; Arduino IDE not detected).
+  - Dedicated `.venv` created in project root and verified.
+  - Initial Python dependencies installed into `.venv` and import-verified (`paho-mqtt`, `streamlit`, `plotly`, `pandas`, `python-dotenv`, `pytest`).
+- **Pending:** Eclipse Mosquitto broker setup check / Phase 2 readiness (awaiting user instruction).
 
 ---
 

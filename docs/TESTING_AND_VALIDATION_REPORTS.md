@@ -36,6 +36,22 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
   - No application source code created; no dependencies installed.
 - **Result:** **PASS**
 
+### Report — Phase 1 Development Environment Configuration (2026-12-27)
+- **Phase:** Phase 1 – Environment Setup
+- **Test Environment:** Windows / Local `.venv` (`Python 3.11.0`)
+- **Commands / Procedure Run:**
+  - `python --version` -> `Python 3.11.0`
+  - `python -m pip --version` -> `pip 22.3` (inside `.venv`)
+  - `git --version` -> `git version 2.51.0.windows.2`
+  - `code --version` -> `1.151.1`
+  - `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`
+  - Import check for `paho.mqtt.client`, `streamlit`, `plotly`, `pandas`, `dotenv`, `pytest`
+  - `git check-ignore -v .venv .env`
+- **Expected Result:** Virtual environment isolates packages, all dependencies import cleanly, `.venv` and `.env` ignored by Git.
+- **Actual Result:** All imports succeeded (`paho-mqtt 2.2.0`, `streamlit 1.69.0`, `plotly 6.9.0`, `pandas 2.3.3`, `python-dotenv 1.2.5`, `pytest 9.2.0`). `.venv` matched `.gitignore:10:.venv/` and `.env` matched `.gitignore:2:.env`.
+- **Result:** **PASS**
+- **Notes:** Arduino IDE / `arduino-cli` not detected locally (only needed for physical ESP32 firmware flashing later).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)

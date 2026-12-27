@@ -2,26 +2,42 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Phase 1 – Environment Setup (`.env.example` and `requirements.txt` initialized; no dependencies installed yet)
+- **Status:** Phase 1 – Environment Setup (`.venv` configured and initial Python dependencies installed & verified)
 
 ---
 
 ## 1. Installed Dependencies
 
-*No dependencies have been installed yet. This table will be updated strictly as packages are installed during execution phases.*
+### 1.1 Python Virtual Environment (`.venv`)
 
-### 1.1 Confirmed Stack & Planned Python Dependencies
+- **Python Version:** `3.11.0`
+- **Virtual Environment Path:** `.venv/` (excluded from Git via `.gitignore`)
+- **pip Version inside `.venv`:** `22.3`
+- **Activation (Windows PowerShell):**
+  ```powershell
+  .\.venv\Scripts\Activate.ps1
+  ```
+- **Deactivation:**
+  ```powershell
+  deactivate
+  ```
+- **Install from Manifest:**
+  ```powershell
+  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+  ```
+
+### 1.2 Installed Primary Python Dependencies (Verified in `.venv`)
 
 *Target stack confirmed: ESP32, PZEM-004T V3, Python, MQTT (Eclipse Mosquitto), SQLite, Streamlit, Plotly, Git/GitHub.*
 
-| Package | Role | Version | Installed? | Phase |
-| :--- | :--- | :--- | :--- | :--- |
-| `paho-mqtt` (planned) | MQTT client for simulator & backend subscriber | TBD | No | Phase 3 |
-| `streamlit` (planned) | Interactive monitoring dashboard | TBD | No | Phase 7 |
-| `plotly` (planned) | Historical & interactive visualizations | TBD | No | Phase 7 |
-| `pandas` (planned) | Time-series aggregation & chart data handling | TBD | No | Phase 7 |
-| `pytest` (planned) | Automated unit & integration testing | TBD | No | Phase 4 |
-| `python-dotenv` / YAML parser (TBD) | Configuration loading | TBD | No | Phase 1 |
+| Package | Role | Spec (`requirements.txt`) | Installed Version | Installed? | Phase |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `paho-mqtt` | MQTT client for simulator & backend subscriber | `>=2.0,<3.0` | `2.2.0` | Yes (`.venv`) | Phase 1 / 3 |
+| `streamlit` | Interactive monitoring dashboard | `>=1.35,<2.0` | `1.69.0` | Yes (`.venv`) | Phase 1 / 7 |
+| `plotly` | Historical & interactive visualizations | `>=5.20,<7.0` | `6.9.0` | Yes (`.venv`) | Phase 1 / 7 |
+| `pandas` | Time-series aggregation & chart data handling | `>=2.2,<3.0` | `2.3.3` | Yes (`.venv`) | Phase 1 / 7 |
+| `python-dotenv` | Environment variable loading from `.env` | `>=1.0,<2.0` | `1.2.5` | Yes (`.venv`) | Phase 1 |
+| `pytest` | Automated unit & integration testing | `>=8.0,<10.0` | `9.2.0` | Yes (`.venv`) | Phase 1 / 4 |
 
 ### 1.2 External Services & Firmware Libraries (Planned)
 
@@ -61,8 +77,14 @@ All runtime parameters will be centralized in configuration (e.g., `.env` or `co
 
 ---
 
-## 3. Environment Notes
+## 3. Environment Notes & Installed Tools
 
 - **Operating System:** Windows
 - **Workspace Root:** `d:\Projects\Internet of Things (IoT)\Smart Home Energy Monitoring System`
 - **Documentation Root:** `docs/`
+- **Python (Global & `.venv`):** `Python 3.11.0`
+- **pip (Global):** `pip 26.1.1` (`pip 22.3` inside `.venv`)
+- **Git:** `git version 2.51.0.windows.2`
+- **Visual Studio Code:** `1.151.1` (`x64`)
+- **Arduino IDE / `arduino-cli`:** Not detected (required only when physical ESP32 integration begins)
+- **Gitignore Verification:** Confirmed `.venv/` and `.env` are ignored via `git check-ignore`.
