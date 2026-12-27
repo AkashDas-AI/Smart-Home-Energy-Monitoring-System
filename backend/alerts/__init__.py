@@ -11,6 +11,11 @@ from backend.alerts.config import (
     AlertRule,
     validate_rule_set,
 )
+from backend.alerts.detection import (
+    AlertDetectionEngine,
+    DetectionOutcome,
+    DetectionResult,
+)
 from backend.alerts.models import (
     ALLOWED_SOURCES,
     ALLOWED_UNITS_BY_CATEGORY,
@@ -30,12 +35,15 @@ __all__ = [
     "DEFAULT_ALERT_RULES",
     "Alert",
     "AlertCategory",
+    "AlertDetectionEngine",
     "AlertOperator",
     "AlertRule",
     "AlertScope",
     "AlertSeverity",
     "AlertStatus",
     "AlertValidationError",
+    "DetectionOutcome",
+    "DetectionResult",
     "format_utc_iso",
     "validate_rule_set",
 ]
