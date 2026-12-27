@@ -14,6 +14,7 @@ from dashboard.analytics import (
     extract_available_utc_days,
 )
 from dashboard.components.charts import build_appliance_cost_chart, render_chart_or_empty
+from dashboard.components.kpi_cards import render_status_banner
 from dashboard.components.tables import render_appliance_table, render_key_value_table
 from dashboard.config import DEFAULT_CURRENCY, DEFAULT_CURRENCY_SYMBOL, DEFAULT_DISPLAY_PRECISION
 from dashboard.state import get_or_create_provider
@@ -27,19 +28,12 @@ def render_cost_analytics_page() -> None:
     snapshot = provider.get_energy_snapshot()
 
     st.title("Cost Analytics")
-    st.caption(
-        f"Source: **{status['source'].upper()}** | Freshness: **{status['freshness']}** | "
-        "Estimates derived from Phase 5 energy outputs and Phase 6 tariff configuration."
-    )
+    render_status_banner(status)
+    st.caption("Estimates derived from Phase 5 energy outputs and Phase 6 tariff configuration.")
     st.warning(
         "All monetary figures shown here are **estimated energy charges only** and do **not** "
         "represent official utility bills."
     )
-
-    if status["freshness"] == "stale":
-        st.warning("Simulation data is stale. Collect a new sample from the sidebar.")
-    if status["error"]:
-        st.error(f"Pipeline status issue: {status['error']}")
 
     if provider.tariff is None:
         st.info(

@@ -31,10 +31,7 @@ PAGE_LABELS: dict[str, str] = {
     "system_info": "System Information",
 }
 
-LIVE_INTEGRATION_NOTICE = (
-    "Live monitoring integration is not yet implemented (Phase 7 – Task 2 foundation). "
-    "Placeholder states are shown below without fabricated measurements."
-)
+REFRESH_MODE_LABEL = "Manual / on-demand (interval gates sampling eligibility only)"
 
 
 @dataclass(frozen=True)

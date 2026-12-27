@@ -42,6 +42,38 @@ def format_metric_value(
     return formatted
 
 
+def format_freshness_label(freshness: str) -> str:
+    """Return a beginner-friendly status label for a provider freshness state."""
+    labels = {
+        "no_data": "No data collected",
+        "live": "Live simulation data",
+        "stale": "Stale simulation data",
+        "error": "Collection or calculation error",
+    }
+    return labels.get(freshness, freshness)
+
+
+def render_status_banner(status: dict) -> None:
+    """Render a consistent source, freshness, timestamp, and error banner."""
+    freshness = str(status.get("freshness", "no_data"))
+    source = str(status.get("source", "simulation")).upper()
+    last_ts = status.get("last_timestamp") or "None"
+    friendly = format_freshness_label(freshness)
+
+    st.caption(
+        f"Data source: **{source}** | Status: **{friendly}** | Last sample (UTC): `{last_ts}`"
+    )
+    if freshness == "stale":
+        st.warning(
+            "Simulation data is stale. Click **Collect Sample Now** in the sidebar to refresh."
+        )
+    error_text = status.get("error")
+    if error_text:
+        st.error(
+            "A pipeline or calculation issue occurred. Check System Information or application logs for details."
+        )
+
+
 def render_household_kpis(
     *,
     active_power_w: float | None = None,

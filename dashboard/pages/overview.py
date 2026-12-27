@@ -9,7 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from dashboard.components.charts import build_power_over_time_chart, render_chart_or_empty
-from dashboard.components.kpi_cards import render_household_kpis
+from dashboard.components.kpi_cards import render_household_kpis, render_status_banner
 from dashboard.components.tables import render_appliance_table
 from dashboard.config import DEFAULT_CURRENCY_SYMBOL, DEFAULT_DISPLAY_PRECISION
 from dashboard.state import get_or_create_provider
@@ -22,12 +22,13 @@ def render_overview_page() -> None:
     kpis = provider.get_household_kpis()
 
     st.title("Household Overview")
-    st.caption(
-        f"Data source: **{status['source'].upper()}** | Freshness: **{status['freshness']}** | "
-        f"Last sample: `{status['last_timestamp'] or 'None'}`"
-    )
-    if status["error"]:
-        st.error(f"Pipeline status issue: {status['error']}")
+    render_status_banner(status)
+
+    if status["freshness"] == "no_data":
+        st.info(
+            "No simulation readings have been collected yet. "
+            "Click **Collect Sample Now** in the sidebar to begin monitoring."
+        )
 
     render_household_kpis(
         active_power_w=kpis["active_power_w"],
@@ -37,6 +38,15 @@ def render_overview_page() -> None:
         currency_symbol=DEFAULT_CURRENCY_SYMBOL,
         display_precision=DEFAULT_DISPLAY_PRECISION,
     )
+    if not status["tariff_configured"]:
+        st.caption(
+            "Estimated electricity cost is **Unavailable** until a valid tariff is configured "
+            "(values are simulation-derived)."
+        )
+    else:
+        st.caption(
+            "All values are simulation-derived; electricity cost is an estimate, not an official utility bill."
+        )
 
     st.divider()
     history_df = pd.DataFrame(provider.get_history())
@@ -47,7 +57,7 @@ def render_overview_page() -> None:
     )
 
     st.divider()
-    st.subheader("Appliance Overview")
+    st.subheader("Appliance Snapshot")
     render_appliance_table(
         provider.get_latest_readings(),
         empty_message="No appliance readings collected yet.",

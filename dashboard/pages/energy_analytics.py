@@ -15,6 +15,7 @@ from dashboard.components.charts import (
     build_hourly_energy_chart,
     render_chart_or_empty,
 )
+from dashboard.components.kpi_cards import render_status_banner
 from dashboard.components.tables import render_appliance_table
 from dashboard.state import get_or_create_provider
 
@@ -27,15 +28,8 @@ def render_energy_analytics_page() -> None:
     snapshot = provider.get_energy_snapshot()
 
     st.title("Energy Analytics")
-    st.caption(
-        f"Source: **{status['source'].upper()}** | Freshness: **{status['freshness']}** | "
-        "Grouping timezone: **UTC** (partial in-memory session data)"
-    )
-
-    if status["freshness"] == "stale":
-        st.warning("Simulation data is stale. Collect a new sample from the sidebar.")
-    if status["error"]:
-        st.error(f"Pipeline status issue: {status['error']}")
+    render_status_banner(status)
+    st.caption("Grouping timezone: **UTC** (partial in-memory session data)")
 
     if not raw_results:
         st.info(

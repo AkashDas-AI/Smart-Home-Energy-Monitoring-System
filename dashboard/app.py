@@ -53,7 +53,12 @@ def main() -> None:
         else:
             provider.sample_if_due(force=False)
         status = provider.get_status()
-        st.caption(f"Source: **{status['source'].upper()}** | Status: **{status['freshness']}**")
+        st.caption(
+            f"Source: **{status['source'].upper()}** | "
+            f"Status: **{status['freshness']}** | "
+            f"Samples: **{status['retained_samples']} / {status['history_limit']}**"
+        )
+        st.caption("UI refresh is manual/on-demand (2.0 s gates sampling eligibility only).")
         st.caption(f"Author: **{PROJECT_AUTHOR}**")
 
     pages = [
