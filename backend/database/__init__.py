@@ -24,6 +24,15 @@ from backend.database.interfaces import (
     MeasurementRepository,
     PowerRepository,
 )
+from backend.database.repositories import (
+    RepositoryError,
+    SqliteAlertRepository,
+    SqliteCostRepository,
+    SqliteEnergyRepository,
+    SqliteMeasurementRepository,
+    SqlitePowerRepository,
+    compute_tariff_hash,
+)
 from backend.database.schema import (
     CURRENT_SCHEMA_VERSION,
     SCHEMA_MIGRATIONS,
@@ -46,7 +55,14 @@ __all__ = [
     "EnergyRepository",
     "MeasurementRepository",
     "PowerRepository",
+    "RepositoryError",
+    "SqliteAlertRepository",
+    "SqliteCostRepository",
+    "SqliteEnergyRepository",
+    "SqliteMeasurementRepository",
+    "SqlitePowerRepository",
     "apply_migrations",
+    "compute_tariff_hash",
     "connect_sqlite",
     "get_schema_version",
     "initialize_database",
