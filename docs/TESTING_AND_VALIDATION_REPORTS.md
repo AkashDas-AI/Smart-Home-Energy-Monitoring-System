@@ -18,7 +18,7 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 | Firmware Interface Check | Abstract interface, mock adapter, explicit hardware placeholder | Phase 2 | Static complete; compilation unverified |
 | MQTT Smoke Test | Broker startup, publish/subscribe, LWT disconnect, JSON schema validation | Phase 3 | Passed (`107/107` unit + live Mosquitto E2E, 2026-12-27) |
 | Power Calculation Tests | Active/apparent/reactive power, PF analysis, integration & verification | Phase 4 | Passed (`162/162`, 2026-12-27) |
-| Energy Accumulation Tests | kWh integration & persistence alignment | Phase 5 | Pending |
+| Energy Accumulation Tests | Per-device kWh integration, pipeline, household aggregation & UTC summaries | Phase 5 | Passed (`190/190`, 2026-12-27) |
 | Cost Estimation Tests | Flat & slab tariff billing math | Phase 6 | Pending |
 | Dashboard Tests | Real-time KPIs, source badges, historical Plotly charts | Phase 7 | Pending |
 | Alert Engine Tests | Static thresholds, sustained load, spike detection, cooldown | Phase 8 | Pending |
@@ -249,7 +249,15 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
   - Fractional long-running: `100 W` sampled every `10 s` for `3600 s` = `0.1 kWh`
 - **Additional Edge Cases:** Snapshot preserves device without recent readings, frozen summary immutability (`FrozenInstanceError`), midnight UTC boundary closing-timestamp attribution, and non-finite `accumulated_energy_kwh` (`inf`) rejection.
 - **Defects Found:** None.
-- **Result:** **PASS** (Phase 5 not yet marked complete).
+- **Result:** **PASS** — Phase 5 officially completed.
+
+### Report — Phase 5, Task 6: Final Phase 5 Checkpoint (2026-12-27)
+- **Phase:** Phase 5 – Energy Consumption Calculation (**COMPLETED**)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q` and `import backend.calculations`
+- **Actual Result:** **`190 passed in 0.41s`** (`0` failed); public exports **`EXPORTS_OK 25`**.
+- **Phase 5 Commit Milestones:** `7514b77` (architecture), `85a7787`/`91dec16`/`f45c303` (engine), `c486e48`/`22213aa`/`d89edd5` (integration), `f9bf325`/`8ce8266`/`dad7567` (analysis), `1ddfb65`/`2b08dfb` (verification).
+- **Retained Limitations:** `SIM-001`, `ENG-001`, `FW-001`, `FW-002`, `MQTT-001`, `ENV-001`, `ENV-002`.
+- **Result:** **PASS** — Phase 5 officially completed.
 
 ---
 

@@ -305,6 +305,16 @@
 - **Defects Found:** None.
 - **Next Step:** Await review before proceeding to Phase 5, Task 6 (final checkpoint).
 
+### 2026-12-27 — Phase 5, Task 6: Final Documentation & Git Checkpoint
+- **Phase:** Phase 5 – Energy Consumption Calculation (**COMPLETED**)
+- **Actions Performed:**
+  - Verified Phase 5 modules (`energy_calculator.py`, `energy_processor.py`, `energy_analysis.py`, `__init__.py`) and public exports (`EXPORTS_OK 25`).
+  - Re-ran full regression suite (`190 passed in 0.41s`).
+  - Recorded all Phase 5 milestone commit hashes (`7514b77`, `85a7787`, `91dec16`, `f45c303`, `c486e48`, `22213aa`, `d89edd5`, `f9bf325`, `8ce8266`, `dad7567`, `1ddfb65`, `2b08dfb`).
+  - Marked all 6 Phase 5 tasks and **Phase 5 – Energy Consumption Calculation** as **Completed** in `DEVELOPMENT_ROADMAP.md`.
+  - Updated `INDEX.md`, `PROJECT_OVERVIEW.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `DEBUGGING_AND_KNOWN_ISSUES.md` (added `ENG-001`), `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Next Step:** Await explicit user instruction to begin **Phase 6 – Cost Estimation**.
+
 ---
 
 ## Entry Template (For Future Phases)

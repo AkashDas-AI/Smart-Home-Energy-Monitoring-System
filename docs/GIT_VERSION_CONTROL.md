@@ -162,6 +162,9 @@ type(scope): descriptive commit message
 | `docs(energy): document appliance and household energy analysis` | Updated `docs/` files | Local only |
 | `test(energy): strengthen energy calculation verification` | `tests/unit/test_energy_verification.py` | Local only |
 | `docs(energy): record Phase 5 verification results` | Updated `docs/` files | Local only |
+| `docs(phase5): finalize energy calculation documentation and completion` | Phase 5 completion checkpoint across `docs/` | Local only |
+
+**Phase 5 Verified Commit Hashes:** `7514b77` (architecture); `85a7787`, `91dec16`, `f45c303` (engine); `c486e48`, `22213aa`, `d89edd5` (integration); `f9bf325`, `8ce8266`, `dad7567` (analysis); `1ddfb65`, `2b08dfb` (verification).
 
 *Subsequent commits will be recorded here as development executes.*
 

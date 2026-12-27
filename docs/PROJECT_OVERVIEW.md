@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Phase 4 – Power Calculation **Completed** (Ready for Phase 5 – Energy Consumption Calculation)
+- **Status:** Phase 5 – Energy Consumption Calculation **Completed** (Ready for Phase 6 – Cost Estimation)
 
 ---
 
