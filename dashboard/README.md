@@ -2,7 +2,7 @@
 
 - **Author:** Akash Das
 - **Stack:** Streamlit (`1.69.0`), Plotly (`6.9.0`), Pandas (`2.3.3`)
-- **Status:** Phase 7 – Task 4 Energy and Cost Analytics Integration Implemented (`253/253` tests passing; manual/gated sampling)
+- **Status:** Phase 7 – Task 5 Usability and Integration Validation Complete (`258/258` tests passing; manual/on-demand refresh)
 
 ## Structure
 - `app.py` — Streamlit entry point using native `st.navigation([st.Page(...)])`.

@@ -413,6 +413,18 @@
   - Updated `dashboard/README.md`, `DASHBOARD_DESIGN.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
 - **Next Step:** Await review before proceeding to Phase 7, Task 5.
 
+### 2026-12-27 — Phase 7, Task 5: Dashboard Usability & Integration Validation
+- **Phase:** Phase 7 – Dashboard Integration
+- **Actions Performed:**
+  - Removed stale `LIVE_INTEGRATION_NOTICE` and added `REFRESH_MODE_LABEL` in `dashboard/config.py`.
+  - Added shared `format_freshness_label()` and `render_status_banner()` in `dashboard/components/kpi_cards.py` and applied them consistently across all five dashboard pages (`overview`, `appliances`, `energy_analytics`, `cost_analytics`, `system_info`).
+  - Improved `dashboard/pages/appliances.py` with clean column headings, missing-value handling, and tariff-aware `Estimated Cost` column (`"Unavailable"` when no tariff is configured).
+  - Clarified sidebar manual/on-demand refresh status in `dashboard/app.py` and `dashboard/pages/system_info.py`.
+  - Created `tests/unit/test_dashboard_validation.py` (5 deterministic tests) and ran full suite (`258 passed in 2.72s`).
+  - Updated `dashboard/README.md`, `DASHBOARD_DESIGN.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Browser Visual Verification:** Not performed in sandbox; checklist provided for local verification.
+- **Next Step:** Await review before Phase 7 completion checkpoint / Phase 8.
+
 ---
 
 ## Entry Template (For Future Phases)

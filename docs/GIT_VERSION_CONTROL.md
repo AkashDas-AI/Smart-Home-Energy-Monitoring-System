@@ -203,6 +203,9 @@ type(scope): descriptive commit message
 | `feat(dashboard): add tariff-aware cost analytics` | `dashboard/pages/cost_analytics.py` | Local only |
 | `test(dashboard): cover energy and cost analytics` | `tests/unit/test_dashboard_analytics.py` | Local only |
 | `docs(dashboard): document analytics integration` | `dashboard/README.md`, updated `docs/` files | Local only |
+| `fix(dashboard): improve page consistency and status messaging` | `dashboard/config.py`, `dashboard/app.py`, `dashboard/components/kpi_cards.py`, `dashboard/pages/` | Local only |
+| `test(dashboard): validate dashboard page integration` | `tests/unit/test_dashboard_validation.py` | Local only |
+| `docs(dashboard): document final dashboard validation` | `dashboard/README.md`, updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 
