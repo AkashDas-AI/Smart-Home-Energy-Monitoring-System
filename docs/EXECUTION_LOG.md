@@ -243,6 +243,15 @@
   - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `SYSTEM_ARCHITECTURE.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
 - **Next Step:** Await review before proceeding to Phase 4, Task 5 (final checkpoint).
 
+### 2026-12-27 — Phase 4, Task 5: Automated Testing & Calculation Verification
+- **Phase:** Phase 4 – Power Calculation
+- **Actions Performed:**
+  - Created `tests/unit/test_power_verification.py` verifying Scenarios A–D, PF boundaries (`1.00`..`0.69` & `no_load`), zero voltage, tiny positive current, tolerance drift, and `MeasurementReceiver` MQTT compatibility.
+  - Checked `pytest-cov` availability (not installed; did not install per instructions).
+  - Ran full Python test suite (`162 passed in 0.41s`; zero defects found).
+  - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Next Step:** Await review before proceeding to Phase 4, Task 6 (final checkpoint).
+
 ---
 
 ## Entry Template (For Future Phases)

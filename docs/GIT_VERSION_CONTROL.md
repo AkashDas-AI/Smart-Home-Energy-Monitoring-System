@@ -143,6 +143,8 @@ type(scope): descriptive commit message
 | `feat(calculations): add power factor and electrical parameter analysis` | `backend/calculations/analysis.py`, `backend/calculations/__init__.py` | Local only |
 | `test(calculations): add electrical parameter analysis tests` | `tests/unit/test_power_analysis.py` | Local only |
 | `docs(calculations): document power factor analysis` | Updated `docs/` files | Local only |
+| `test(calculations): verify power formulas and electrical edge cases` | `tests/unit/test_power_verification.py` | Local only |
+| `docs(calculations): record Phase 4 verification results` | Updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

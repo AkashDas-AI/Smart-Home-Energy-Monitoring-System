@@ -188,6 +188,20 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Actual Result:** **`148 passed in 0.45s`** (`17` new analysis test cases + `131` existing tests). Verified all PF classification categories (`near_unity`, `good`, `moderate`, `low`), invalid PF rejection, `no_load` zero-power/OFF handling, low-PF and mismatch warning propagation, unavailable reactive power warning, and immutability.
 - **Result:** **PASS** (Phase 4 not yet marked complete).
 
+### Report — Phase 4, Task 5: Automated Calculation Verification (2026-12-27)
+- **Phase:** Phase 4 – Power Calculation (Task 5)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`; `pytest-cov` not installed)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -v`
+- **Actual Result:** **`162 passed in 0.41s`** (`14` new verification test cases in `tests/unit/test_power_verification.py` + `148` existing tests; `0` failed).
+- **Verified Numerical Scenarios:**
+  - Resistive (`230 V, 1 A, PF 1.0`): `P = 230 W, S = 230 VA, Q = 0 var, near_unity`
+  - Mixed (`230 V, 2 A, PF 0.8`): `P = 368 W, S = 460 VA, Q = 276 var, moderate`
+  - Low PF (`230 V, 1 A, PF 0.6`): `P = 138 W, S = 230 VA, Q = 184 var, low`
+  - Zero current (`230 V, 0 A, PF 0.0`): `P = 0 W, S = 0 VA, Q = 0 var, PF = 0.0, no_load`
+- **Verified Boundaries & Compatibility:** PF boundaries (`1.00`, `0.95`, `0.94`, `0.85`, `0.84`, `0.70`, `0.69`, `S=0`), zero voltage, tiny positive current, tolerance drift, and full compatibility with `serialize_measurement()`, `build_telemetry_topic()`, and `MeasurementReceiver` (`accepted=4, rejected=0`).
+- **Defects Found:** None.
+- **Result:** **PASS** (Phase 4 not yet marked complete).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)
