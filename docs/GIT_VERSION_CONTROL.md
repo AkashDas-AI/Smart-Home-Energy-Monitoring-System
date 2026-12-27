@@ -109,6 +109,7 @@ type(scope): descriptive commit message
 | `fix(firmware): strengthen energy measurement validation` | `arduino_code/include/energy_measurement.h` | Local only |
 | `test(validation): add comprehensive measurement validation tests` | `tests/unit/test_measurement_validator.py` | Local only |
 | `docs(validation): document sensor validation rules and results` | Updated `docs/` files | Local only |
+| `docs(phase2): finalize sensor setup documentation and completion record` | Phase 2 consistency & completion checkpoint across `docs/` | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

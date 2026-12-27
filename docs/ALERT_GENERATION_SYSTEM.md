@@ -23,7 +23,7 @@ Automatically detect unusually high energy consumption, sudden power spikes, sus
 | **Voltage Out-of-Range** | `voltage_v < min_voltage_v` or `voltage_v > max_voltage_v` | `warning` / `critical` | Brownout, sag, or over-voltage condition |
 | **Daily Energy Budget Exceeded** | Today's `total_kwh > daily_kwh_budget` | `info` / `warning` | Approaching daily consumption target |
 
-> All thresholds, window lengths, and multipliers will be externalized in configuration so they can be tuned separately for `simulated` testing and `hardware` mains operation.
+> All thresholds, window lengths, and multipliers will be externalized in configuration so they can be tuned separately for `simulation` / `firmware_mock` testing and `hardware` mains operation.
 
 ---
 
@@ -47,7 +47,7 @@ flowchart TD
 To prevent alert storms during prolonged heavy loads:
 - Maintain a per-`(device_id, alert_type)` cooldown timer (e.g., `cooldown_s = 60`–`300` seconds).
 - Track `sustained_start_ts` per device so a brief 1-sample flicker does not falsely fire a sustained-load alert.
-- Tag every alert with `source` (`simulated` or `hardware`) so test alerts are never confused with real hardware warnings.
+- Tag every alert with `source` (`simulation`, `firmware_mock`, or `hardware`) so test alerts are never confused with real hardware warnings.
 
 ---
 

@@ -3,7 +3,7 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Roadmap Structure:** Official 10 Phases
-- **Current Status:** Phase 2 – Sensor Setup (Tasks 1–4 Complete; Ready for Phase 2 Wrap-Up / Phase 3)
+- **Current Status:** Phase 2 – Sensor Setup **Completed** (Ready for Phase 3 – Data Collection)
 
 > This document tracks the official 10-phase development roadmap in its exact sequence. No phase is marked completed until executed and validated.
 
@@ -14,7 +14,7 @@
 | Phase | Title | Objective | Status | Validation Gate |
 | :--- | :--- | :--- | :--- | :--- |
 | **Phase 1** | Environment Setup | Install development tools and configure the project | **Complete** (Audited 2026-12-27) | Folder structure, `.venv`, deps, VS Code config & docs verified |
-| **Phase 2** | Sensor Setup | Configure ESP32 and sensor connections or virtual sensors | In Progress (Tasks 1–4 complete) | Virtual sensor & validator tested (`48/48`); firmware interface reviewed (HW/compiler deferred) |
+| **Phase 2** | Sensor Setup | Configure ESP32 and sensor connections or virtual sensors | **Completed** (2026-12-27) | Virtual sensor & validator tested (`48/48`); firmware interface created (HW/compiler deferred) |
 | **Phase 3** | Data Collection | Acquire and transmit electrical measurements (MQTT / Mosquitto) | Pending | Validated telemetry transmitted & received via MQTT |
 | **Phase 4** | Power Calculation | Determine active electrical power | Pending | Unit tests confirm V, I, S, PF & P math accuracy |
 | **Phase 5** | Energy Consumption Calculation | Calculate accumulated kWh | Pending | Energy integration validated over elapsed time |
@@ -38,9 +38,20 @@
 
 ---
 
+## Phase 2 Completion Checklist
+
+1. Sensor selection and specification — **Completed**
+2. Virtual sensor configuration and implementation — **Completed**
+3. Hardware-independent ESP32 firmware interface — **Completed** (static review; compiler/hardware deferred)
+4. Sensor data validation — **Completed** (`48/48` Python unit tests passing)
+5. Final documentation and Git checkpoint — **Completed**
+
+---
+
 ## Roadmap Change Log
 
 | Date | Update | Author |
 | :--- | :--- | :--- |
 | 2026-12-27 | Initialized draft 10-phase roadmap documentation | Akash Das |
 | 2026-12-27 | Aligned roadmap to official 10-phase sequence and updated Phase 1 status (folder structure created) | Akash Das |
+| 2026-12-27 | Marked Phase 2 – Sensor Setup as Completed (Tasks 1–5 verified) | Akash Das |

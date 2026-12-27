@@ -132,6 +132,16 @@
 - **Hardware / Compiler Note:** No C++ compiler or physical hardware available; C++ checks are static review only.
 - **Next Step:** Await user review before proceeding to Phase 3.
 
+### 2026-12-27 — Phase 2, Task 5: Final Documentation Review & Git Checkpoint
+- **Phase:** Phase 2 – Sensor Setup (**Completed**)
+- **Actions Performed:**
+  - Audited active documentation for consistent schema and 3-way `source` naming (`simulation`, `firmware_mock`, `hardware`); updated stale `simulated` references across `INDEX.md`, `PROJECT_OVERVIEW.md`, `SYSTEM_ARCHITECTURE.md`, `DEBUGGING_AND_KNOWN_ISSUES.md`, `ALERT_GENERATION_SYSTEM.md`, `DASHBOARD_DESIGN.md`, and `DATABASE_DESIGN.md`.
+  - Marked all 5 Phase 2 tasks and **Phase 2 – Sensor Setup** as **Completed** in `DEVELOPMENT_ROADMAP.md`.
+  - Re-ran complete Python unit test suite (`48 passed in 0.11s`).
+  - Audited Git branch (`main`), commit author (`Akash Das`), history, and working tree.
+- **Retained Open Limitations:** `FW-001` (no C++ compiler / Arduino IDE), `FW-002` (no physical ESP32 / PZEM hardware), `SIM-001` (in-memory energy reset until Phase 9).
+- **Next Step:** Await explicit user instruction to begin **Phase 3 – Data Collection**.
+
 ---
 
 ## Entry Template (For Future Phases)

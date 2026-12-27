@@ -3,9 +3,9 @@
 - **Project Name:** Smart Home Energy Monitoring System
 - **Project Author:** Akash Das
 - **Documentation Root:** `docs/`
-- **Current Phase:** Phase 1 – Environment Setup (Folder Structure Initialized)
+- **Current Phase:** Phase 2 – Sensor Setup **Completed** (Ready for Phase 3 – Data Collection)
 - **Date Initialized:** 2026-12-27
-- **Application Status:** Folder structure established (no application source code or dependencies installed yet)
+- **Application Status:** Virtual sensor simulator, validator, and hardware-independent ESP32 firmware interface complete (`48/48` Python tests passing; no MQTT/DB/dashboard yet)
 
 ---
 
@@ -42,6 +42,6 @@ This `docs/` folder is the single source of truth for all technical documentatio
 
 1. **Single Location:** All technical documentation files reside exclusively inside `docs/`.
 2. **Naming Convention:** All file base names use `FULL_CAPITAL_LETTERS` with underscores and no numerical prefixes or assigned numbers.
-3. **Dual-Mode Clarity:** Virtual Simulation details and Physical ESP32 Hardware details are always documented separately and clearly labeled (`simulated` vs. `hardware`).
+3. **Source Clarity:** Virtual Simulation (`simulation`), ESP32 Firmware Mock (`firmware_mock`), and Physical ESP32 Hardware (`hardware`) details are always documented separately and clearly labeled.
 4. **Live Updates:** Whenever a module, feature, sensor integration, MQTT topic, calculation, dashboard widget, alert rule, database table, or dependency changes, the corresponding document(s) and [EXECUTION_LOG.md](EXECUTION_LOG.md) must be updated in the same phase.
 5. **Traceability:** Every implemented feature must include corresponding verification/validation steps in [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md).

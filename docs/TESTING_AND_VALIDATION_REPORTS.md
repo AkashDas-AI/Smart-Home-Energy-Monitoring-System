@@ -14,7 +14,7 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 | :--- | :--- | :--- | :--- |
 | Documentation Structure Check | Verify `docs/` exists, all filenames uppercase without numeric prefixes, no stray source files | Pre-Execution | Passed (2026-12-27) |
 | Environment Audit | `.venv`, `pip check`, reproducibility, imports, VS Code config | Phase 1 | Passed (2026-12-27) |
-| Virtual Sensor Unit Tests | Profiles, ON/OFF, `P = V*I*PF`, kWh integration, gap guards, seed repeatability | Phase 2 | Passed (2026-12-27) |
+| Virtual Sensor Unit Tests | Profiles, ON/OFF, `P = V*I*PF`, kWh integration, gap guards, seed repeatability | Phase 2 | Passed (`48/48`, 2026-12-27) |
 | Firmware Interface Check | Abstract interface, mock adapter, explicit hardware placeholder | Phase 2 | Static complete; compilation unverified |
 | MQTT Smoke Test | Broker startup, publish/subscribe, LWT disconnect, JSON schema validation | Phase 3 | Pending |
 | Power Calculation Tests | Active/apparent power, PF edge cases | Phase 4 | Pending |
@@ -102,6 +102,13 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Actual Result:** **`48 passed in 0.13s`** (`26` new validation tests + `22` existing virtual sensor tests). Verified valid ON/OFF, missing fields, empty device_id, invalid timestamps, `NaN`/`Inf`, negative values, invalid PF/frequency, invalid/mismatched source, invalid status, inconsistent `P = V * I * PF`, OFF non-zero load, decreasing energy, duplicate timestamp with energy jump, excessive time gap, and end-to-end `VirtualHomeSimulator` validation.
 - **C++ Validation Review:** `EnergyMeasurement::is_valid()` strengthened with `std::isfinite`, allowed `source`/`appliance_status`, OFF zero-load, and `P = V * I * PF` tolerance checks via static source review. **Compilation not verified** (no C++ compiler installed).
 - **Result:** **PASS** (Python) / **STATIC REVIEW ONLY** (C++).
+
+### Report — Phase 2, Task 5: Final Phase 2 Checkpoint (2026-12-27)
+- **Phase:** Phase 2 – Sensor Setup (**Completed**)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -v`
+- **Actual Result:** **`48 passed in 0.11s`**. Documentation consistency audit resolved all stale `"simulated"` literals in active docs to `simulation` / `firmware_mock` / `hardware`.
+- **Unverified (Expected):** C++ compilation (`FW-001`) and physical ESP32/PZEM hardware testing (`FW-002`) remain unverified.
+- **Result:** **PASS** (Python & Documentation) / **COMPILATION & HARDWARE NOT VERIFIED**.
 
 ---
 

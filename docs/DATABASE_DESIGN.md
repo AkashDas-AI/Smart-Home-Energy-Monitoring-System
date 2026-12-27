@@ -10,7 +10,7 @@
 ## 1. Design Objectives
 
 - Lightweight, zero-server, portable local persistence.
-- Strict separation/filtering between `simulated` and `hardware` records using an indexed `source` column.
+- Strict separation/filtering between `simulation`, `firmware_mock`, and `hardware` records using an indexed `source` column.
 - Fast time-range queries for dashboard historical charts.
 - Reliable storage of alerts, daily/hourly rollups, devices, and tariff configurations.
 
@@ -86,7 +86,7 @@ erDiagram
 ## 3. Planned Tables
 
 ### 3.1 `devices`
-Tracks registered edge nodes (virtual simulators and physical ESP32 units), their source type (`simulated` / `hardware`), connection status, and last-seen timestamp.
+Tracks registered edge nodes (virtual simulators and physical ESP32 units), their source type (`simulation` / `firmware_mock` / `hardware`), connection status, and last-seen timestamp.
 
 ### 3.2 `telemetry_readings`
 Primary time-series table storing every validated electrical reading along with calculated `delta_kwh`, `cumulative_kwh`, and `estimated_cost`.

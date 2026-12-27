@@ -66,7 +66,7 @@ The system is intentionally modular so that **Physical Hardware** and **Virtual 
 | **Backend — Processing** | Electrical Calculations & Billing | Compute apparent/active power, power factor, accumulate kWh via time-delta integration, calculate estimated cost from tariff config | Planned (Phase IV) |
 | **Backend — Alerting** | Alert Generation Engine | Evaluate thresholds, spikes, and sustained-load rules; apply cooldown; emit structured alert events | Planned (Phase VI) |
 | **Persistence** | SQLite Repository | Manage database schema, parameterized inserts, time-range aggregations, alert storage, and configuration persistence | Planned (Phase V) |
-| **Presentation** | Monitoring Dashboard | Render live gauges, source badges (`simulated` vs. `hardware`), historical graphs, cost summaries, and alert history | Planned (Phases VII–VIII) |
+| **Presentation** | Monitoring Dashboard | Render live gauges, source badges (`simulation` / `firmware_mock` / `hardware`), historical graphs, cost summaries, and alert history | Planned (Phase 7) |
 
 ---
 

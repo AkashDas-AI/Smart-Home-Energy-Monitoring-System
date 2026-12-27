@@ -27,7 +27,7 @@
 - Confirm topic prefix and wildcard subscriptions match [MQTT_PROTOCOL_SPECIFICATION.md](MQTT_PROTOCOL_SPECIFICATION.md).
 
 ### 2.2 Virtual Sensor Simulation
-- Confirm `"source": "simulated"` is present in every payload.
+- Confirm `"source": "simulation"` is present in every Python simulator payload (and `"firmware_mock"` in C++ mock adapter output).
 - Check system clock sync (UTC ISO 8601 timestamps) if backend rejects out-of-order messages.
 
 ### 2.3 Physical ESP32 Hardware

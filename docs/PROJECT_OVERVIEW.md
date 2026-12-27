@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Phase 1 – Environment Setup (Modular Folder Structure Created)
+- **Status:** Phase 2 – Sensor Setup **Completed** (Ready for Phase 3 – Data Collection)
 
 ---
 
@@ -27,7 +27,7 @@ A foundational rule of this project is strict separation between simulated and p
 | Aspect | Virtual Sensor Simulation | Physical ESP32 Hardware |
 | :--- | :--- | :--- |
 | **Data Source** | Python simulator module | ESP32 microcontroller + AC energy sensors |
-| **Source Tag** | `simulated` | `hardware` |
+| **Source Tag** | `simulation` (Python) / `firmware_mock` (C++ interface mock) | `hardware` |
 | **Measurement Nature** | Synthetic signals modeled on household appliance load profiles | Real electrical measurements sampled from AC mains |
 | **Calibration Required** | No (mathematically generated) | Yes (voltage/current divider & sensor calibration constants) |
 | **Documentation File** | [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md) | [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md) |

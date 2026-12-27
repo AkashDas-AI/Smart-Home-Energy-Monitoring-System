@@ -41,7 +41,7 @@ The dashboard provides an intuitive interface for monitoring real-time electrica
 
 ### 2.4 Alerts Panel (Phase VIII)
 - Live table of triggered alerts sorted newest first.
-- Columns: Timestamp, Device, Source (`simulated`/`hardware`), Alert Type, Severity, Measured vs. Threshold, Message, Status.
+- Columns: Timestamp, Device, Source (`simulation` / `firmware_mock` / `hardware`), Alert Type, Severity, Measured vs. Threshold, Message, Status.
 - Filter by severity (`info`, `warning`, `critical`) and acknowledgement status.
 
 ---
