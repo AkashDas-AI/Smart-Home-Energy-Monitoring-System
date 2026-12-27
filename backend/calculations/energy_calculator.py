@@ -216,6 +216,39 @@ class EnergyCalculator:
             for device_id, state in self._state.items()
         }
 
+    def restore_device_state(
+        self,
+        device_id: str,
+        *,
+        last_timestamp: str,
+        last_power_w: float,
+        accumulated_kwh: float,
+    ) -> None:
+        """Seed one device's baseline state from persisted integrated energy history."""
+        if not isinstance(device_id, str) or not device_id.strip():
+            raise EnergyCalculationError("device_id must be a non-empty string")
+        if (
+            isinstance(last_power_w, bool)
+            or not isinstance(last_power_w, (int, float))
+            or not math.isfinite(last_power_w)
+            or last_power_w < 0.0
+        ):
+            raise EnergyCalculationError("last_power_w must be finite and non-negative")
+        if (
+            isinstance(accumulated_kwh, bool)
+            or not isinstance(accumulated_kwh, (int, float))
+            or not math.isfinite(accumulated_kwh)
+            or accumulated_kwh < 0.0
+        ):
+            raise EnergyCalculationError("accumulated_kwh must be finite and non-negative")
+
+        ts = _parse_utc_timestamp(last_timestamp)
+        self._state[device_id] = _DeviceEnergyState(
+            last_timestamp=ts,
+            last_power_w=float(last_power_w),
+            accumulated_kwh=float(accumulated_kwh),
+        )
+
     def reset(self, device_id: str | None = None) -> None:
         """Clear accumulated state for one device, or all devices if ``None``."""
         if device_id is None:

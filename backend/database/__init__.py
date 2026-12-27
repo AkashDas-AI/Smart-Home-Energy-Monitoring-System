@@ -7,6 +7,10 @@ Importing this package never creates a database file.
 Author: Akash Das
 """
 
+from backend.database.coordinator import (
+    PersistenceCoordinator,
+    PersistenceCycleResult,
+)
 from backend.database.database import (
     DB_PATH_ENV_VAR,
     DEFAULT_BUSY_TIMEOUT_MS,
@@ -54,6 +58,8 @@ __all__ = [
     "DatabaseError",
     "EnergyRepository",
     "MeasurementRepository",
+    "PersistenceCoordinator",
+    "PersistenceCycleResult",
     "PowerRepository",
     "RepositoryError",
     "SqliteAlertRepository",
