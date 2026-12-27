@@ -1,3 +1,18 @@
 # Smart Home Energy Monitoring System — Python Dependencies
 # Author: Akash Das
-# Note: No dependencies are installed yet. Packages will be added as each phase executes.
+# Install inside the project virtual environment (.venv):
+#   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# MQTT Communication (Eclipse Mosquitto client)
+paho-mqtt>=2.0,<3.0
+
+# Monitoring Dashboard & Visualizations
+streamlit>=1.35,<2.0
+plotly>=5.20,<7.0
+pandas>=2.2,<3.0
+
+# Environment Configuration
+python-dotenv>=1.0,<2.0
+
+# Automated Testing
+pytest>=8.0,<10.0
