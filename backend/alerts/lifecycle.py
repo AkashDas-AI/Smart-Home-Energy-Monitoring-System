@@ -76,6 +76,56 @@ class AlertLifecycleManager:
         """Return an immutable snapshot of resolved alert history (oldest to newest)."""
         return tuple(self._history)
 
+    def restore_state(
+        self,
+        *,
+        active_alerts: Iterable[Alert] = (),
+        resolved_history: Iterable[Alert] = (),
+    ) -> None:
+        """Restore persisted alert state without re-emitting lifecycle events.
+
+        - Places ``active`` / ``acknowledged`` alerts into ``_active`` keyed by
+          ``(rule_id, target_id)``.
+        - Places ``resolved`` alerts into bounded ``_history`` and seeds
+          ``_last_resolved_at`` so cooldown semantics remain intact.
+        - Advances ``_seq`` past restored ``alert-NNNNNN`` IDs to avoid collisions.
+        """
+        max_seq = self._seq
+
+        def _update_seq(alert_id: str) -> None:
+            nonlocal max_seq
+            if alert_id.startswith("alert-"):
+                suffix = alert_id[len("alert-") :]
+                if suffix.isdigit():
+                    max_seq = max(max_seq, int(suffix))
+
+        for alert in active_alerts:
+            if not isinstance(alert, Alert):
+                raise TypeError("active_alerts must contain Alert instances")
+            if alert.status not in (AlertStatus.ACTIVE, AlertStatus.ACKNOWLEDGED):
+                raise AlertValidationError(
+                    f"Cannot restore {alert.status.value!r} alert as active"
+                )
+            self._active[(alert.rule_id, alert.target_id)] = alert
+            _update_seq(alert.alert_id)
+
+        for alert in resolved_history:
+            if not isinstance(alert, Alert):
+                raise TypeError("resolved_history must contain Alert instances")
+            if alert.status != AlertStatus.RESOLVED:
+                raise AlertValidationError(
+                    f"Cannot restore {alert.status.value!r} alert into resolved history"
+                )
+            self._history.append(alert)
+            if alert.resolved_at is not None:
+                key = (alert.rule_id, alert.target_id)
+                prev = self._last_resolved_at.get(key)
+                if prev is None or alert.resolved_at > prev:
+                    self._last_resolved_at[key] = alert.resolved_at
+            _update_seq(alert.alert_id)
+
+        self._seq = max_seq
+
     def reset(self) -> None:
         """Clear all active alerts, history, cooldown timestamps, and counters."""
         self._active.clear()

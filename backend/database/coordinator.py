@@ -17,13 +17,20 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from datetime import datetime
 import logging
 from pathlib import Path
 from typing import Any, Literal
 
+from backend.alerts.lifecycle import AlertLifecycleManager
+from backend.alerts.models import Alert
+from backend.calculations.cost_analysis import BillingPeriodCostSummary
 from backend.calculations.energy_calculator import EnergyCalculator, EnergyCalculationResult
 from backend.calculations.power_calculator import PowerCalculationResult
+from backend.calculations.tariff import TariffConfig
 from backend.database.database import managed_connection, resolve_database_path
+from backend.database.repositories.alert_repository import SqliteAlertRepository
+from backend.database.repositories.cost_repository import SqliteCostRepository
 from backend.database.repositories.energy_repository import SqliteEnergyRepository
 from backend.database.repositories.measurement_repository import SqliteMeasurementRepository
 from backend.database.repositories.power_repository import SqlitePowerRepository
@@ -179,3 +186,193 @@ class PersistenceCoordinator:
             self._last_status = "failed"
             self._logger.error(msg)
             return {}
+
+    def persist_cost_summary(
+        self,
+        tariff: TariffConfig,
+        summary: BillingPeriodCostSummary,
+    ) -> str | None:
+        """Persist immutable tariff snapshot and linked cost summary atomically.
+
+        Returns the deterministic ``tariff_hash`` on success, or ``None`` on failure.
+        """
+        try:
+            with managed_connection(self._db_path, project_root=self._project_root) as conn:
+                c_repo = SqliteCostRepository(conn)
+                conn.execute("BEGIN;")
+                try:
+                    tariff_hash = c_repo.save_tariff_snapshot(tariff)
+                    c_repo.save_cost_summary(summary, tariff_hash)
+                    conn.execute("COMMIT;")
+                except Exception:
+                    conn.execute("ROLLBACK;")
+                    raise
+            self._last_error = None
+            self._last_status = "ok"
+            return tariff_hash
+        except Exception as exc:
+            msg = f"Cost persistence failed and rolled back: {exc}"
+            self._last_error = msg
+            self._last_status = "failed"
+            self._logger.error(msg)
+            return None
+
+    def persist_alert_transition(
+        self,
+        alert: Alert,
+        *,
+        event_type: str,
+        event_timestamp_utc: datetime | str,
+        actor: str | None = None,
+    ) -> bool:
+        """Upsert latest alert state and append one lifecycle event atomically."""
+        try:
+            with managed_connection(self._db_path, project_root=self._project_root) as conn:
+                a_repo = SqliteAlertRepository(conn)
+                conn.execute("BEGIN;")
+                try:
+                    a_repo.upsert_alert(alert)
+                    a_repo.append_alert_event(
+                        alert,
+                        event_type=event_type,
+                        event_timestamp_utc=event_timestamp_utc,
+                        actor=actor,
+                    )
+                    conn.execute("COMMIT;")
+                except Exception:
+                    conn.execute("ROLLBACK;")
+                    raise
+            self._last_error = None
+            self._last_status = "ok"
+            return True
+        except Exception as exc:
+            msg = f"Alert persistence failed and rolled back: {exc}"
+            self._last_error = msg
+            self._last_status = "failed"
+            self._logger.error(msg)
+            return False
+
+    def restore_alert_manager(
+        self,
+        manager: AlertLifecycleManager,
+        *,
+        history_limit: int = 200,
+    ) -> dict[str, int]:
+        """Restore active/acknowledged alerts and bounded resolved history on startup."""
+        try:
+            with managed_connection(self._db_path, project_root=self._project_root) as conn:
+                a_repo = SqliteAlertRepository(conn)
+                active = a_repo.get_active_alerts()
+                resolved_newest_first = a_repo.get_resolved_history(limit=history_limit)
+                resolved_oldest_first = tuple(reversed(resolved_newest_first))
+                manager.restore_state(
+                    active_alerts=active,
+                    resolved_history=resolved_oldest_first,
+                )
+            return {"active": len(active), "resolved": len(resolved_oldest_first)}
+        except Exception as exc:
+            msg = f"Alert restoration failed: {exc}"
+            self._last_error = msg
+            self._last_status = "failed"
+            self._logger.error(msg)
+            return {"active": 0, "resolved": 0}
+
+    def get_historical_measurements(
+        self,
+        *,
+        device_id: str | None = None,
+        limit: int = 300,
+    ) -> tuple[dict[str, Any], ...]:
+        """Return bounded historical measurements (newest first); empty tuple on error."""
+        try:
+            with managed_connection(self._db_path, project_root=self._project_root) as conn:
+                return SqliteMeasurementRepository(conn).get_recent_measurements(
+                    device_id=device_id,
+                    limit=limit,
+                )
+        except Exception as exc:
+            msg = f"Historical measurement query failed: {exc}"
+            self._last_error = msg
+            self._logger.error(msg)
+            return ()
+
+    def get_historical_power(
+        self,
+        *,
+        device_id: str | None = None,
+        limit: int = 300,
+    ) -> tuple[PowerCalculationResult, ...]:
+        """Return bounded historical power results (chronological tail); empty on error."""
+        try:
+            with managed_connection(self._db_path, project_root=self._project_root) as conn:
+                rows = SqlitePowerRepository(conn).get_power_results(device_id=device_id)
+                return rows[-limit:] if limit > 0 else ()
+        except Exception as exc:
+            msg = f"Historical power query failed: {exc}"
+            self._last_error = msg
+            self._logger.error(msg)
+            return ()
+
+    def get_historical_energy(
+        self,
+        *,
+        device_id: str | None = None,
+        integrated_only: bool = True,
+        limit: int = 1000,
+    ) -> tuple[EnergyCalculationResult, ...]:
+        """Return bounded historical energy records (chronological tail); empty on error."""
+        try:
+            with managed_connection(self._db_path, project_root=self._project_root) as conn:
+                rows = SqliteEnergyRepository(conn).get_energy_results(
+                    device_id=device_id,
+                    integrated_only=integrated_only,
+                )
+                return rows[-limit:] if limit > 0 else ()
+        except Exception as exc:
+            msg = f"Historical energy query failed: {exc}"
+            self._last_error = msg
+            self._logger.error(msg)
+            return ()
+
+    def get_historical_cost_summaries(
+        self,
+        *,
+        period_type: str | None = None,
+        limit: int = 100,
+    ) -> tuple[dict[str, Any], ...]:
+        """Return bounded historical cost summaries; empty on error."""
+        try:
+            with managed_connection(self._db_path, project_root=self._project_root) as conn:
+                rows = SqliteCostRepository(conn).get_cost_summaries(period_type=period_type)
+                return rows[-limit:] if limit > 0 else ()
+        except Exception as exc:
+            msg = f"Historical cost query failed: {exc}"
+            self._last_error = msg
+            self._logger.error(msg)
+            return ()
+
+    def get_historical_alerts(
+        self,
+        *,
+        limit: int = 200,
+    ) -> tuple[Alert, ...]:
+        """Return bounded persisted resolved alert history (newest first); empty on error."""
+        try:
+            with managed_connection(self._db_path, project_root=self._project_root) as conn:
+                return SqliteAlertRepository(conn).get_resolved_history(limit=limit)
+        except Exception as exc:
+            msg = f"Historical alert query failed: {exc}"
+            self._last_error = msg
+            self._logger.error(msg)
+            return ()
+
+    def get_historical_alert_events(self, alert_id: str) -> tuple[dict[str, Any], ...]:
+        """Return chronological lifecycle events for one alert; empty on error."""
+        try:
+            with managed_connection(self._db_path, project_root=self._project_root) as conn:
+                return SqliteAlertRepository(conn).get_alert_events(alert_id)
+        except Exception as exc:
+            msg = f"Historical alert event query failed: {exc}"
+            self._last_error = msg
+            self._logger.error(msg)
+            return ()
