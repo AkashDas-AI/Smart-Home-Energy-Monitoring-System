@@ -102,7 +102,7 @@ flowchart LR
 | ESP32 (`hardware` / `firmware_mock`) | MQTT Broker | MQTT over TCP (Wi-Fi) | JSON payload | Future hardware path |
 | MQTT Broker | Python Backend | MQTT Subscribe | JSON payload | Planned (later Phase 3) |
 | Python Backend | SQLite Database | Local SQL (`sqlite3`) | Relational rows | Planned (Phase 9) |
-| Dashboard Data Adapter & UI | `dashboard/` (`DashboardDataProvider`, `LocalSimulationDataProvider`, Streamlit + Plotly pages) | **Designed** (Phase 7 Task 1; broker-free local simulation default; not implemented yet) |
+| Dashboard Data Adapter & UI | `dashboard/` (`LocalSimulationDataProvider`, `state.py`, Streamlit + Plotly pages) | **Implemented** (Phase 7 Task 3; broker-free local simulation, `st.session_state`, monotonic sampling gate) |
 
 ---
 

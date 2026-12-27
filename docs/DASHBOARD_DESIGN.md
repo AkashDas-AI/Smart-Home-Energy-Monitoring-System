@@ -3,7 +3,7 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Stack:** Streamlit (`1.69.0`), Plotly (`6.9.0`), Pandas (`2.3.3`) — already installed in `.venv`
-- **Status:** Phase 7, Task 2 – Dashboard Foundation & Layout Implemented (`240/240` tests passing; Live Data Pending)
+- **Status:** Phase 7, Task 3 – Live Simulation Data Integration Implemented (`244/244` tests passing)
 
 ---
 

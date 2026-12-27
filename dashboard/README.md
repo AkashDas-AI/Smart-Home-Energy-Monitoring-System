@@ -2,12 +2,13 @@
 
 - **Author:** Akash Das
 - **Stack:** Streamlit (`1.69.0`), Plotly (`6.9.0`), Pandas (`2.3.3`)
-- **Status:** Phase 7 – Task 2 Foundation & Layout Implemented (No Live Data Yet)
+- **Status:** Phase 7 – Task 3 Live Simulation Data Integration Implemented (`244/244` tests passing; manual/gated sampling)
 
 ## Structure
 - `app.py` — Streamlit entry point using native `st.navigation([st.Page(...)])`.
 - `config.py` — Centralized `DashboardConfig` constants (`INR`/`₹`, precision `2`, history cap `300`, refresh default `2.0 s`).
-- `data_provider.py` — Minimal `DashboardDataProvider` protocol for future integration.
+- `data_provider.py` — `DashboardDataProvider` protocol and broker-free `LocalSimulationDataProvider` (reuses Phase 2–6 pipeline; no invented tariff).
+- `state.py` — Session-scoped `get_or_create_provider()` preserving state across Streamlit reruns.
 - `components/` — Reusable UI helpers (`kpi_cards.py`, `charts.py`, `tables.py`) with explicit empty/unavailable states.
 - `pages/` — Five page modules (`overview.py`, `appliances.py`, `energy_analytics.py`, `cost_analytics.py`, `system_info.py`).
 

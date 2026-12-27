@@ -321,6 +321,14 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Limitation:** `streamlit.testing.v1.AppTest` hung in the restricted sandbox environment and was replaced with deterministic non-blocking import/AST verification (logged as `DASH-001`). Live browser visual verification has **not** been performed yet.
 - **Result:** **PASS** (Foundation verified; live integration deferred to Task 3).
 
+### Report — Phase 7, Task 3: Live Simulation Dashboard Integration Tests (2026-12-27)
+- **Phase:** Phase 7 – Dashboard Integration (Task 3)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`; no `AppTest` per `DASH-001`, no live MQTT broker)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
+- **Actual Result:** **`244 passed in 3.39s`** (`4` new integration tests in `tests/unit/test_dashboard_integration.py` + `240` existing tests; `0` failed). Verified provider initialization, empty/no-tariff `None` KPIs, monotonic sampling gate, energy accumulation, stale detection (`> 3 × refresh_interval_s`), bounded `deque` history cap, explicit `TariffConfig` cost calculation, and invalid config rejection.
+- **Limitation:** Live browser visual verification has not been performed yet.
+- **Result:** **PASS** (Phase 7 not yet marked complete).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)

@@ -193,6 +193,10 @@ type(scope): descriptive commit message
 | `feat(dashboard): add reusable dashboard pages and components` | `dashboard/components/`, `dashboard/pages/` | Local only |
 | `test(dashboard): add dashboard foundation tests` | `tests/unit/test_dashboard_foundation.py` | Local only |
 | `docs(dashboard): document dashboard foundation` | `dashboard/README.md`, updated `docs/` files | Local only |
+| `feat(dashboard): implement local simulation data provider` | `dashboard/data_provider.py`, `dashboard/state.py` | Local only |
+| `feat(dashboard): connect simulation data to dashboard pages` | `dashboard/app.py`, `dashboard/pages/` | Local only |
+| `test(dashboard): cover live simulation integration` | `tests/unit/test_dashboard_integration.py` | Local only |
+| `docs(dashboard): document simulation data integration` | `dashboard/README.md`, updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 
