@@ -228,6 +228,9 @@ type(scope): descriptive commit message
 | `feat(dashboard): add alerts page and overview summary` | `dashboard/pages/alerts.py`, `dashboard/app.py`, `dashboard/pages/overview.py` | Local only |
 | `test(dashboard): cover alert integration and interactions` | `tests/unit/test_dashboard_alert_integration.py`, `test_dashboard_foundation.py`, `test_dashboard_validation.py` | Local only |
 | `docs(dashboard): document alert integration` | `dashboard/README.md`, updated `docs/` files | Local only |
+| `docs(phase8): finalize alert generation documentation and completion` | Phase 8 completion checkpoint across `dashboard/README.md` and `docs/` | Local only |
+
+**Phase 8 Verified Commit Hashes (pre-checkpoint):** `d357dcf` (Task 1); `494a4ec`, `fd43803`, `1afe2e8`, `dbc2ca3` (Task 2); `2ce8828`, `3672bde`, `f22b5ce` (Task 3); `1e222e5`, `fe4a085`, `daed909` (Task 4); `dd5f438`, `b685dbe`, `9c3c358`, `c89533f` (Task 5). Branch: `main` (local only; no remote configured).
 
 *Subsequent commits will be recorded here as development executes.*
 

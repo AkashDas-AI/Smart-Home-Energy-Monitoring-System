@@ -23,6 +23,9 @@
 | DASH-001 | Phase 7 | Dashboard Testing | `streamlit.testing.v1.AppTest.from_file()` hung in the restricted Windows sandbox environment during automated pytest run. | Low | Open | Replaced with deterministic non-blocking AST/import and helper unit tests; local browser verification completed by user (8/8 checks confirmed). |
 | DASH-002 | Phase 7 | Dashboard Refresh | Dashboard UI refresh is manual / on-demand; the `2.0 s` setting controls sampling eligibility only, not automatic browser rerun. | Info | Expected | Documented in `dashboard/README.md` and `DASHBOARD_DESIGN.md`; no auto-refresh dependency or blocking sleep loop added. |
 | DASH-003 | Phase 7 | Tariff & History Scope | No default electricity tariff is configured (`tariff=None`, cost shows `Unavailable`). Session history is bounded in memory (`deque(maxlen=300)` power / `1200` energy results). | Info | Expected | Durable historical persistence is deferred to Phase 9 (SQLite). |
+| ALERT-001 | Phase 8 | Alert Configuration | `DEFAULT_ALERT_RULES = ()`; no arbitrary electrical thresholds are active by default. | Info | Expected | Users supply explicit validated `AlertRule` instances; no unsafe hardcoded defaults. |
+| ALERT-002 | Phase 8 | Abnormal Usage Scope | `abnormal_usage` currently uses deterministic power threshold checks; rolling-baseline ratio and continuous-ON duration checks require additional rule fields not present in current `AlertRule`. | Info | Open | Documented limitation; keep rule schema stable until explicitly extended. |
+| ALERT-003 | Phase 8 | Alert State & Deduplication Lifetime | Alert state and history (`deque(maxlen=200)`) are strictly session-scoped/in-memory and lost on restart; `_seen_energy_keys` in `AlertDetectionEngine` grows for the engine instance lifetime. | Info | Expected | Persistent alert storage and bounded retention belong to Phase 9 (SQLite). |
 
 ---
 

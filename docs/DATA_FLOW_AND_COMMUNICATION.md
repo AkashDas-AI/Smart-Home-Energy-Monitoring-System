@@ -39,7 +39,7 @@ flowchart LR
 | Energy Calculation & Analysis | `backend/calculations/{energy_calculator,energy_processor,energy_analysis}.py` | **Implemented** (Phase 5; per-device energy, household aggregation & UTC summaries; MQTT schema unchanged) |
 | Cost Estimation & Tariffs | `backend/calculations/{tariff,cost_calculator,cost_analysis}.py` | **Implemented** (Phase 6 Tasks 2–4; `Decimal` arithmetic, `ROUND_HALF_UP`, UTC period summaries) |
 | Streamlit Dashboard & Analytics | `dashboard/` (`LocalSimulationDataProvider`, `state.py`, `analytics.py`, 5 Streamlit + Plotly pages) | **Implemented** (Phase 7 Completed; broker-free local simulation, manual/on-demand refresh, `st.session_state`, UTC grouping) |
-| Alert Generation System | `backend/alerts/` + `dashboard/pages/alerts.py` + `LocalSimulationDataProvider` | **Implemented** (Phase 8 Task 5; empty default rules, non-blocking evaluation, 6th **Alerts** page + Overview summary; SQLite deferred to Phase 9) |
+| Alert Generation System | `backend/alerts/` + `dashboard/pages/alerts.py` + `LocalSimulationDataProvider` | **Completed** (Phase 8; empty default rules, non-blocking evaluation, 6th **Alerts** page + Overview summary; SQLite deferred to Phase 9) |
 | SQLite Persistence | `backend/database/` | **Planned** (Phase 9) |
 
 ---

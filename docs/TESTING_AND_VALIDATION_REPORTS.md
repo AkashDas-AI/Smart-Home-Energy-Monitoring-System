@@ -396,7 +396,15 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
 - **Actual Result:** **`310 passed in 3.63s`** (`5` new integration tests in `tests/unit/test_dashboard_alert_integration.py` + updated 6-page count checks + `305` existing tests; `0` failed). Verified empty default rules, shared rule wiring to engine & lifecycle manager, rerun deduplication, acknowledgement persistence during continued violation, isolated provider alert state, error isolation when alert evaluation raises, session-state preservation, and empty history row formatting.
 - **Manual Browser Verification:** **Not performed** in sandbox (checklist provided for local run).
-- **Result:** **PASS** (Task 6 not started).
+- **Result:** **PASS**
+
+### Report — Phase 8, Task 6: Final Phase 8 Checkpoint (2026-12-27)
+- **Phase:** **Phase 8 – Alert Generation Completed** (Tasks 1–6)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
+- **Actual Result:** **`310 passed in 2.52s`** (`0` failed; matches Task 5 baseline of `310 passed in 3.63s`). Covers all Phase 1–8 tests including alert models/config (`test_alert_models.py`), detection engine (`test_alert_detection.py`), lifecycle manager (`test_alert_lifecycle.py`), and dashboard alert integration (`test_dashboard_alert_integration.py`).
+- **Manual Browser Verification:** **Not performed** by Antigravity inside the restricted Windows sandbox (`DASH-001`); remains user's local responsibility.
+- **Retained Limitations:** `ALERT-001`, `ALERT-002`, `ALERT-003`, `DASH-001`, `DASH-002`, `DASH-003`, `SIM-001`, `FW-001`, `FW-002`, `MQTT-001`, `ENG-001`, `COST-001`, `COST-002`, `ENV-001`, `ENV-002`.
+- **Result:** **PASS** — **Phase 8 – Alert Generation** officially completed; ready for **Phase 9 – Data Logging**.
 
 ---
 

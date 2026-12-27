@@ -3,7 +3,7 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Stack:** Python `3.11.0`, Streamlit `1.69.0`, Plotly `6.9.0`, Pandas `2.3.3`
-- **Status:** **Phase 8 – Task 5 Dashboard Alert Integration Completed** (`310/310` tests passing; 6 pages; empty default alert rules)
+- **Status:** **Phase 8 – Alert Generation Completed** (`310/310` tests passing; 6 pages; empty default alert rules; SQLite deferred to Phase 9)
 
 ## Purpose & Features
 Interactive Streamlit web dashboard for monitoring household electrical parameters, accumulated energy consumption (kWh), and optional tariff-based cost estimates derived from the existing Phase 2–6 simulation and calculation pipeline. Does **not** duplicate sensor, power, energy, or cost formulas, and never fabricates missing measurements or electricity tariff rates.
