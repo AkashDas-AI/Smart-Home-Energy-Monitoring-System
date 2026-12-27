@@ -3,7 +3,7 @@
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
 - **Roadmap Structure:** Official 10 Phases
-- **Current Status:** Phase 8 – Alert Generation **Completed** (Ready for **Phase 9 – Data Logging**)
+- **Current Status:** Phase 9 – Data Logging (In Progress — Task 1 Requirements & Architecture Designed)
 
 > This document tracks the official 10-phase development roadmap in its exact sequence. No phase is marked completed until executed and validated.
 
@@ -21,7 +21,7 @@
 | **Phase 6** | Cost Estimation | Calculate estimated electricity expenses | **Completed** (2026-12-27) | `235/235` tests passing + `EXPORTS_OK 40` |
 | **Phase 7** | Dashboard Integration | Display live readings and historical graphs (Streamlit + Plotly) | **Completed** (2026-12-27) | `258/258` recorded tests + user-reported local browser verification (8/8 checks) |
 | **Phase 8** | Alert Generation | Detect unusually high consumption | **Completed** (2026-12-27) | `310/310` tests passing (models, config, detection, lifecycle, 6-page dashboard integration) |
-| **Phase 9** | Data Logging | Store historical measurements and reports (SQLite) | Pending | Persistence, historical queries & reports verified |
+| **Phase 9** | Data Logging | Store historical measurements and reports (SQLite) | In Progress (Task 1 design complete) | Persistence, historical queries & reports verified |
 | **Phase 10** | GitHub Upload | Document and publish the completed project | Pending | Final README, docs review & GitHub publication complete |
 
 ---

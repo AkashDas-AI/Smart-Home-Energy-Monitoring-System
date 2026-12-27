@@ -1,119 +1,250 @@
-# Database Design (SQLite)
+# Database Design & Data Logging Architecture (SQLite)
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Database Engine:** SQLite 3
-- **Status:** Schema Design Baseline (Database Not Yet Created)
+- **Phase:** Phase 9 – Data Logging (Task 1 – Requirements and Architecture)
+- **Database Engine:** SQLite 3 (Python built-in `sqlite3`)
+- **Status:** **Planned, Not Implemented** (`backend/database/` contains `.gitkeep` only; no database file, schema, or repository code exists yet)
 
 ---
 
-## 1. Design Objectives
+## 1. Objectives & SQLite Rationale
 
-- Lightweight, zero-server, portable local persistence.
-- Strict separation/filtering between `simulation`, `firmware_mock`, and `hardware` records using an indexed `source` column.
-- Fast time-range queries for dashboard historical charts.
-- Reliable storage of alerts, daily/hourly rollups, devices, and tariff configurations.
+Phase 9 introduces durable local persistence for the existing virtual-first monitoring system so readings, derived electrical calculations, cost snapshots, and alert lifecycles survive restarts and enable true multi-day/monthly analytics.
+
+**Why SQLite 3?**
+- Zero-server, built into Python standard library (zero new dependencies).
+- Single portable local file suitable for a student/portfolio IoT system and future Raspberry Pi / edge deployment.
+- ACID transactions, foreign-key enforcement (`PRAGMA foreign_keys = ON`), WAL mode (`PRAGMA journal_mode = WAL`) for safe concurrent reads/writes.
+- No cloud database or hosted credentials required.
 
 ---
 
-## 2. Entity-Relationship Diagram
+## 2. Proposed Module Layout (`backend/database/` — Planned, Not Implemented)
 
-```mermaid
-erDiagram
-    DEVICES ||--o{ TELEMETRY_READINGS : emits
-    DEVICES ||--o{ ENERGY_AGGREGATES : summarizes
-    DEVICES ||--o{ ALERTS : triggers
-    TARIFF_CONFIGS {
-        int id PK
-        string name
-        string model_type
-        float flat_rate
-        string slab_json
-        string currency
-        int is_active
-        string updated_at
-    }
-    DEVICES {
-        string device_id PK
-        string source
-        string label
-        string location
-        string status
-        string last_seen_at
-    }
-    TELEMETRY_READINGS {
-        int id PK
-        string timestamp
-        string device_id FK
-        string source
-        float voltage_v
-        float current_a
-        float active_power_w
-        float apparent_power_va
-        float power_factor
-        float frequency_hz
-        float delta_kwh
-        float cumulative_kwh
-        float estimated_cost
-    }
-    ENERGY_AGGREGATES {
-        int id PK
-        string period_type
-        string period_start
-        string device_id FK
-        string source
-        float total_kwh
-        float avg_power_w
-        float peak_power_w
-        float estimated_cost
-    }
-    ALERTS {
-        int id PK
-        string timestamp
-        string device_id FK
-        string source
-        string alert_type
-        string severity
-        float measured_value
-        float threshold_value
-        string message
-        int acknowledged
-    }
+Reuses the existing `backend/database/` directory (instead of introducing a second `backend/storage/` package):
+
+```text
+backend/database/
+├── __init__.py
+├── database.py                        # Connection factory, WAL/FK pragmas, transaction helper
+├── schema.py                          # Versioned DDL & schema_migrations table
+└── repositories/
+    ├── measurement_repository.py      # Raw validated sensor measurements
+    ├── power_repository.py            # Phase 4 PowerCalculationResult records
+    ├── energy_repository.py           # Phase 5 EnergyCalculationResult & period rollups
+    ├── cost_repository.py             # Phase 6 immutable tariff snapshots & cost summaries
+    └── alert_repository.py            # Phase 8 Alert instances & lifecycle history
 ```
 
 ---
 
-## 3. Planned Tables
+## 3. Logical Entities & Relationship Design (Planned)
 
-### 3.1 `devices`
-Tracks registered edge nodes (virtual simulators and physical ESP32 units), their source type (`simulation` / `firmware_mock` / `hardware`), connection status, and last-seen timestamp.
+```mermaid
+erDiagram
+    DEVICES ||--o{ SENSOR_MEASUREMENTS : emits
+    DEVICES ||--o{ POWER_RECORDS : calculates
+    DEVICES ||--o{ ENERGY_RECORDS : integrates
+    DEVICES ||--o{ ALERTS : triggers
+    TARIFF_SNAPSHOTS ||--o{ COST_SUMMARIES : prices
 
-### 3.2 `telemetry_readings`
-Primary time-series table storing every validated electrical reading along with calculated `delta_kwh`, `cumulative_kwh`, and `estimated_cost`.
+    SCHEMA_MIGRATIONS {
+        int version PK
+        string applied_at_utc
+        string description
+    }
+    DEVICES {
+        string device_id PK
+        string source
+        string appliance_status
+        string last_seen_at_utc
+    }
+    SENSOR_MEASUREMENTS {
+        int id PK
+        string device_id FK
+        string timestamp_utc
+        string source
+        float voltage_v
+        float current_a
+        float active_power_w
+        float energy_kwh
+        float power_factor
+        float frequency_hz
+        string appliance_status
+        string validation_status
+    }
+    POWER_RECORDS {
+        int id PK
+        string device_id FK
+        string timestamp_utc
+        string source
+        float voltage_v
+        float current_a
+        float reported_active_power_w
+        float active_power_w
+        float apparent_power_va
+        float reactive_power_var
+        float power_factor
+        float frequency_hz
+        float power_difference_w
+        string status
+        string warnings_json
+    }
+    ENERGY_RECORDS {
+        int id PK
+        string device_id FK
+        string timestamp_utc
+        string source
+        float active_power_w
+        float previous_active_power_w
+        float elapsed_seconds
+        float delta_energy_kwh
+        float accumulated_energy_kwh
+        string status
+        string warnings_json
+    }
+    TARIFF_SNAPSHOTS {
+        string tariff_hash PK
+        string name
+        string rate_per_kwh_text
+        string currency
+        string currency_symbol
+        int display_precision
+        string fixed_charge_text
+        string fixed_charge_period
+        string effective_from_utc
+        string effective_until_utc
+        string created_at_utc
+    }
+    COST_SUMMARIES {
+        int id PK
+        string period_type
+        string period_start_utc
+        string period_end_utc
+        string tariff_hash FK
+        string total_energy_kwh_text
+        string total_energy_cost_text
+        string fixed_charge_text
+        string estimated_total_cost_text
+        string currency
+        int included_interval_count
+        int skipped_interval_count
+        string generated_at_utc
+    }
+    ALERTS {
+        string alert_id PK
+        string rule_id
+        string category
+        string severity
+        string status
+        string target_id
+        string source
+        string unit
+        float measured_value
+        float threshold
+        float min_value
+        float max_value
+        float peak_value
+        int occurrence_count
+        string title
+        string description
+        string first_detected_at_utc
+        string last_seen_at_utc
+        string acknowledged_at_utc
+        string acknowledged_by
+        string resolved_at_utc
+    }
+```
 
-### 3.3 `energy_aggregates`
-Stores rolled-up summaries (`hourly`, `daily`, `monthly`) to keep historical dashboard queries fast as `telemetry_readings` grows.
-
-### 3.4 `alerts`
-Stores every alert generated by the Alert Generation System, including rule type, severity, measured vs. threshold value, descriptive message, and acknowledgement status.
-
-### 3.5 `tariff_configs`
-Stores electricity pricing configuration (flat rate or JSON slab definition, currency, active flag).
+### Key Logging Scope Decisions
+- **Sensor Measurements:** Persists the validated 10-field schema with `source` (`simulation` / `firmware_mock` / `hardware`).
+- **Power Records:** Stores derived `PowerCalculationResult` separately so MQTT payloads stay untouched.
+- **Energy Records:** Stores `EnergyCalculationResult` with exact `status` (`"initialized"` / `"integrated"` / `"skipped"`). Queries summing consumption **must** filter `WHERE status = 'integrated'`.
+- **Tariff Snapshots & Cost Summaries:** Monetary/tariff `Decimal` values are stored as exact decimal **TEXT** strings (never binary `REAL` floats!) to preserve rounding integrity. Linking `COST_SUMMARIES` to an immutable `TARIFF_SNAPSHOTS` row ensures historical estimates **never silently change** when active tariffs are edited later.
+- **Alerts:** Upserts by `alert_id` (reflecting current `ACTIVE`, `ACKNOWLEDGED`, or `RESOLVED` state) so repeated dashboard snapshots never create duplicate rows.
 
 ---
 
-## 4. Planned Indexes
+## 4. Integration Boundary & Write Flow (Planned)
 
-- `idx_telemetry_source_ts` on `telemetry_readings(source, timestamp)` — fast filtering by simulation vs. hardware over time.
-- `idx_telemetry_device_ts` on `telemetry_readings(device_id, timestamp)` — per-device charts.
-- `idx_aggregates_lookup` on `energy_aggregates(source, period_type, period_start)` — historical summaries.
-- `idx_alerts_source_ts` on `alerts(source, timestamp, acknowledged)` — alert feed and unread filtering.
+```text
+VirtualHomeSimulator
+  → VirtualSimulatorProvider
+  → DataCollectionManager
+  → PowerCalculationSink
+      ├── [original readings] → MqttMeasurementSink (unchanged)
+      └── [validated readings + PowerBatchResult + EnergyBatchResult]
+            → AlertDetectionEngine → AlertLifecycleManager
+            → PersistenceCoordinator (planned: synchronous transactional write)
+                  → backend/database/repositories/*
+                  → SQLite (.db file in data/)
+  → DashboardDataProvider (reads live session state + historical queries from repositories)
+```
+
+- **Synchronous First:** Simple transactional SQLite writes per cycle are sufficient for 2-second sampling and avoid premature background-thread complexity.
+- **Zero UI Writes:** Streamlit pages never execute SQL directly.
+- **Fault Isolation:** Failed DB writes log an error, roll back the transaction, surface a status warning, and **never** stop live simulation, calculations, or alert evaluation.
 
 ---
 
-## 5. Concurrency & Maintenance Strategy (Phase V)
+## 5. Duplicate Prevention, Timestamps & Transactions
 
-- Enable `PRAGMA journal_mode=WAL;` for concurrent reads (dashboard) and writes (MQTT subscriber).
-- Enable `PRAGMA foreign_keys=ON;` for referential integrity.
-- Use parameterized SQL statements for all inserts and queries.
-- Define a configurable raw-telemetry retention window (e.g., archive/prune raw readings older than N days while keeping `energy_aggregates`).
+| Entity | Deterministic Uniqueness Key | Handling |
+| :--- | :--- | :--- |
+| `devices` | `(device_id)` | Upsert `last_seen_at_utc` |
+| `sensor_measurements` | `(device_id, timestamp_utc, source)` | `INSERT OR IGNORE` |
+| `power_records` | `(device_id, timestamp_utc, source)` | `INSERT OR IGNORE` |
+| `energy_records` | `(device_id, timestamp_utc, source)` | `INSERT OR IGNORE` |
+| `tariff_snapshots` | `(tariff_hash)` | `INSERT OR IGNORE` |
+| `cost_summaries` | `(period_type, period_start_utc, period_end_utc, tariff_hash)` | Upsert summary |
+| `alerts` | `(alert_id)` | Upsert lifecycle state |
+
+- **Timestamps:** Canonical UTC ISO 8601 strings ending in `Z` (`YYYY-MM-DDTHH:MM:SS.ffffffZ` or `Z` normalized to UTC) for lexical ordering and timezone safety.
+- **Atomic Transactions:** One logical collection cycle writes measurements, power, energy, and updated alerts within a single `with conn:` transaction.
+- **Foreign Keys:** `PRAGMA foreign_keys = ON` enforced on every connection.
+
+---
+
+## 6. Restart Recovery & Resolving Phase 8 In-Memory Limitations
+
+| Current Limitation | How Phase 9 Will Address It (Planned) |
+| :--- | :--- |
+| `EnergyCalculator` resets on restart (`SIM-001`) | Seed per-device last timestamp, power, and `accumulated_kwh` from latest `energy_records` row on startup |
+| Alert state/history lost on restart (`ALERT-003`) | Reload `status IN ('active', 'acknowledged')` rows into `AlertLifecycleManager` and serve history from `alerts` table |
+| `_seen_energy_keys` grows unboundedly in memory (`ALERT-003`) | Back duplicate protection with SQLite `UNIQUE(device_id, timestamp_utc, source)` constraint |
+| Partial session-only monthly/daily analytics (`DASH-003`) | Query full UTC ranges directly from `energy_records` and `cost_summaries` |
+| Manual dashboard refresh (`DASH-002`) | Independent of persistence; historical views remain valid whenever sampled |
+
+---
+
+## 7. Retention, Security & Privacy
+
+- **Growth Estimate (Illustrative):** 4 devices × 1 sample / 2 s = `~172,800` measurement rows/day (~15–30 MB/day with indexes). Configurable retention windows will be added later (e.g., keep raw rows for N days, retain rollups/alerts longer). **No automatic cleanup** in Task 1.
+- **Git Exclusion Verified:** `.gitignore` already excludes `*.db`, `*.db-shm`, `*.db-wal`, `*.sqlite`, `*.sqlite3`, `*.log`, and `data/*` (preserving `.gitkeep`).
+- **Path Safety & Privacy:** Default runtime DB path (e.g., `data/energy_monitoring.db`) configured via `.env` / environment variable; never committed to Git; parameterized SQL only (prevents SQL injection); no secrets or full PII logged.
+- **Backup:** Copy the SQLite file safely via SQLite's backup API (or while stopped / after WAL checkpoint).
+
+---
+
+## 8. Planned Testing Strategy (Temporary Test DBs Only)
+
+Future Phase 9 tests must use `tmp_path` SQLite files (never the user's real DB) covering:
+1. Database initialization, WAL/FK pragmas, and schema migration versioning.
+2. CRUD round-trips for all 5 repositories.
+3. Transaction rollback on simulated failure.
+4. Duplicate prevention across repeated writes (including UTC normalization).
+5. `Decimal` exactness via `TEXT` storage for tariffs and cost summaries.
+6. Foreign-key enforcement.
+7. Restart recovery (energy totals, active alerts, resolved history).
+8. Exclusion of `initialized` and `skipped` energy records from consumption sums.
+9. Historical UTC queries across day/month boundaries.
+10. Full Phase 1–8 regression compatibility (`310+` tests).
+
+---
+
+## 9. Unresolved Architectural Decisions (For Review Before Task 2)
+
+1. Confirm default database filename and environment variable (e.g., `SQLITE_DB_PATH=data/energy_monitoring.db`).
+2. Confirm whether `devices` rows are auto-registered on first sight (recommended) or explicitly seeded.
+3. Confirm whether Task 2 implements core `database.py` + `schema.py` first before individual repositories in Task 3.

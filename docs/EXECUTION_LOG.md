@@ -497,6 +497,15 @@
 - **Manual Browser Verification:** Not performed in sandbox (`DASH-001`); remains user's local responsibility.
 - **Next Step:** Await explicit user instruction to begin **Phase 9 – Data Logging**.
 
+### 2026-12-27 — Phase 9, Task 1: Data Logging Requirements & Architecture
+- **Phase:** Phase 9 – Data Logging
+- **Actions Performed:**
+  - Inspected `backend/database/` (`.gitkeep` only), `.gitignore`, and Phase 1–8 models (`PowerCalculationResult`, `EnergyCalculationResult`, `TariffConfig`, `Alert`).
+  - Rewrote `docs/DATABASE_DESIGN.md` as the authoritative Phase 9 SQLite architecture document (all persistence marked **planned, not implemented**).
+  - Updated `INDEX.md`, `DEVELOPMENT_ROADMAP.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Code / Database Changes:** None (architecture & documentation only).
+- **Next Step:** Await user review and answers to open decisions before starting Phase 9, Task 2.
+
 ---
 
 ## Entry Template (For Future Phases)

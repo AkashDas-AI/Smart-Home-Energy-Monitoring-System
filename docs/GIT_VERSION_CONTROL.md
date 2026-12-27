@@ -230,7 +230,12 @@ type(scope): descriptive commit message
 | `docs(dashboard): document alert integration` | `dashboard/README.md`, updated `docs/` files | Local only |
 | `docs(phase8): finalize alert generation documentation and completion` | Phase 8 completion checkpoint across `dashboard/README.md` and `docs/` | Local only |
 
-**Phase 8 Verified Commit Hashes (pre-checkpoint):** `d357dcf` (Task 1); `494a4ec`, `fd43803`, `1afe2e8`, `dbc2ca3` (Task 2); `2ce8828`, `3672bde`, `f22b5ce` (Task 3); `1e222e5`, `fe4a085`, `daed909` (Task 4); `dd5f438`, `b685dbe`, `9c3c358`, `c89533f` (Task 5). Branch: `main` (local only; no remote configured).
+**Phase 8 Verified Commit Hashes (pre-checkpoint):** `d357dcf` (Task 1); `494a4ec`, `fd43803`, `1afe2e8`, `dbc2ca3` (Task 2); `2ce8828`, `3672bde`, `f22b5ce` (Task 3); `1e222e5`, `fe4a085`, `daed909` (Task 4); `dd5f438`, `b685dbe`, `9c3c358`, `c89533f` (Task 5); `783445c` (Task 6 final checkpoint). Branch: `main` (local only; no remote configured).
+
+### Phase 9 – Data Logging (2026-12-27)
+| Commit Message | Scope / Files | Push Status |
+| :--- | :--- | :--- |
+| `docs(storage): define data logging and persistence architecture` | `docs/DATABASE_DESIGN.md` and supporting `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

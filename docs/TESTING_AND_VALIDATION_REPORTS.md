@@ -406,6 +406,12 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Retained Limitations:** `ALERT-001`, `ALERT-002`, `ALERT-003`, `DASH-001`, `DASH-002`, `DASH-003`, `SIM-001`, `FW-001`, `FW-002`, `MQTT-001`, `ENG-001`, `COST-001`, `COST-002`, `ENV-001`, `ENV-002`.
 - **Result:** **PASS** — **Phase 8 – Alert Generation** officially completed; ready for **Phase 9 – Data Logging**.
 
+### Report — Phase 9, Task 1: Data Logging Requirements & Architecture Review (2026-12-27)
+- **Phase:** Phase 9 – Data Logging (Task 1)
+- **Test Environment:** Documentation / Design Review Only (no SQLite code, schema, or tests created)
+- **Checks Performed:** Inspected `backend/database/` (`.gitkeep` only), `.gitignore` (`*.db`, `*.sqlite*`, `data/*` already excluded), and actual Phase 1–8 models. Authored complete Phase 9 architecture in `DATABASE_DESIGN.md` covering SQLite rationale, ER diagram, repository layout, duplicate prevention, decimal-as-TEXT tariff snapshots, synchronous atomic writes, restart recovery, retention, security, and temporary-DB testing plan.
+- **Result:** **PASS** (Design complete; implementation deferred to Phase 9 Task 2).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)
