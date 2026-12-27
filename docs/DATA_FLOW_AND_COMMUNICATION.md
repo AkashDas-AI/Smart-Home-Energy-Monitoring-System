@@ -37,7 +37,7 @@ flowchart LR
 | MQTT Subscriber & Receiver | `backend/mqtt/subscriber.py` (`MqttSubscriber`, `SubscriberConfig`, `MeasurementReceiver`, `ReceiverStats`) | **Implemented** (Phase 3 Task 5; verified with mocked tests + live local Mosquitto E2E) |
 | Power Calculation Module | `backend/calculations/{power_calculator,processor,analysis}.py` (`calculate_power`, `PowerCalculationProcessor`, `PowerCalculationSink`, `analyze_power`) | **Implemented** (Phase 4; exposes derived results separately without altering MQTT payload) |
 | Energy Calculation & Analysis | `backend/calculations/{energy_calculator,energy_processor,energy_analysis}.py` | **Implemented** (Phase 5; per-device energy, household aggregation & UTC summaries; MQTT schema unchanged) |
-| Cost Estimation & Tariffs | `backend/calculations/{tariff,cost_calculator}.py` | **Implemented** (Phase 6 Tasks 2–3; `Decimal` arithmetic & `ROUND_HALF_UP` display; period analysis pending) |
+| Cost Estimation & Tariffs | `backend/calculations/{tariff,cost_calculator,cost_analysis}.py` | **Implemented** (Phase 6 Tasks 2–4; `Decimal` arithmetic, `ROUND_HALF_UP`, UTC period summaries) |
 | SQLite Persistence & Dashboard | `backend/database/`, `dashboard/` | **Planned** (Phases 7 & 9) |
 
 ---

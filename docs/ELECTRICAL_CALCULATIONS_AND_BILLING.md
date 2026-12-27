@@ -188,7 +188,7 @@ In `python_simulation/sensors/virtual_sensor.py` (`VirtualEnergySensor._update_e
 
 ---
 
-## 8. Phase 6 — Cost Estimation (`tariff.py` & `cost_calculator.py` Implemented; Analysis Pending)
+## 8. Phase 6 — Cost Estimation (`tariff.py`, `cost_calculator.py` & `cost_analysis.py` Implemented)
 
 ### 8.1 Functional & Non-Functional Requirements
 - Estimate electricity expenses from Phase 5 energy outputs (`kWh`) — **never** maintaining a second energy accumulator and **never** confusing cumulative lifetime energy with interval energy.
@@ -225,8 +225,9 @@ In `python_simulation/sensors/virtual_sensor.py` (`VirtualEnergySensor._update_e
 backend/calculations/
 ├── tariff.py           # [Implemented] TariffConfig (Decimal, frozen), TariffError, is_effective_at(), from_mapping()
 ├── cost_calculator.py  # [Implemented] CostCalculationError, ApplianceCostResult, HouseholdCostSummary, calculate_appliance_cost(), calculate_household_cost()
-└── cost_analysis.py    # [Planned] BillingPeriodCostSummary, calculate_period_cost()
+└── cost_analysis.py    # [Implemented] BillingPeriodCostSummary, daily_bounds_utc(), month_bounds_utc(), calculate_period_cost(), calculate_daily_cost(), calculate_monthly_cost()
 ```
+- `cost_analysis.py` evaluates UTC half-open periods `[period_start, period_end)`, sums **only** `status == "integrated"` `delta_energy_kwh`, deduplicates `(device_id, timestamp)` integrated entries, rejects mixed-tariff periods where `tariff` does not cover the full window, applies fixed charges (`"billing_period"` once; `"daily"` × `ceil(duration_days)`), and emits incomplete-coverage warnings without fabricating missing history.
 - `TariffConfig` uses `decimal.Decimal` for `rate_per_kwh` and `fixed_charge`, defaults to `INR` (`₹`) with `display_precision = 2` and `fixed_charge_period = "billing_period"`, normalizes timezone-aware `effective_from` / `effective_until` to UTC, and evaluates validity using the half-open interval `[effective_from, effective_until)` (`effective_from` inclusive, `effective_until` exclusive).
 - `TariffConfig.from_mapping()` constructs from an explicit mapping without implicitly reading `.env`.
 - `calculate_appliance_cost()` / `calculate_household_cost()` consume Phase 5 `ApplianceEnergySummary`, `EnergyCalculationResult`, or `HouseholdEnergySummary`, keep full `Decimal` precision internally, round only `display_*` fields via `ROUND_HALF_UP`, reject duplicate `device_id`s, apply fixed charges once at household level (`"billing_period"` or `"daily" * billing_days`), and verify `tariff.is_effective_at()`.

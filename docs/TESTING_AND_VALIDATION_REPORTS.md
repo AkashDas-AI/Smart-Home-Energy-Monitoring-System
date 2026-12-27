@@ -281,6 +281,14 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Covered:** Single/multi-appliance (`1.5×8 + 2.0×8 = ₹28.00 + ₹50.00 fixed = ₹78.00`), daily fixed charge, empty household, zero energy/rate, duplicate device rejection, negative/`NaN`/`Inf`/invalid tariff rejection, tariff validity boundaries, `ROUND_HALF_UP` display precision, immutability, and `initialized`/`skipped` handling.
 - **Result:** **PASS** (Billing-period analysis deferred to Task 4; Phase 6 not complete).
 
+### Report — Phase 6, Task 4: Billing Period & Cost Analysis Tests (2026-12-27)
+- **Phase:** Phase 6 – Cost Estimation (Task 4)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
+- **Actual Result:** **`228 passed in 0.55s`** (`7` new test cases in `tests/unit/test_cost_analysis.py` + `221` existing tests; `0` failed). Verified `COST_ANALYSIS_EXPORTS_OK`.
+- **Covered:** Daily multi-appliance cost, month bounds (`28`, `29` leap, `30`, `31` Dec→Jan), daily/billing-period fixed charges, empty/incomplete warnings, duplicate & skipped handling, closing-timestamp boundary attribution, mixed-tariff rejection, and frozen immutability.
+- **Result:** **PASS** (Phase 6 not yet marked complete).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)

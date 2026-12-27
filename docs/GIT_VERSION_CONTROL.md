@@ -176,6 +176,9 @@ type(scope): descriptive commit message
 | `feat(cost): implement electricity cost calculation engine` | `backend/calculations/cost_calculator.py`, `backend/calculations/__init__.py` | Local only |
 | `test(cost): add electricity cost calculation tests` | `tests/unit/test_cost_calculator.py` | Local only |
 | `docs(cost): document cost calculation engine` | Updated `docs/` files | Local only |
+| `feat(cost): implement billing period cost analysis` | `backend/calculations/cost_analysis.py`, `backend/calculations/__init__.py` | Local only |
+| `test(cost): add billing period and cost analysis tests` | `tests/unit/test_cost_analysis.py` | Local only |
+| `docs(cost): document billing period cost analysis` | Updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 
