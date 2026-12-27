@@ -154,6 +154,9 @@ type(scope): descriptive commit message
 | `feat(energy): implement per-device energy calculation engine` | `backend/calculations/energy_calculator.py`, `backend/calculations/__init__.py` | Local only |
 | `test(energy): add energy calculation unit tests` | `tests/unit/test_energy_calculator.py` | Local only |
 | `docs(energy): document energy calculation implementation` | Updated `docs/` files | Local only |
+| `feat(energy): integrate energy calculation with data collection` | `backend/calculations/energy_processor.py`, `backend/calculations/__init__.py` | Local only |
+| `test(energy): add energy calculation integration tests` | `tests/unit/test_energy_calculation_integration.py` | Local only |
+| `docs(energy): document energy collection integration` | Updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

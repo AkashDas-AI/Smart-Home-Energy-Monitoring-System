@@ -222,6 +222,13 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Actual Result:** **`177 passed in 0.42s`** (`15` new tests in `tests/unit/test_energy_calculator.py` + `162` existing tests; `0` failed). Verified first measurement init, constant `1000 W × 1 hr = 1.0 kWh`, variable trapezoidal (`1000→2000 W / 0.5 hr = 0.75 kWh`), zero power, multi-device isolation, snapshot immutability, reset, duplicate/out-of-order skipping, excessive gap baseline advance & resume, and invalid input/gap rejection.
 - **Result:** **PASS** (Phase 5 not yet marked complete).
 
+### Report — Phase 5, Task 3: Energy Calculation Integration Tests (2026-12-27)
+- **Phase:** Phase 5 – Energy Consumption Calculation (Task 3)
+- **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`)
+- **Command Run:** `.\.venv\Scripts\python.exe -m pytest -q`
+- **Actual Result:** **`180 passed in 0.44s`** (`3` new integration test functions in `tests/unit/test_energy_calculation_integration.py` + `177` existing tests; `0` failed). Verified batch processing, order preservation, snapshot isolation, empty batch, skipped & partial error handling, full `DataCollectionManager` → `PowerCalculationSink` → `EnergyCalculationProcessor` pipeline, and 10-field MQTT serialization compatibility.
+- **Result:** **PASS** (Phase 5 not yet marked complete).
+
 ---
 
 ## 3. Test Report Template (For Future Phases)

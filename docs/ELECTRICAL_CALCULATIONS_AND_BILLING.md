@@ -158,13 +158,17 @@ In `python_simulation/sensors/virtual_sensor.py` (`VirtualEnergySensor._update_e
 - Invalid inputs (`NaN`, `Inf`, negative power, empty `device_id`, invalid timestamp/source): raise `ValueError` without corrupting accumulated state.
 - **Persistence Limitation:** Phase 5 maintains per-device state in memory; durable persistence is deferred to **Phase 9 – Data Logging** (SQLite).
 
-### 7.5 Implemented Module & Public API (Task 2)
-- Implemented in `backend/calculations/energy_calculator.py` (exported via `backend/calculations/__init__.py`):
+### 7.5 Implemented Modules & Public API (Tasks 2–3)
+- `backend/calculations/energy_calculator.py`:
   - `EnergyCalculationError(ValueError)`
   - `EnergyCalculationResult` (frozen dataclass with `status: "initialized" | "integrated" | "skipped"`)
   - `EnergyCalculator(max_integration_gap_s=60.0)` with `process(measurement)`, `get_energy(device_id)`, `energy_snapshot()`, and `reset(device_id=None)`.
+- `backend/calculations/energy_processor.py`:
+  - `EnergyBatchResult` (`results`, `skipped_count`, `errors`, `processed_count`, `status: "ok" | "partial" | "failed"`)
+  - `EnergyCalculationProcessor(calculator, result_callback)` with `process_one()`, `process_batch()`, `handle_power_batch(power_batch)`, and `energy_snapshot()`.
+  - Connects cleanly via `PowerCalculationSink(..., result_callback=energy_processor.handle_power_batch)` with **zero changes** to `PowerCalculationSink`, `DataCollectionManager`, or the 10-field MQTT schema.
 - Maintains independent in-memory state per device; **does not** read or double-count `VirtualEnergySensor`'s `energy_kwh` field.
-- Pipeline integration (Task 3) and household aggregation (Task 4) are deferred to subsequent Phase 5 tasks. Existing 10-field MQTT schema remains unchanged.
+- Household aggregation (Task 4) is deferred to the next Phase 5 task.
 
 ### 7.6 Planned Unit Test Cases (Phase 5, Task 2)
 - First measurement initialization (`delta = 0.0, status = "initialized"`).

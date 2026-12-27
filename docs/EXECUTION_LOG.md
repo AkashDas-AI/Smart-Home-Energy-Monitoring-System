@@ -279,6 +279,15 @@
   - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
 - **Next Step:** Await review before proceeding to Phase 5, Task 3.
 
+### 2026-12-27 — Phase 5, Task 3: Integrate Energy Calculation with Data Collection
+- **Phase:** Phase 5 – Energy Consumption Calculation
+- **Actions Performed:**
+  - Created `backend/calculations/energy_processor.py` (`EnergyBatchResult`, `EnergyCalculationProcessor`) and exported via `backend/calculations/__init__.py`.
+  - Integrated cleanly via `PowerCalculationSink(..., result_callback=energy_processor.handle_power_batch)` with zero changes to existing power, collection, or MQTT modules.
+  - Created `tests/unit/test_energy_calculation_integration.py` and ran full suite (`180 passed in 0.44s`).
+  - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Next Step:** Await review before proceeding to Phase 5, Task 4.
+
 ---
 
 ## Entry Template (For Future Phases)
