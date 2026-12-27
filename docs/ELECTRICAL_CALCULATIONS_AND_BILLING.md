@@ -188,7 +188,7 @@ In `python_simulation/sensors/virtual_sensor.py` (`VirtualEnergySensor._update_e
 
 ---
 
-## 8. Phase 6 — Cost Estimation (`tariff.py` Implemented Task 2; Cost Engine Pending)
+## 8. Phase 6 — Cost Estimation (`tariff.py` & `cost_calculator.py` Implemented; Analysis Pending)
 
 ### 8.1 Functional & Non-Functional Requirements
 - Estimate electricity expenses from Phase 5 energy outputs (`kWh`) — **never** maintaining a second energy accumulator and **never** confusing cumulative lifetime energy with interval energy.
@@ -224,12 +224,12 @@ In `python_simulation/sensors/virtual_sensor.py` (`VirtualEnergySensor._update_e
 ```text
 backend/calculations/
 ├── tariff.py           # [Implemented] TariffConfig (Decimal, frozen), TariffError, is_effective_at(), from_mapping()
-├── cost_calculator.py  # [Planned] ApplianceCostResult, HouseholdCostSummary, calculate_appliance_cost(), calculate_household_cost()
+├── cost_calculator.py  # [Implemented] CostCalculationError, ApplianceCostResult, HouseholdCostSummary, calculate_appliance_cost(), calculate_household_cost()
 └── cost_analysis.py    # [Planned] BillingPeriodCostSummary, calculate_period_cost()
 ```
 - `TariffConfig` uses `decimal.Decimal` for `rate_per_kwh` and `fixed_charge`, defaults to `INR` (`₹`) with `display_precision = 2` and `fixed_charge_period = "billing_period"`, normalizes timezone-aware `effective_from` / `effective_until` to UTC, and evaluates validity using the half-open interval `[effective_from, effective_until)` (`effective_from` inclusive, `effective_until` exclusive).
 - `TariffConfig.from_mapping()` constructs from an explicit mapping without implicitly reading `.env`.
-- Consumes Phase 5 `ApplianceEnergySummary`, `HouseholdEnergySummary`, `energy_snapshot()`, or `summarize_energy_by_period()` outputs directly (in future Task 3).
+- `calculate_appliance_cost()` / `calculate_household_cost()` consume Phase 5 `ApplianceEnergySummary`, `EnergyCalculationResult`, or `HouseholdEnergySummary`, keep full `Decimal` precision internally, round only `display_*` fields via `ROUND_HALF_UP`, reject duplicate `device_id`s, apply fixed charges once at household level (`"billing_period"` or `"daily" * billing_days`), and verify `tariff.is_effective_at()`.
 - Planned integration flow: `EnergyCalculator / EnergyCalculationProcessor / EnergyAnalysis → Cost Estimation → Cost Summaries`.
 - Existing 10-field MQTT schema, Phase 4 power formulas, and Phase 5 energy formulas remain unchanged.
 

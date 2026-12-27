@@ -334,6 +334,15 @@
 - **Dependencies / Scope:** No new dependencies; cost calculation engine not started.
 - **Next Step:** Await review before proceeding to Phase 6, Task 3.
 
+### 2026-12-27 — Phase 6, Task 3: Electricity Cost Calculation Engine
+- **Phase:** Phase 6 – Cost Estimation
+- **Actions Performed:**
+  - Created `backend/calculations/cost_calculator.py` (`CostCalculationError`, `ApplianceCostResult`, `HouseholdCostSummary`, `calculate_appliance_cost`, `calculate_household_cost`) using `decimal.Decimal` and `ROUND_HALF_UP` display rounding.
+  - Exported cost symbols in `backend/calculations/__init__.py`.
+  - Created `tests/unit/test_cost_calculator.py` and executed full suite (`221 passed in 0.53s`, `COST_EXPORTS_OK`).
+  - Updated `ELECTRICAL_CALCULATIONS_AND_BILLING.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Next Step:** Await review before proceeding to Phase 6, Task 4.
+
 ---
 
 ## Entry Template (For Future Phases)
