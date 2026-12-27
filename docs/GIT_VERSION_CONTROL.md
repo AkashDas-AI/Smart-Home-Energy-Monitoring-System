@@ -236,6 +236,7 @@ type(scope): descriptive commit message
 | Commit Message | Scope / Files | Push Status |
 | :--- | :--- | :--- |
 | `docs(storage): define data logging and persistence architecture` | `docs/DATABASE_DESIGN.md` and supporting `docs/` files | Local only |
+| `docs(storage): refine persistence architecture decisions` | `docs/DATABASE_DESIGN.md`, `docs/EXECUTION_LOG.md`, `docs/GIT_VERSION_CONTROL.md` | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

@@ -47,6 +47,7 @@ erDiagram
     DEVICES ||--o{ POWER_RECORDS : calculates
     DEVICES ||--o{ ENERGY_RECORDS : integrates
     DEVICES ||--o{ ALERTS : triggers
+    ALERTS ||--o{ ALERT_EVENTS : logs
     TARIFF_SNAPSHOTS ||--o{ COST_SUMMARIES : prices
 
     SCHEMA_MIGRATIONS {
@@ -95,6 +96,8 @@ erDiagram
         int id PK
         string device_id FK
         string timestamp_utc
+        string interval_start_utc
+        string interval_end_utc
         string source
         float active_power_w
         float previous_active_power_w
@@ -155,14 +158,26 @@ erDiagram
         string acknowledged_by
         string resolved_at_utc
     }
+    ALERT_EVENTS {
+        int id PK
+        string alert_id FK
+        string event_type
+        string event_timestamp_utc
+        string actor
+        string status_after
+        float measured_value
+        int occurrence_count
+        string description
+    }
 ```
 
 ### Key Logging Scope Decisions
 - **Sensor Measurements:** Persists the validated 10-field schema with `source` (`simulation` / `firmware_mock` / `hardware`).
+- **Devices (Auto-Registration Approved):** `devices` rows are registered/upserted automatically on first valid observation using stable `device_id` and `source` values inside the same atomic transaction **before** inserting dependent records. No invented metadata (e.g., room/location) is fabricated.
 - **Power Records:** Stores derived `PowerCalculationResult` separately so MQTT payloads stay untouched.
-- **Energy Records:** Stores `EnergyCalculationResult` with exact `status` (`"initialized"` / `"integrated"` / `"skipped"`). Queries summing consumption **must** filter `WHERE status = 'integrated'`.
+- **Energy Records:** Stores `EnergyCalculationResult` with exact `status` (`"initialized"` / `"integrated"` / `"skipped"`). For `integrated` results, `interval_start_utc` is derived deterministically from closing `timestamp - timedelta(seconds=elapsed_seconds)` and `interval_end_utc = timestamp`. For `initialized` and `skipped` records (where no integration interval exists), `interval_start_utc` is stored as empty string `""` (not `NULL`, because SQLite treats `NULL` values as distinct in `UNIQUE` indexes). Queries summing consumption **must** filter `WHERE status = 'integrated'`.
 - **Tariff Snapshots & Cost Summaries:** Monetary/tariff `Decimal` values are stored as exact decimal **TEXT** strings (never binary `REAL` floats!) to preserve rounding integrity. Linking `COST_SUMMARIES` to an immutable `TARIFF_SNAPSHOTS` row ensures historical estimates **never silently change** when active tariffs are edited later.
-- **Alerts:** Upserts by `alert_id` (reflecting current `ACTIVE`, `ACKNOWLEDGED`, or `RESOLVED` state) so repeated dashboard snapshots never create duplicate rows.
+- **Alerts & Alert Lifecycle Events:** `alerts` stores the **latest current state** per `alert_id` (upserted). A separate immutable **`alert_events`** table preserves meaningful lifecycle history (`created`, `updated`, `acknowledged`, `resolved`) with `event_timestamp_utc`, `actor`, `status_after`, `measured_value`, `occurrence_count`, and `description` — separating current state from historical transitions without generating rows for repeated dashboard reruns or snapshots.
 
 ---
 
@@ -195,10 +210,11 @@ VirtualHomeSimulator
 | `devices` | `(device_id)` | Upsert `last_seen_at_utc` |
 | `sensor_measurements` | `(device_id, timestamp_utc, source)` | `INSERT OR IGNORE` |
 | `power_records` | `(device_id, timestamp_utc, source)` | `INSERT OR IGNORE` |
-| `energy_records` | `(device_id, timestamp_utc, source)` | `INSERT OR IGNORE` |
+| `energy_records` | `(device_id, source, interval_start_utc, interval_end_utc, status)` | `INSERT OR IGNORE` (preserves distinct intervals sharing an endpoint; blocks duplicate replays; `interval_start_utc = ""` for `initialized`/`skipped`) |
 | `tariff_snapshots` | `(tariff_hash)` | `INSERT OR IGNORE` |
 | `cost_summaries` | `(period_type, period_start_utc, period_end_utc, tariff_hash)` | Upsert summary |
-| `alerts` | `(alert_id)` | Upsert lifecycle state |
+| `alerts` | `(alert_id)` | Upsert latest lifecycle state |
+| `alert_events` | `(alert_id, event_type, event_timestamp_utc, occurrence_count)` | `INSERT OR IGNORE` (prevents duplicate event rows on replay/rerun) |
 
 - **Timestamps:** Canonical UTC ISO 8601 strings ending in `Z` (`YYYY-MM-DDTHH:MM:SS.ffffffZ` or `Z` normalized to UTC) for lexical ordering and timezone safety.
 - **Atomic Transactions:** One logical collection cycle writes measurements, power, energy, and updated alerts within a single `with conn:` transaction.
@@ -222,7 +238,7 @@ VirtualHomeSimulator
 
 - **Growth Estimate (Illustrative):** 4 devices × 1 sample / 2 s = `~172,800` measurement rows/day (~15–30 MB/day with indexes). Configurable retention windows will be added later (e.g., keep raw rows for N days, retain rollups/alerts longer). **No automatic cleanup** in Task 1.
 - **Git Exclusion Verified:** `.gitignore` already excludes `*.db`, `*.db-shm`, `*.db-wal`, `*.sqlite`, `*.sqlite3`, `*.log`, and `data/*` (preserving `.gitkeep`).
-- **Path Safety & Privacy:** Default runtime DB path (e.g., `data/energy_monitoring.db`) configured via `.env` / environment variable; never committed to Git; parameterized SQL only (prevents SQL injection); no secrets or full PII logged.
+- **Path Safety & Privacy:** Approved default DB path is **`data/energy_monitoring.db`**, configured via environment variable **`SQLITE_DB_PATH`** (falls back to `data/energy_monitoring.db` when unset). Paths are resolved and validated safely prior to opening; no database file is created during Task 1. Parameterized SQL only; no secrets or full PII logged.
 - **Backup:** Copy the SQLite file safely via SQLite's backup API (or while stopped / after WAL checkpoint).
 
 ---
@@ -243,8 +259,22 @@ Future Phase 9 tests must use `tmp_path` SQLite files (never the user's real DB)
 
 ---
 
-## 9. Unresolved Architectural Decisions (For Review Before Task 2)
+## 9. Approved Architecture Decisions & Task Boundaries
 
-1. Confirm default database filename and environment variable (e.g., `SQLITE_DB_PATH=data/energy_monitoring.db`).
-2. Confirm whether `devices` rows are auto-registered on first sight (recommended) or explicitly seeded.
-3. Confirm whether Task 2 implements core `database.py` + `schema.py` first before individual repositories in Task 3.
+### Approved Decisions
+- **Database Path & Env Var:** Default `data/energy_monitoring.db`; override via `SQLITE_DB_PATH` (fallback to default when unset; safe path resolution/validation; no DB file created in Task 1).
+- **Device Registration:** Automatic upsert on first valid observation inside the same transaction before inserting dependent records (no invented metadata).
+- **Alert History Separation:** `alerts` holds latest state per `alert_id`; `alert_events` preserves immutable lifecycle history (`created`, `updated`, `acknowledged`, `resolved`).
+- **Energy Interval Identity:** Derived `(device_id, source, interval_start_utc, interval_end_utc, status)` prevents rejecting adjacent intervals while blocking duplicate replays across restarts.
+
+### Approved Task Division
+- **Task 2 – Database Schema and Repository Design:**
+  - Database connection and configuration foundation (`SQLITE_DB_PATH` resolution/validation).
+  - Schema creation, versioned migrations (`schema_migrations`), constraints, indexes, and foreign-key enforcement.
+  - Database initialization and integrity checks.
+  - Repository interfaces / protocols and contracts only (no full CRUD implementations yet).
+- **Task 3 – SQLite Storage Layer Implementation:**
+  - Full repository CRUD implementations.
+  - Serialization and deserialization mapping.
+  - Transactional multi-table cycle writes and database error handling.
+  - Comprehensive temporary-database repository tests.

@@ -504,7 +504,8 @@
   - Rewrote `docs/DATABASE_DESIGN.md` as the authoritative Phase 9 SQLite architecture document (all persistence marked **planned, not implemented**).
   - Updated `INDEX.md`, `DEVELOPMENT_ROADMAP.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
 - **Code / Database Changes:** None (architecture & documentation only).
-- **Next Step:** Await user review and answers to open decisions before starting Phase 9, Task 2.
+- **Review Corrections (2026-12-27):** Updated `docs/DATABASE_DESIGN.md` to add separate `alert_events` history table, interval-based energy uniqueness key `(device_id, source, interval_start_utc, interval_end_utc, status)`, confirmed `SQLITE_DB_PATH` / `data/energy_monitoring.db`, automatic device registration on first valid observation, and explicit Task 2 vs. Task 3 boundaries.
+- **Next Step:** Await final review of Task 1 corrections before starting Phase 9, Task 2.
 
 ---
 
