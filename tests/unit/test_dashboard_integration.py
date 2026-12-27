@@ -109,3 +109,42 @@ def test_invalid_provider_config_raises() -> None:
         LocalSimulationDataProvider(refresh_interval_s=0.0)
     with pytest.raises(ValueError):
         LocalSimulationDataProvider(history_limit=0)
+
+
+def test_get_or_create_provider_preserves_session_state(monkeypatch: pytest.MonkeyPatch) -> None:
+    import dashboard.state as state_module
+
+    fake_session: dict[str, object] = {}
+    monkeypatch.setattr(state_module.st, "session_state", fake_session)
+
+    first = state_module.get_or_create_provider()
+    assert first.sample_if_due(force=True) is True
+    assert first.sample_count == 1
+
+    second = state_module.get_or_create_provider()
+    assert second is first
+    assert second.sample_count == 1
+    assert second.energy_processor is first.energy_processor
+
+
+def test_failed_collection_handled_safely_without_crashing() -> None:
+    provider = LocalSimulationDataProvider(
+        simulator=VirtualHomeSimulator(config=SimulationConfig(random_seed=42)),
+        refresh_interval_s=2.0,
+        history_limit=5,
+    )
+
+    def _boom(timestamp: datetime | None = None):
+        raise RuntimeError("sensor read failed")
+
+    assert provider.manager is not None
+    provider.manager.collect_once = _boom  # type: ignore[method-assign]
+
+    assert provider.sample_if_due(force=True) is False
+    assert provider.get_freshness() == "error"
+    status = provider.get_status()
+    assert status["error"] is not None
+    assert "sensor read failed" in status["error"]
+    assert status["retained_samples"] == 0
+    assert provider.get_household_kpis()["active_power_w"] is None
+    assert provider.get_household_kpis()["estimated_cost"] is None
