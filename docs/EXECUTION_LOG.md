@@ -105,6 +105,22 @@
 - **Validation Summary:** **PASS** (`22/22` unit tests passed; CLI sample output verified).
 - **Next Step:** Await user review before proceeding to Phase 2, Task 3.
 
+### 2026-12-27 — Phase 2, Task 3: Hardware-Independent ESP32 Firmware Interface
+- **Phase:** Phase 2 – Sensor Setup
+- **Actions Performed:**
+  - Checked for C++ compiler/toolchain (`g++`, `clang++`, `cl`, `pio`) — none installed.
+  - Created modular Arduino C++ firmware interface inside `arduino_code/`:
+    - `include/energy_measurement.h`
+    - `include/energy_sensor_interface.h`
+    - `include/esp32_config.h`
+    - `include/mock_pzem_sensor.h` & `src/mock_pzem_sensor.cpp` (`source = "firmware_mock"`)
+    - `include/pzem_hardware_adapter.h` (explicit `HARDWARE_UNAVAILABLE` placeholder)
+    - `src/main.ino`
+  - Documented 3-way source identifier distinction (`simulation`, `firmware_mock`, `hardware`) across `docs/`.
+  - Updated `HARDWARE_AND_CIRCUIT_DESIGN.md`, `VIRTUAL_SENSOR_SIMULATION.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `MQTT_PROTOCOL_SPECIFICATION.md`, `DEVELOPMENT_ROADMAP.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `DEBUGGING_AND_KNOWN_ISSUES.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Hardware / Compilation Note:** No ESP32, PZEM-004T V3, host C++ compiler, or Arduino IDE available; compilation and hardware testing are explicitly unverified.
+- **Next Step:** Await user review before proceeding to Phase 2, Task 4.
+
 ---
 
 ## Entry Template (For Future Phases)

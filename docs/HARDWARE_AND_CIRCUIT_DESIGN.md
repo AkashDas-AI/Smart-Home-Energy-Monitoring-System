@@ -4,7 +4,7 @@
 - **Author:** Akash Das
 - **Implementation Mode:** Physical Hardware (`"source": "hardware"`)
 - **Primary Sensor Module:** PZEM-004T V3 (Selected — Hardware Not Yet Connected)
-- **Status:** Phase 2 – Sensor Setup (Specification & Interface Planning Complete; No Hardware Assembled)
+- **Status:** Phase 2 – Sensor Setup, Task 3 **Hardware-Independent Firmware Interface Created** (No Physical Hardware Available; Not Yet Compiled)
 
 > **Separation Notice:** This document covers **physical ESP32 hardware** and real AC mains measurement specifications only. The software-based virtual sensor subsystem is already implemented independently in `python_simulation/` and documented in [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md).
 
@@ -111,7 +111,27 @@ flowchart LR
 
 ---
 
-## 6. Calibration & Future Hardware Verification (Deferred)
+## 6. Hardware-Independent Firmware Architecture (`arduino_code/`)
+
+Because no physical ESP32 or PZEM-004T V3 hardware is currently available, the firmware is structured behind an abstract sensor interface so hardware-independent code can be swapped cleanly onto real hardware later:
+
+| File | Responsibility | Source Identifier |
+| :--- | :--- | :--- |
+| `arduino_code/include/energy_measurement.h` | Common `EnergyMeasurement` struct, `SensorError` enum, and `is_valid()` check | — |
+| `arduino_code/include/energy_sensor_interface.h` | Abstract `IEnergySensor` interface (`begin`, `is_available`, `read`, `last_error`, `source_name`) | — |
+| `arduino_code/include/esp32_config.h` | Future ESP32 UART2 (`GPIO16`/`GPIO17`, `9600 8N1`), sampling, and error-handling constants (unverified plan) | — |
+| `arduino_code/include/mock_pzem_sensor.h` & `src/mock_pzem_sensor.cpp` | `MockPzemSensor` simulating PZEM-004T V3 behavior (ON/OFF, noise, $P = V \times I \times PF$, elapsed-time kWh) | `"firmware_mock"` |
+| `arduino_code/include/pzem_hardware_adapter.h` | Explicit `Pzem004tV3Adapter` placeholder returning `HARDWARE_UNAVAILABLE` (never fabricates `"hardware"` data) | `"hardware"` |
+| `arduino_code/src/main.ino` | Arduino sketch skeleton selecting `MockPzemSensor` via `USE_MOCK_PZEM` flag (MQTT deferred to Phase 3) | — |
+
+### 6.1 Firmware Validation Limitations
+- No host C++ compiler (`g++`, `clang++`, `cl`, `pio`) or Arduino IDE / `arduino-cli` is currently installed on this machine.
+- Therefore, **neither host C++ unit compilation nor ESP32 Arduino firmware compilation has been verified**.
+- No UART communication, physical sensor read, or mains test has been performed.
+
+---
+
+## 7. Calibration & Future Hardware Verification (Deferred)
 
 Physical hardware is **not yet assumed available**. When hardware assembly begins:
 1. Inspect module PCB revision and confirm TTL voltage levels with a multimeter.

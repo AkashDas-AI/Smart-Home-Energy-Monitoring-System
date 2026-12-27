@@ -2,7 +2,7 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Status:** Test Plan Initialized — No Application Tests Executed Yet
+- **Status:** Active Testing Log
 
 ---
 
@@ -13,15 +13,17 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 | Test Category | Scope | Target Phase | Status |
 | :--- | :--- | :--- | :--- |
 | Documentation Structure Check | Verify `docs/` exists, all filenames uppercase without numeric prefixes, no stray source files | Pre-Execution | Passed (2026-12-27) |
-| MQTT Smoke Test | Broker startup, publish/subscribe, LWT disconnect, JSON schema validation | Phase II | Pending |
-| Virtual Simulator Tests | Value bounds, realistic load profiles, `"source": "simulated"` tagging, spike mode | Phase III | Pending |
-| Electrical & Billing Unit Tests | $S$, $P$, $PF$, trapezoidal kWh integration, gap guards, flat & slab billing math | Phase IV | Pending |
-| SQLite Persistence Tests | Schema creation, inserts, `source` filtering, indexes, WAL concurrent access | Phase V | Pending |
-| Alert Engine Tests | Static thresholds, sustained load, spike detection, voltage bounds, cooldown suppression | Phase VI | Pending |
-| Dashboard Real-Time Tests | Live KPI updates, source badge accuracy, offline/online status handling | Phase VII | Pending |
-| Dashboard Historical Tests | Time-range chart accuracy vs. SQLite rows, cost summaries, alert table filtering | Phase VIII | Pending |
-| ESP32 Hardware & Calibration Tests | Sensor wiring sanity, reference meter comparison, Wi-Fi reconnect, `"source": "hardware"` | Phase IX | Pending |
-| End-to-End Dual-Mode Integration | Simultaneous/alternating simulation & hardware feeds with clean separation | Phase X | Pending |
+| Environment Audit | `.venv`, `pip check`, reproducibility, imports, VS Code config | Phase 1 | Passed (2026-12-27) |
+| Virtual Sensor Unit Tests | Profiles, ON/OFF, `P = V*I*PF`, kWh integration, gap guards, seed repeatability | Phase 2 | Passed (2026-12-27) |
+| Firmware Interface Check | Abstract interface, mock adapter, explicit hardware placeholder | Phase 2 | Static complete; compilation unverified |
+| MQTT Smoke Test | Broker startup, publish/subscribe, LWT disconnect, JSON schema validation | Phase 3 | Pending |
+| Power Calculation Tests | Active/apparent power, PF edge cases | Phase 4 | Pending |
+| Energy Accumulation Tests | kWh integration & persistence alignment | Phase 5 | Pending |
+| Cost Estimation Tests | Flat & slab tariff billing math | Phase 6 | Pending |
+| Dashboard Tests | Real-time KPIs, source badges, historical Plotly charts | Phase 7 | Pending |
+| Alert Engine Tests | Static thresholds, sustained load, spike detection, cooldown | Phase 8 | Pending |
+| Data Logging Tests | SQLite schema, inserts, queries, reports | Phase 9 | Pending |
+| GitHub Publication Review | Final README, docs review, clean repo | Phase 10 | Pending |
 
 ---
 
@@ -70,7 +72,7 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Checks Performed:**
   - Verified all 6 required electrical parameters are specified with units and purpose.
   - Verified `PZEM-004T V3` selected as primary module with isolation, limitations, and ESP32 UART2 (`GPIO16`/`GPIO17`, `9600 8N1`) interface documented; `ACS712` and `ZMPT101B` clearly marked as alternatives only.
-  - Verified virtual sensor requirements and common measurement schema match across `SYSTEM_ARCHITECTURE.md`, `VIRTUAL_SENSOR_SIMULATION.md`, `DATA_FLOW_AND_COMMUNICATION.md`, and `MQTT_PROTOCOL_SPECIFICATION.md` (`"source": "simulation"` vs `"hardware"`).
+  - Verified virtual sensor requirements and common measurement schema match across `SYSTEM_ARCHITECTURE.md`, `VIRTUAL_SENSOR_SIMULATION.md`, `DATA_FLOW_AND_COMMUNICATION.md`, and `MQTT_PROTOCOL_SPECIFICATION.md`.
   - Confirmed zero application code created, zero dependencies installed, and no fabricated measurements added.
 - **Result:** **PASS** (Specification complete; hardware TTL voltage verification remains open pending physical module inspection).
 
@@ -84,6 +86,14 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
   - `22 passed in 0.10s` covering default profiles, invalid profile/config rejection, OFF zero current/power, `P = V * I * PF` consistency & bounds, exact 1 kW x 1 hr = `1.0 kWh` accumulation, duplicate/out-of-order & oversized gap guards, UTC ISO 8601 timestamp validation, fixed-seed repeatability, and simulator validation.
   - CLI demo emitted valid JSON array for all 4 appliances tagged `"source": "simulation"`.
 - **Result:** **PASS**
+
+### Report — Phase 2, Task 3: ESP32 Firmware Interface Check (2026-12-27)
+- **Phase:** Phase 2 – Sensor Setup (Task 3)
+- **Test Environment:** Windows host (no C++ compiler, Arduino IDE, PlatformIO, ESP32, or PZEM-004T V3 present)
+- **Checks Performed:**
+  - Verified all firmware headers/sources follow the common schema and separate `IEnergySensor`, `MockPzemSensor` (`"firmware_mock"`), `Pzem004tV3Adapter` (`HARDWARE_UNAVAILABLE`), and `Esp32Config`.
+  - Checked for `g++`, `clang++`, `cl`, `pio` -> none installed.
+- **Result:** **STATIC DESIGN COMPLETE / COMPILATION NOT VERIFIED** (toolchain unavailable; hardware testing not performed).
 
 ---
 

@@ -59,7 +59,7 @@ The system is intentionally modular so that **Physical Hardware** and **Virtual 
 
 | Layer | Planned Module | Core Responsibilities | Status |
 | :--- | :--- | :--- | :--- |
-| **Edge — Hardware** | ESP32 Firmware | Read voltage/current sensors, compute RMS/power locally (or forward sensor registers), tag `source: "hardware"`, publish JSON over Wi-Fi to MQTT | Planned (Phase IX) |
+| **Edge — Hardware** | ESP32 Firmware | Read voltage/current sensors via `IEnergySensor`, tag `source: "hardware"` (or `"firmware_mock"` via `MockPzemSensor`), publish JSON over Wi-Fi to MQTT | Interface & Mock Created (`arduino_code/`, Phase 2 Task 3; physical HW unavailable, uncompiled) |
 | **Edge — Simulation** | Virtual Sensor Simulator | Generate realistic synthetic home electrical signals with appliance profiles and noise, tag `source: "simulation"`, publish identical JSON schema to MQTT | **Implemented** (`python_simulation/`, Phase 2 Task 2; MQTT deferred to Phase 3) |
 | **Messaging** | MQTT Broker | Decouple producers and consumers, manage QoS, retain last device status, handle LWT disconnect notifications | Planned (Phase II) |
 | **Backend — Ingestion** | MQTT Subscriber & Validator | Subscribe to telemetry topics, validate JSON structure/ranges/timestamps, reject malformed packets, route to processing pipeline | Planned (Phase V) |
@@ -85,7 +85,7 @@ Both the **Virtual Simulation** (`"source": "simulation"`) and **Physical ESP32 
 | `power_factor` | `float` | Unitless | Yes | `0.0 <= power_factor <= 1.0` |
 | `frequency_hz` | `float` | Hertz (`Hz`) | Yes | `> 0.0` (typical `45–65 Hz`) |
 | `appliance_status` | `string` | e.g., `idle`, `normal`, `high_load`, `overload` | Optional | Descriptive load/state label |
-| `source` | `string` | `"simulation"` or `"hardware"` | Yes | Must strictly match one of the two allowed literals |
+| `source` | `string` | `"simulation"`, `"firmware_mock"`, or `"hardware"` | Yes | Must strictly match one of the three allowed source literals |
 
 ---
 

@@ -40,7 +40,7 @@ Topics explicitly separate **simulated** and **hardware** sources at the topic l
 | :--- | :--- | :--- | :--- | :--- |
 | `timestamp` | string (ISO 8601 UTC) | Yes | e.g., `2026-12-27T04:10:00Z` | Time measurement was taken |
 | `device_id` | string | Yes | e.g., `sim-node-01`, `esp32-node-01` | Unique edge node identifier |
-| `source` | string | Yes | `"simulation"` or `"hardware"` | Explicitly distinguishes data origin |
+| `source` | string | Yes | `"simulation"`, `"firmware_mock"`, or `"hardware"` | Explicitly distinguishes data origin |
 | `voltage_v` | float | Yes | Volts (`V`) | RMS mains voltage |
 | `current_a` | float | Yes | Amperes (`A`) | RMS load current |
 | `active_power_w` | float | Yes | Watts (`W`) | Real active power |
@@ -103,5 +103,5 @@ On unexpected disconnect, the broker publishes `"status": "offline"` via the con
 Messages are rejected and logged if:
 - Payload is not valid JSON.
 - Any required field is missing or null.
-- `source` is not `"simulation"` or `"hardware"`.
+- `source` is not `"simulation"`, `"firmware_mock"`, or `"hardware"`.
 - Numeric readings violate sanity bounds (e.g., negative voltage/current/power, or `power_factor` outside `[0.0, 1.0]`).

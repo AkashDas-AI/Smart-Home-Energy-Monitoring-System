@@ -102,6 +102,9 @@ type(scope): descriptive commit message
 | `feat(simulation): implement virtual energy sensor engine and simulator` | `python_simulation/sensors/`, `python_simulation/simulator.py` | Local only |
 | `test(simulation): validate virtual sensor measurements and energy math` | `tests/unit/test_virtual_sensor.py` | Local only |
 | `docs(simulation): document virtual sensor implementation and test results` | Updated `docs/` files | Local only |
+| `feat(firmware): define common energy measurement interface and ESP32 config` | `arduino_code/include/energy_measurement.h`, `energy_sensor_interface.h`, `esp32_config.h`, `pzem_hardware_adapter.h` | Local only |
+| `feat(firmware): implement mock PZEM sensor adapter and sketch skeleton` | `arduino_code/include/mock_pzem_sensor.h`, `arduino_code/src/mock_pzem_sensor.cpp`, `arduino_code/src/main.ino` | Local only |
+| `docs(hardware): document hardware-independent firmware architecture` | Updated `docs/` files | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

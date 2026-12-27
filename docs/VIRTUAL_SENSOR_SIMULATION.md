@@ -5,7 +5,7 @@
 - **Implementation Mode:** Virtual Simulation (`"source": "simulation"`)
 - **Status:** Phase 2 – Sensor Setup, Task 2 **Implemented & Unit-Tested** (`22/22` tests passing)
 
-> **Separation Notice:** This document specifies **software-generated virtual electrical sensors** for hardware-free development, testing, and demonstration. Physical ESP32 + PZEM-004T V3 specifications are documented separately in [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md).
+> **Separation Notice:** This document specifies **software-generated virtual electrical sensors** (`"source": "simulation"`) in `python_simulation/`. It is distinct from both the **ESP32 firmware mock adapter** (`"source": "firmware_mock"` in `arduino_code/`) and future **physical ESP32 + PZEM-004T V3 hardware** (`"source": "hardware"`). See [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md).
 
 ---
 
