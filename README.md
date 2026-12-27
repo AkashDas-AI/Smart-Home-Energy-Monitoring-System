@@ -48,3 +48,22 @@ Planned technology stack: **ESP32**, **PZEM-004T V3**, **Python**, **MQTT (Eclip
 10. **Phase 10 – GitHub Upload**
 
 For full technical details, architecture diagrams, formulas, MQTT specs, database design, execution logs, and version-control history, see [docs/INDEX.md](docs/INDEX.md).
+
+---
+
+## Project Screenshots
+
+Verified manual screenshots captured from the software-simulated application (see [docs/PROJECT_SCREENSHOTS.md](docs/PROJECT_SCREENSHOTS.md) for full manifest and notes on unavailable items):
+
+| View | Screenshot |
+| :--- | :--- |
+| Project Structure | ![Project Structure](images/01_PROJECT_STRUCTURE.png) |
+| Virtual Sensor Output | ![Sensor Output](images/03_SENSOR_OUTPUT.png) |
+| Dashboard Overview | ![Dashboard Overview](images/04_DASHBOARD_OVERVIEW.png) |
+| Energy Analytics | ![Energy Analytics](images/05_ENERGY_ANALYTICS.png) |
+| Alerts Screen | ![Alerts Screen](images/06_ALERT_SCREEN.png) |
+| Energy & Cost Report | ![Energy and Cost Report](images/07_ENERGY_COST_REPORT.png) |
+| SQLite Database Records | ![Database Records](images/09_DATABASE_RECORDS.png) |
+| Test Results | ![Test Results](images/10_TEST_RESULTS.png) |
+| Git History | ![Git History](images/11_GIT_HISTORY.png) |
+| System Information | ![System Information](images/12_SYSTEM_INFORMATION.png) |
