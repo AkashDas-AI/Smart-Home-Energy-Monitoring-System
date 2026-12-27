@@ -7,6 +7,14 @@ electricity billing (Phase 6) are deferred to their respective roadmap phases.
 Author: Akash Das
 """
 
+from backend.calculations.analysis import (
+    GOOD_PF_THRESHOLD,
+    MODERATE_PF_THRESHOLD,
+    NEAR_UNITY_PF_THRESHOLD,
+    PowerAnalysisResult,
+    analyze_power,
+    classify_power_factor,
+)
 from backend.calculations.power_calculator import (
     DEFAULT_ABS_TOLERANCE_W,
     DEFAULT_REL_TOLERANCE,
@@ -23,10 +31,16 @@ from backend.calculations.processor import (
 __all__ = [
     "DEFAULT_ABS_TOLERANCE_W",
     "DEFAULT_REL_TOLERANCE",
+    "GOOD_PF_THRESHOLD",
+    "MODERATE_PF_THRESHOLD",
+    "NEAR_UNITY_PF_THRESHOLD",
+    "PowerAnalysisResult",
     "PowerBatchResult",
     "PowerCalculationError",
     "PowerCalculationProcessor",
     "PowerCalculationResult",
     "PowerCalculationSink",
+    "analyze_power",
     "calculate_power",
+    "classify_power_factor",
 ]
