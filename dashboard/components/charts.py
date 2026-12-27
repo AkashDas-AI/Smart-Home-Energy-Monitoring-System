@@ -63,6 +63,21 @@ def build_daily_energy_chart(df: pd.DataFrame) -> go.Figure | None:
     return fig
 
 
+def build_hourly_energy_chart(df: pd.DataFrame) -> go.Figure | None:
+    """Build a UTC hourly energy consumption bar chart."""
+    if df is None or df.empty:
+        return None
+    fig = px.bar(
+        df,
+        x="period",
+        y="energy_kwh",
+        title="Hourly Energy Consumption (UTC)",
+        labels={"period": "Hour (UTC)", "energy_kwh": "Energy (kWh)"},
+    )
+    fig.update_layout(margin=dict(l=20, r=20, t=48, b=20))
+    return fig
+
+
 def build_appliance_cost_chart(
     df: pd.DataFrame,
     currency_symbol: str = "₹",

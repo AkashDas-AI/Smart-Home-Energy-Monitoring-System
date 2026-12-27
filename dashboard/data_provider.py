@@ -220,6 +220,14 @@ class LocalSimulationDataProvider:
         """Return bounded household active-power history."""
         return [dict(item) for item in self._household_history]
 
+    def get_energy_results(self) -> tuple[Any, ...]:
+        """Return an immutable snapshot of retained Phase 5 energy calculation results."""
+        return tuple(self._energy_results_history)
+
+    def get_energy_snapshot(self) -> dict[str, float]:
+        """Return a shallow copy of the EnergyCalculator per-device accumulated kWh map."""
+        return dict(self.energy_processor.energy_snapshot())
+
     def get_energy_summary(self) -> Any:
         """Return Phase 5 ``HouseholdEnergySummary`` or ``None`` if no readings."""
         if not self._energy_results_history:
