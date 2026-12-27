@@ -45,6 +45,19 @@
 - **Push Status:** Local only (no remote repository configured yet).
 - **Status:** Complete. Working tree clean.
 
+### 2026-12-27 — Phase 1: Modular Project Folder Structure Creation
+- **Phase:** Phase 1 – Environment Setup
+- **Actions Performed:**
+  - Created modular directory layout: `arduino_code/{src,include}`, `python_simulation/{sensors,appliances}`, `backend/{mqtt,calculations,alerts,database}`, `dashboard/{components,pages}`, `config/`, `data/sample/`, `outputs/reports/`, `images/`, `circuit_diagram/`, `tests/{unit,integration}`, and `scripts/`.
+  - Added `.gitkeep` markers to empty tracked directories (no placeholder source code, fabricated data, or generated DBs created).
+  - Created root files: `README.md`, `.env.example`, `requirements.txt` (comment header only), and `LICENSE` (MIT, Akash Das).
+  - Added concise module `README.md` files for `arduino_code/`, `python_simulation/`, `backend/`, and `dashboard/`.
+  - Updated `.gitignore` to keep directory markers trackable while ignoring runtime data and outputs.
+  - Updated `docs/INDEX.md`, `docs/PROJECT_OVERVIEW.md`, `docs/DEVELOPMENT_ROADMAP.md` (aligned to official 10-phase roadmap), `docs/SYSTEM_ARCHITECTURE.md`, `docs/CONFIGURATION_AND_DEPENDENCIES.md`, and `docs/EXECUTION_LOG.md`.
+- **Dependencies Installed:** None.
+- **Validation Summary:** Directory structure verified and all 17 existing documentation files preserved inside `docs/`.
+- **Next Step:** Await user instruction for next Phase 1 task.
+
 ---
 
 ## Entry Template (For Future Phases)

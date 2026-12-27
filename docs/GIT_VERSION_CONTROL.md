@@ -80,7 +80,15 @@ type(scope): descriptive commit message
 | `docs(config): initialize configuration, logging, testing, and debugging docs` | `docs/CONFIGURATION_AND_DEPENDENCIES.md`, `docs/EXECUTION_LOG.md`, `docs/TESTING_AND_VALIDATION_REPORTS.md`, `docs/DEBUGGING_AND_KNOWN_ISSUES.md` | Local only |
 | `docs(git): document Git version control strategy and initial commit history` | `docs/GIT_VERSION_CONTROL.md`, `docs/INDEX.md`, `docs/EXECUTION_LOG.md` | Local only |
 
-*Subsequent commits for Phases 1–10 will be recorded here as development executes.*
+### Phase 1 – Environment Setup (2026-12-27)
+| Commit Message | Scope / Files | Push Status |
+| :--- | :--- | :--- |
+| `chore(project): establish modular project directory structure` | Module folders, `.gitkeep` markers, module `README.md` files, updated `.gitignore` | Local only |
+| `chore(environment): add root project metadata and environment template` | `README.md`, `.env.example`, `requirements.txt`, `LICENSE` | Local only |
+| `docs(architecture): document project directory organization and official roadmap` | `docs/INDEX.md`, `docs/PROJECT_OVERVIEW.md`, `docs/DEVELOPMENT_ROADMAP.md`, `docs/SYSTEM_ARCHITECTURE.md`, `docs/CONFIGURATION_AND_DEPENDENCIES.md` | Local only |
+| `docs(environment): record Phase 1 folder structure setup in logs` | `docs/EXECUTION_LOG.md`, `docs/GIT_VERSION_CONTROL.md` | Local only |
+
+*Subsequent commits will be recorded here as development executes.*
 
 ---
 
