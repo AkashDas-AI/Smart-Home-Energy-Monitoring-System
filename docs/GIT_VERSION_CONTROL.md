@@ -14,6 +14,7 @@
 | Property | Value |
 | :--- | :--- |
 | Local Initialization | Initialized via VS Code |
+| Commit Author (`user.name`) | `Akash Das` (local repo config) |
 | Active Branch | `main` |
 | Remote Origin | None configured (`git remote -v` empty) |
 | Git Ignore File | `.gitignore` (excludes `.env`, venvs, `__pycache__`, `*.db`, logs, `.pio`, IDE/OS files) |
