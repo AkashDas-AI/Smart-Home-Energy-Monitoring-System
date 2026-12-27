@@ -2,60 +2,58 @@
 
 - **Project:** Smart Home Energy Monitoring System
 - **Author:** Akash Das
-- **Implementation Mode:** Virtual Simulation (`"source": "simulated"`)
-- **Status:** Design Baseline (No Simulator Code Implemented Yet)
+- **Implementation Mode:** Virtual Simulation (`"source": "simulation"`)
+- **Status:** Phase 2 – Sensor Setup (Requirements Defined; No Simulator Code Yet)
 
-> **Separation Notice:** This document describes **synthetic, software-generated electrical telemetry** used for development, testing, and demonstration without physical AC hardware. Real ESP32 sensor measurements are documented separately in [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md).
-
----
-
-## 1. Purpose of Virtual Simulation
-
-1. Enable full end-to-end development and validation of the MQTT broker, Python backend, SQLite database, cost estimator, alert engine, and dashboard before connecting AC mains hardware.
-2. Reproduce realistic household electrical patterns (base load, cyclic appliances, peak surges, and sensor noise).
-3. Deterministically trigger edge cases (e.g., voltage sags, power spikes, sustained overload, sudden drops) to verify the Alert Generation System.
+> **Separation Notice:** This document specifies **software-generated virtual electrical sensors** for hardware-free development, testing, and demonstration. Physical ESP32 + PZEM-004T V3 specifications are documented separately in [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md).
 
 ---
 
-## 2. Strict Distinction from Physical Hardware
+## 1. Purpose
 
-| Field / Attribute | Virtual Simulation | Physical ESP32 Hardware |
+1. Enable full end-to-end development and validation across Phases 2–9 without requiring physical AC mains hardware.
+2. Emulate realistic household electrical parameters matching the exact data structure produced by the physical ESP32 + PZEM-004T V3 node.
+3. Provide deterministic scenarios for validating power calculations, kWh accumulation, billing, dashboard visualizations, and high-consumption alerts.
+
+---
+
+## 2. Virtual Sensor Requirements
+
+### 2.1 Required Parameters
+The virtual sensor module must generate all fields defined in the **Common Sensor Data Specification** (see [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md)):
+- `device_id` (e.g., `sim-node-01`)
+- `timestamp` (ISO 8601 UTC)
+- `voltage_v` (`V`)
+- `current_a` (`A`)
+- `active_power_w` (`W`)
+- `energy_kwh` (`kWh` cumulative)
+- `power_factor` (`0.00–1.00`)
+- `frequency_hz` (`Hz`)
+- `appliance_status` (e.g., `idle`, `normal`, `high_load`, `overload`, or active appliance state)
+- `source` (strictly `"simulation"`)
+
+### 2.2 Configurable Measurement Ranges
+All simulation bounds will be externalized in configuration:
+| Parameter | Planned Default / Range | Notes |
 | :--- | :--- | :--- |
-| JSON `source` field | `"simulated"` | `"hardware"` |
-| `device_id` prefix (planned) | `sim-node-XX` | `esp32-node-XX` |
-| MQTT topic (planned) | `smarthome/energy/simulated/<device_id>/telemetry` | `smarthome/energy/hardware/<device_id>/telemetry` |
-| Database `source` column | `'simulated'` | `'hardware'` |
-| Dashboard indicator | Distinct `SIMULATED` badge | Distinct `HARDWARE` badge |
+| Nominal Voltage | `230.0 V` (±`5.0 V` normal variation; sag/surge modes optional) | Configurable for `120 V` or `230 V` regions |
+| Nominal Frequency | `50.0 Hz` (±`0.2 Hz` jitter) | Configurable for `50 Hz` or `60 Hz` |
+| Current Range | `0.0–25.0 A` (normal); higher for overload test | Derived from active appliance load profile |
+| Power Factor Range | `0.70–1.00` | Dependent on simulated appliance mix |
+| Publish Interval | `2` seconds (configurable) | Matches planned telemetry rate |
 
----
-
-## 3. Planned Simulation Model (Phase III)
-
-### 3.1 Baseline Parameters (Configurable)
-- **Nominal Mains Voltage:** e.g., `230.0 V` (or `120.0 V` depending on region config) with small random fluctuation (e.g., ±2–4 V).
-- **Nominal Frequency:** `50.0 Hz` (or `60.0 Hz` depending on region config) with small jitter.
-- **Sampling / Publish Interval:** Configurable (e.g., every 2–5 seconds).
-
-### 3.2 Household Load Profiles
-The simulator will combine multiple virtual appliance states to compute instantaneous load:
-
-| Load Type | Example Appliances | Typical Power Range | Typical Power Factor | Behavior |
+### 2.3 Appliance Profiles
+| Profile | Typical Appliances | Power Range (`W`) | Power Factor | Pattern |
 | :--- | :--- | :--- | :--- | :--- |
-| **Always-On Base Load** | Router, refrigerator standby, clocks | 50–180 W | 0.80–0.92 | Continuous with mild ripple |
-| **Cyclic Load** | Refrigerator compressor, water pump | 120–750 W | 0.70–0.88 | Periodic ON/OFF duty cycle |
-| **High-Power Appliance** | AC unit, geyser, electric kettle, iron | 1000–2500 W | 0.85–1.00 | Scheduled or burst spikes |
-| **Peak / Anomaly Scenario** | Multiple heavy loads simultaneously | 3000–5000+ W | 0.80–0.95 | Controlled test trigger for alerts |
+| **Base Load** | Wi-Fi router, standby devices, LED lights | `50–180 W` | `0.80–0.92` | Continuous with small ripple |
+| **Cyclic Load** | Refrigerator compressor, water pump | `120–750 W` | `0.70–0.88` | Periodic ON/OFF duty cycle |
+| **High-Power Load** | AC unit, geyser, kettle, iron | `1000–2500 W` | `0.85–1.00` | Burst / scheduled activation |
+| **Overload / Anomaly** | Multiple heavy loads combined | `3000–5000+ W` | `0.80–0.95` | Controlled alert testing |
 
-### 3.3 Signal Noise & Realism
-- Small Gaussian/uniform noise applied to voltage, current, and power factor.
-- Optional scenario modes: `normal`, `peak_hour`, `spike_test`, `overload_test`, `voltage_sag`.
-- Power computed consistently from simulated voltage, current, and power factor so downstream calculations remain physically coherent.
+### 2.4 Measurement Variation & Realism
+- Apply small controlled noise to voltage, current, frequency, and power factor so graphs behave realistically.
+- Keep electrical quantities internally consistent ($P \approx V \times I \times PF$).
+- Accumulate `energy_kwh` monotonically across simulation steps based on elapsed time.
 
----
-
-## 4. Planned Validation Checks (Phase III)
-
-1. Confirm generated values stay within configured physical bounds (`V > 0`, `I >= 0`, `0 < PF <= 1`).
-2. Confirm every emitted MQTT payload includes `"source": "simulated"`.
-3. Verify spike/overload scenarios reliably produce high-power readings suitable for testing [ALERT_GENERATION_SYSTEM.md](ALERT_GENERATION_SYSTEM.md).
-4. Verify energy ($P$) increases consistently with current ($I$) at nominal voltage ($V$).
+### 2.5 Source Identification
+Every simulated measurement payload, database record, alert, and dashboard view must carry `"source": "simulation"` so it is never confused with `"source": "hardware"`.
