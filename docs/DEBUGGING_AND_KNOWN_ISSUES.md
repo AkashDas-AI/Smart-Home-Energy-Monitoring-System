@@ -1,0 +1,53 @@
+# Debugging and Known Issues
+
+- **Project:** Smart Home Energy Monitoring System
+- **Author:** Akash Das
+- **Status:** Active Tracker (No Runtime Issues — Execution Not Started)
+
+---
+
+## 1. Known Issues Tracker
+
+| Issue ID | Phase | Component | Description | Severity | Status | Resolution |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| *None* | — | — | No application code executed yet; hardware sensor part selection pending Phase IX. | — | — | — |
+
+---
+
+## 2. Pre-Emptive Troubleshooting Checklist
+
+### 2.1 MQTT Broker & Connectivity
+- Verify broker service is running and listening on the configured host/port (`1883` default).
+- For ESP32 connections, ensure the broker binds to LAN IP (not only `127.0.0.1`) and firewall allows inbound TCP traffic on port `1883`.
+- Confirm topic prefix and wildcard subscriptions match [MQTT_PROTOCOL_SPECIFICATION.md](MQTT_PROTOCOL_SPECIFICATION.md).
+
+### 2.2 Virtual Sensor Simulation
+- Confirm `"source": "simulated"` is present in every payload.
+- Check system clock sync (UTC ISO 8601 timestamps) if backend rejects out-of-order messages.
+
+### 2.3 Physical ESP32 Hardware
+- Never use `ADC2` pins on ESP32 for analog sensors while Wi-Fi is active; use `ADC1` pins (`GPIO32`–`GPIO39`).
+- Verify logic-level compatibility (`3.3V` vs `5V`) on UART/analog sensor outputs before connecting to ESP32.
+- Confirm CT clamp orientation and that it surrounds **only the Live conductor** (not both Live and Neutral).
+
+### 2.4 SQLite Database
+- If `database is locked` errors occur during concurrent backend writes and dashboard reads, verify `PRAGMA journal_mode=WAL;` and reasonable busy timeout are enabled.
+- Inspect `telemetry_readings` row counts and timestamps when troubleshooting blank dashboard charts.
+
+### 2.5 Electrical Calculations & Alerts
+- Check `delta_t` handling if kWh jumps unexpectedly after a restart (verify `max_integration_gap_s`).
+- If alerts fire repeatedly, verify cooldown window tracking per `(device_id, alert_type)`.
+
+---
+
+## 3. Debugging Entry Template
+
+```markdown
+### Issue: <Short Title> (YYYY-MM-DD)
+- **Phase / Component:** Phase X / <Module>
+- **Mode:** Simulated / Hardware / Both
+- **Symptom:** ...
+- **Root Cause:** ...
+- **Fix Applied:** ...
+- **Verification:** ...
+```
