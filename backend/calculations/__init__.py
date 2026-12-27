@@ -44,6 +44,11 @@ from backend.calculations.processor import (
     PowerCalculationProcessor,
     PowerCalculationSink,
 )
+from backend.calculations.tariff import (
+    FixedChargePeriod,
+    TariffConfig,
+    TariffError,
+)
 
 __all__ = [
     "ApplianceEnergySummary",
@@ -55,6 +60,7 @@ __all__ = [
     "EnergyCalculationProcessor",
     "EnergyCalculationResult",
     "EnergyCalculator",
+    "FixedChargePeriod",
     "GOOD_PF_THRESHOLD",
     "HouseholdEnergySummary",
     "MODERATE_PF_THRESHOLD",
@@ -65,6 +71,8 @@ __all__ = [
     "PowerCalculationProcessor",
     "PowerCalculationResult",
     "PowerCalculationSink",
+    "TariffConfig",
+    "TariffError",
     "aggregate_energy_snapshot",
     "analyze_power",
     "calculate_power",
