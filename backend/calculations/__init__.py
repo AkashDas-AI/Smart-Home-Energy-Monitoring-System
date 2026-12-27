@@ -15,6 +15,15 @@ from backend.calculations.analysis import (
     analyze_power,
     classify_power_factor,
 )
+from backend.calculations.cost_analysis import (
+    BillingPeriodCostSummary,
+    PeriodType,
+    calculate_daily_cost,
+    calculate_monthly_cost,
+    calculate_period_cost,
+    daily_bounds_utc,
+    month_bounds_utc,
+)
 from backend.calculations.cost_calculator import (
     ApplianceCostResult,
     CostCalculationError,
@@ -60,6 +69,7 @@ from backend.calculations.tariff import (
 __all__ = [
     "ApplianceCostResult",
     "ApplianceEnergySummary",
+    "BillingPeriodCostSummary",
     "CostCalculationError",
     "DEFAULT_ABS_TOLERANCE_W",
     "DEFAULT_MAX_INTEGRATION_GAP_S",
@@ -75,6 +85,7 @@ __all__ = [
     "HouseholdEnergySummary",
     "MODERATE_PF_THRESHOLD",
     "NEAR_UNITY_PF_THRESHOLD",
+    "PeriodType",
     "PowerAnalysisResult",
     "PowerBatchResult",
     "PowerCalculationError",
@@ -86,9 +97,14 @@ __all__ = [
     "aggregate_energy_snapshot",
     "analyze_power",
     "calculate_appliance_cost",
+    "calculate_daily_cost",
     "calculate_household_cost",
+    "calculate_monthly_cost",
+    "calculate_period_cost",
     "calculate_power",
     "classify_power_factor",
+    "daily_bounds_utc",
+    "month_bounds_utc",
     "summarize_energy_by_period",
     "summarize_energy_results",
 ]
