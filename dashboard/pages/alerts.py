@@ -128,3 +128,16 @@ def render_alerts_page() -> None:
         _build_history_rows(history),
         empty_message="No resolved alert history yet.",
     )
+
+    with st.expander("Persisted Alert History (SQLite)", expanded=False):
+        persisted_hist = provider.get_historical_alerts(limit=200)
+        if not persisted_hist:
+            st.info("No persisted resolved alerts found in SQLite yet.")
+        else:
+            st.caption(
+                f"Showing {len(persisted_hist)} persisted resolved alert(s) from SQLite."
+            )
+            render_appliance_table(
+                _build_history_rows(tuple(reversed(persisted_hist))),
+                empty_message="No persisted resolved alerts.",
+            )

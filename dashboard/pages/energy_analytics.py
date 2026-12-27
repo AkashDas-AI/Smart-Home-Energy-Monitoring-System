@@ -137,3 +137,26 @@ def render_energy_analytics_page() -> None:
         appliance_df,
         empty_message="No appliance energy summaries available.",
     )
+
+    with st.expander("Persisted Energy History (SQLite)", expanded=False):
+        hist_energy = provider.get_historical_energy(integrated_only=True, limit=500)
+        if not hist_energy:
+            st.info("No persisted integrated energy records found in SQLite yet.")
+        else:
+            st.caption(
+                f"Showing up to 500 latest persisted `integrated` records "
+                f"(retrieved: {len(hist_energy)}). Stored separately from live session state."
+            )
+            hist_df = pd.DataFrame(
+                [
+                    {
+                        "device_id": r.device_id,
+                        "timestamp_utc": r.timestamp,
+                        "delta_energy_kwh": r.delta_energy_kwh,
+                        "accumulated_energy_kwh": r.accumulated_energy_kwh,
+                        "status": r.status,
+                    }
+                    for r in hist_energy
+                ]
+            )
+            render_appliance_table(hist_df, empty_message="No persisted energy records.")

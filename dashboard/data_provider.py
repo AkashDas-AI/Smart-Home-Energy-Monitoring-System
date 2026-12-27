@@ -24,6 +24,7 @@ from backend.alerts import (
     AlertLifecycleManager,
     AlertRule,
     AlertSeverity,
+    AlertStatus,
     validate_rule_set,
 )
 from backend.calculations import (
@@ -112,6 +113,11 @@ class LocalSimulationDataProvider:
             validated_rules,
             history_limit=alert_history_limit,
         )
+        if persistence_coordinator is not None:
+            persistence_coordinator.restore_alert_manager(
+                self.alert_manager,
+                history_limit=alert_history_limit,
+            )
 
         self.simulator: VirtualHomeSimulator | None = None
         self.persistence_coordinator = persistence_coordinator
@@ -227,7 +233,24 @@ class LocalSimulationDataProvider:
                 timestamp=cycle_ts,
                 data_age_s=0.0,
             )
-            self.alert_manager.process_batch(detections)
+            before_active = {a.alert_id: a for a in self.alert_manager.active_alerts()}
+            changed = self.alert_manager.process_batch(detections)
+            if self.persistence_coordinator is not None:
+                for alert in changed:
+                    if alert.status == AlertStatus.RESOLVED:
+                        event_type = "resolved"
+                        ev_ts = alert.resolved_at or alert.last_seen_at
+                    elif alert.alert_id not in before_active:
+                        event_type = "created"
+                        ev_ts = alert.first_detected_at
+                    else:
+                        event_type = "updated"
+                        ev_ts = alert.last_seen_at
+                    self.persistence_coordinator.persist_alert_transition(
+                        alert,
+                        event_type=event_type,
+                        event_timestamp_utc=ev_ts,
+                    )
             self._alert_error = None
         except Exception as exc:
             self._alert_error = f"Alert processing failed: {exc}"
@@ -261,11 +284,61 @@ class LocalSimulationDataProvider:
         timestamp: datetime | None = None,
     ) -> Alert:
         """Acknowledge an active alert via the session lifecycle manager."""
-        return self.alert_manager.acknowledge(
+        acked = self.alert_manager.acknowledge(
             alert_id,
             acknowledged_by,
             timestamp=timestamp,
         )
+        if self.persistence_coordinator is not None and acked.acknowledged_at is not None:
+            self.persistence_coordinator.persist_alert_transition(
+                acked,
+                event_type="acknowledged",
+                event_timestamp_utc=acked.acknowledged_at,
+                actor=acked.acknowledged_by,
+            )
+        return acked
+
+    def get_historical_energy(
+        self,
+        *,
+        device_id: str | None = None,
+        integrated_only: bool = True,
+        limit: int = 1000,
+    ) -> tuple[Any, ...]:
+        """Return bounded persisted energy records, or empty tuple if disabled."""
+        if self.persistence_coordinator is None:
+            return ()
+        return self.persistence_coordinator.get_historical_energy(
+            device_id=device_id,
+            integrated_only=integrated_only,
+            limit=limit,
+        )
+
+    def get_historical_cost_summaries(
+        self,
+        *,
+        period_type: str | None = None,
+        limit: int = 100,
+    ) -> tuple[dict[str, Any], ...]:
+        """Return bounded persisted cost summaries, or empty tuple if disabled."""
+        if self.persistence_coordinator is None:
+            return ()
+        return self.persistence_coordinator.get_historical_cost_summaries(
+            period_type=period_type,
+            limit=limit,
+        )
+
+    def get_historical_alerts(self, *, limit: int = 200) -> tuple[Alert, ...]:
+        """Return bounded persisted resolved alert history, or empty tuple if disabled."""
+        if self.persistence_coordinator is None:
+            return ()
+        return self.persistence_coordinator.get_historical_alerts(limit=limit)
+
+    def get_historical_alert_events(self, alert_id: str) -> tuple[dict[str, Any], ...]:
+        """Return chronological lifecycle events for one alert, or empty tuple if disabled."""
+        if self.persistence_coordinator is None:
+            return ()
+        return self.persistence_coordinator.get_historical_alert_events(alert_id)
 
     def get_freshness(self) -> str:
         """Return ``'no_data'``, ``'error'``, ``'stale'``, or ``'live'``."""

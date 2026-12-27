@@ -50,6 +50,23 @@ def render_cost_analytics_page() -> None:
                 "Data Scope": "No tariff configured",
             }
         )
+        with st.expander("Persisted Cost History (SQLite)", expanded=False):
+            hist_costs = provider.get_historical_cost_summaries(limit=100)
+            if not hist_costs:
+                st.info("No persisted historical cost summaries found in SQLite yet.")
+            else:
+                render_appliance_table(
+                    [
+                        {
+                            "period_type": r["period_type"],
+                            "period_start_utc": r["period_start_utc"],
+                            "period_end_utc": r["period_end_utc"],
+                            "currency": r["currency"],
+                            "estimated_total_cost": str(r["estimated_total_cost"]),
+                        }
+                        for r in hist_costs
+                    ]
+                )
         return
 
     if not raw_results:
