@@ -36,6 +36,7 @@ from backend.calculations import (
     calculate_household_cost,
     summarize_energy_results,
 )
+from backend.database.coordinator import PersistenceCoordinator
 from dashboard.config import DEFAULT_HISTORY_LIMIT, DEFAULT_REFRESH_INTERVAL_S
 from python_simulation.collection import (
     DataCollectionManager,
@@ -76,6 +77,7 @@ class LocalSimulationDataProvider:
         tariff: TariffConfig | None = None,
         alert_rules: Iterable[AlertRule] = DEFAULT_ALERT_RULES,
         alert_history_limit: int = 200,
+        persistence_coordinator: PersistenceCoordinator | None = None,
         refresh_interval_s: float = DEFAULT_REFRESH_INTERVAL_S,
         history_limit: int = DEFAULT_HISTORY_LIMIT,
         monotonic_fn: Callable[[], float] = time.monotonic,
@@ -111,7 +113,12 @@ class LocalSimulationDataProvider:
         )
 
         self.simulator: VirtualHomeSimulator | None = None
+        self.persistence_coordinator = persistence_coordinator
         self.energy_processor = EnergyCalculationProcessor(calculator=EnergyCalculator())
+        if self.persistence_coordinator is not None:
+            self.persistence_coordinator.restore_energy_calculator(
+                self.energy_processor.calculator
+            )
         self.power_sink = PowerCalculationSink(
             downstream=self._raw_sink,
             result_callback=self.energy_processor.handle_power_batch,
@@ -191,6 +198,14 @@ class LocalSimulationDataProvider:
                 self._energy_results_history.append(e_res)
 
         self._evaluate_alerts(result, cycle_ts)
+        if self.persistence_coordinator is not None:
+            power_batch = self.power_sink.last_batch
+            energy_batch = self.energy_processor.last_batch
+            self.persistence_coordinator.persist_cycle(
+                measurements=result.valid_readings,
+                power_results=power_batch.results if power_batch is not None else (),
+                energy_results=energy_batch.results if energy_batch is not None else (),
+            )
         return True
 
     def _evaluate_alerts(self, collection_result: Any, cycle_ts: datetime) -> None:
@@ -287,6 +302,16 @@ class LocalSimulationDataProvider:
             "error": self._last_error,
             "alert_error": self._alert_error,
             "alert_rules_configured": len(self.alert_rules),
+            "persistence_status": (
+                self.persistence_coordinator.last_status
+                if self.persistence_coordinator is not None
+                else "disabled"
+            ),
+            "persistence_error": (
+                self.persistence_coordinator.last_error
+                if self.persistence_coordinator is not None
+                else None
+            ),
             "tariff_configured": self.tariff is not None,
         }
 
