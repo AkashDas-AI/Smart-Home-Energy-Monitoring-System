@@ -259,6 +259,7 @@ type(scope): descriptive commit message
 | `feat(dashboard): integrate alert persistence and historical history views` | `dashboard/data_provider.py`, `dashboard/pages/{energy_analytics,cost_analytics,alerts}.py` | Local only |
 | `test(storage): cover cost, alert restoration and history retrieval` | `tests/unit/test_cost_alert_history_integration.py` | Local only |
 | `docs(storage): document cost, alert and historical integration` | Updated `docs/` files | Local only |
+| `fix(storage): persist calculated cost summaries automatically` | `dashboard/data_provider.py`, `tests/unit/test_cost_alert_history_integration.py`, updated `docs/` | Local only |
 
 *Subsequent commits will be recorded here as development executes.*
 

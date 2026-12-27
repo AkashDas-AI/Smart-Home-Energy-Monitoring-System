@@ -552,6 +552,7 @@
   - Added clearly separated **"Persisted History (SQLite)"** expanders to `energy_analytics.py`, `cost_analytics.py`, and `alerts.py`.
   - Created `tests/unit/test_cost_alert_history_integration.py` (focused `3 passed in 0.42s`; full suite `331 passed in 4.03s`).
   - Updated `DATABASE_DESIGN.md`, `SYSTEM_ARCHITECTURE.md`, `DATA_FLOW_AND_COMMUNICATION.md`, `DASHBOARD_DESIGN.md`, `ALERT_GENERATION_SYSTEM.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `EXECUTION_LOG.md`, and `GIT_VERSION_CONTROL.md`.
+- **Automatic Cost Persistence Fix (2026-12-27):** Wired `_persist_cost_summary_if_applicable()` inside `LocalSimulationDataProvider.sample_if_due()` so daily cost summaries and immutable tariff snapshots are automatically persisted whenever a valid tariff and new integrated energy exist (zero writes on `tariff=None` or ordinary reruns).
 - **Next Step:** Await review before starting Phase 9, Task 6 (final documentation & Git checkpoint).
 
 ---

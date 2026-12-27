@@ -440,7 +440,7 @@ Each phase of the 10-phase roadmap must pass its corresponding validation gate b
 - **Phase:** Phase 9 – Data Logging (Task 5)
 - **Test Environment:** Windows / `.venv` (`Python 3.11.0`, `pytest 9.2.0`; `tmp_path` temporary SQLite DBs only)
 - **Commands Run:** `.\.venv\Scripts\python.exe -m pytest tests/unit/test_cost_alert_history_integration.py -v` and `.\.venv\Scripts\python.exe -m pytest -q`
-- **Actual Results:** Focused suite **`3 passed in 0.42s`**; full regression suite **`331 passed in 4.03s`** (`0` failed). Verified immutable tariff snapshot hashing & reuse across distinct rates, exact `Decimal` cost summary persistence & retrieval, alert lifecycle transition persistence (`created`, `acknowledged`, `updated`, `resolved`), restart restoration without duplicate events, corrupt DB restoration safety, and bounded historical measurement/power/energy/cost/alert retrieval.
+- **Actual Results:** Focused suite **`4 passed`**; full regression suite **`332 passed`** (`0` failed). Verified immutable tariff snapshot hashing & reuse, automatic daily cost summary persistence on eligible integrated cycles (zero writes on `tariff=None` or reruns), exact `Decimal` cost summary persistence & retrieval, alert lifecycle transition persistence (`created`, `acknowledged`, `updated`, `resolved`), restart restoration without duplicate events, corrupt DB restoration safety, and bounded historical retrieval.
 - **Result:** **PASS** (Task 6 final checkpoint not started).
 
 ---

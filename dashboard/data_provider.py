@@ -34,6 +34,7 @@ from backend.calculations import (
     HouseholdCostSummary,
     PowerCalculationSink,
     TariffConfig,
+    calculate_daily_cost,
     calculate_household_cost,
     summarize_energy_results,
 )
@@ -214,7 +215,38 @@ class LocalSimulationDataProvider:
                 power_results=power_batch.results if power_batch is not None else (),
                 energy_results=energy_batch.results if energy_batch is not None else (),
             )
+            self._persist_cost_summary_if_applicable(cycle_ts, energy_batch)
         return True
+
+    def _persist_cost_summary_if_applicable(
+        self,
+        cycle_ts: datetime,
+        energy_batch: Any,
+    ) -> None:
+        """Persist daily cost summary automatically when a valid tariff and integrated energy exist."""
+        if self.persistence_coordinator is None or self.tariff is None:
+            return
+        if energy_batch is None:
+            return
+        has_integrated = any(r.status == "integrated" for r in energy_batch.results)
+        if not has_integrated:
+            return
+        try:
+            dedup_integrated = [
+                r for r in self._energy_results_history if r.status == "integrated"
+            ]
+            daily_summary = calculate_daily_cost(
+                dedup_integrated,
+                self.tariff,
+                day=cycle_ts.date(),
+            )
+            self.persistence_coordinator.persist_cost_summary(
+                self.tariff,
+                daily_summary,
+            )
+        except CostCalculationError as exc:
+            self._last_error = f"Cost summary calculation failed: {exc}"
+            self._logger.error(self._last_error)
 
     def _evaluate_alerts(self, collection_result: Any, cycle_ts: datetime) -> None:
         """Run alert detection and lifecycle updates without interrupting collection."""

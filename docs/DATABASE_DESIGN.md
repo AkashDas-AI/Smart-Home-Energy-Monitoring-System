@@ -4,7 +4,7 @@
 - **Author:** Akash Das
 - **Phase:** Phase 9 – Data Logging (Task 5 – Cost, Alert History & Historical Data Integration Implemented)
 - **Database Engine:** SQLite 3 (Python built-in `sqlite3`)
-- **Status:** **Full Phase 9 Storage & Integration Implemented** (`331/331` tests passing; measurements, power, energy, tariff snapshots, cost summaries, alert state/events, startup energy & alert recovery, and bounded dashboard historical views). **Pending:** Phase 9 final documentation & Git checkpoint (Task 6).
+- **Status:** **Full Phase 9 Storage & Integration Implemented** (`332/332` tests passing; automatic measurement, power, energy, daily cost summary when tariff configured, alert state/events persistence, startup energy & alert recovery, and bounded dashboard historical views). **Pending:** Phase 9 final documentation & Git checkpoint (Task 6).
 
 ---
 

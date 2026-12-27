@@ -207,3 +207,63 @@ def test_historical_bounded_retrieval(tmp_path: Path) -> None:
     assert len(coord.get_historical_measurements(limit=5)) == 5
     assert len(coord.get_historical_power(limit=5)) == 5
     assert len(provider.get_historical_energy(integrated_only=True, limit=4)) == 4
+
+
+def test_automatic_daily_cost_summary_persistence_and_no_tariff_behavior(tmp_path: Path) -> None:
+    db_file = tmp_path / "auto_cost.db"
+    coord = PersistenceCoordinator(db_file)
+    tariff = TariffConfig(name="Auto Flat", rate_per_kwh=Decimal("8.00"), fixed_charge=Decimal("5.00"))
+    mono = [0.0]
+    clock = [T0]
+
+    provider = LocalSimulationDataProvider(
+        simulator=VirtualHomeSimulator(config=SimulationConfig(random_seed=42)),
+        tariff=tariff,
+        persistence_coordinator=coord,
+        refresh_interval_s=2.0,
+        monotonic_fn=lambda: mono[0],
+        clock_fn=lambda: clock[0],
+    )
+
+    # First cycle initializes energy only -> no cost summary persisted yet
+    assert provider.sample_if_due() is True
+    assert provider.get_historical_cost_summaries() == ()
+
+    # Second cycle produces integrated energy -> daily cost summary persisted automatically
+    mono[0] = 2.0
+    clock[0] = T0 + timedelta(seconds=10)
+    assert provider.sample_if_due() is True
+    summaries = provider.get_historical_cost_summaries(period_type="daily")
+    assert len(summaries) == 1
+    assert summaries[0]["currency"] == "INR"
+    assert summaries[0]["fixed_charge"] == Decimal("5.00")
+
+    # Ordinary rerun does NOT re-persist or duplicate summary
+    mono[0] = 2.5
+    assert provider.sample_if_due(force=False) is False
+    assert len(provider.get_historical_cost_summaries(period_type="daily")) == 1
+
+    # Third cycle on SAME UTC day does NOT create duplicate row
+    mono[0] = 5.0
+    clock[0] = T0 + timedelta(seconds=20)
+    assert provider.sample_if_due() is True
+    assert len(provider.get_historical_cost_summaries(period_type="daily")) == 1
+
+    # tariff=None never persists fabricated cost summaries
+    db_none = tmp_path / "no_tariff.db"
+    coord_none = PersistenceCoordinator(db_none)
+    mono_n = [0.0]
+    clock_n = [T0]
+    p_none = LocalSimulationDataProvider(
+        simulator=VirtualHomeSimulator(config=SimulationConfig(random_seed=42)),
+        tariff=None,
+        persistence_coordinator=coord_none,
+        refresh_interval_s=2.0,
+        monotonic_fn=lambda: mono_n[0],
+        clock_fn=lambda: clock_n[0],
+    )
+    assert p_none.sample_if_due() is True
+    mono_n[0] = 2.0
+    clock_n[0] = T0 + timedelta(seconds=10)
+    assert p_none.sample_if_due() is True
+    assert p_none.get_historical_cost_summaries() == ()
